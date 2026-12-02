@@ -1,0 +1,14 @@
+nombre_consultado,usageKey,scientificName,status,acceptedUsageKey,matchType,especie_objetivo
+Moniliophthora roreri,2538068,"Moniliophthora roreri (Cif.) H.C.Evans, Stalpers, Samson & Benny",ACCEPTED,NA,EXACT,Moniliophthora roreri
+Crinipellis roreri,2538069,Crinipellis roreri (Cif.) H.C.Evans,SYNONYM,2538068,EXACT,Moniliophthora roreri
+Monilia roreri,7715330,Monilia roreri Cif.,SYNONYM,2538068,EXACT,Moniliophthora roreri
+(sinónimo backbone),9666554,Moniliophthora roreri var. gileri H.C.Evans,SYNONYM,2538068,NA,Moniliophthora roreri
+Theobroma cacao,3152205,Theobroma cacao L.,ACCEPTED,NA,EXACT,Theobroma cacao
+(sinónimo backbone),7691067,Cacao minar Gaertn.,SYNONYM,3152205,NA,Theobroma cacao
+(sinónimo backbone),3152202,Theobroma cocao L.,SYNONYM,3152205,NA,Theobroma cacao
+(sinónimo backbone),8401312,Theobroma kalagua De Wild.,SYNONYM,3152205,NA,Theobroma cacao
+(sinónimo backbone),11254552,Theobroma kalagua DeWild.,SYNONYM,3152205,NA,Theobroma cacao
+(sinónimo backbone),3152204,Theobroma pentogona Bernoulli,SYNONYM,3152205,NA,Theobroma cacao
+(sinónimo backbone),8075687,Theobroma saltzmanniana Bernoulli,SYNONYM,3152205,NA,Theobroma cacao
+(sinónimo backbone),7599692,Theobroma sativa var. leucosperma A.Chev.,SYNONYM,3152205,NA,Theobroma cacao
+(sinónimo backbone),8109222,Theobroma sativa var. melanosperma A.Chev.,SYNONYM,3152205,NA,Theobroma cacao

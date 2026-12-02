@@ -1,0 +1,16 @@
+set,variable,descripcion,respaldo,justificacion,max_abs_r,max_VIF,cumple
+set1,bio13,Precipitación del mes más húmedo,literatura,Variable más influyente en el ENM de M. roreri (Ortega-Andrade et al. 2017).,0.468,2.08,TRUE
+set1,bio14,Precipitación del mes más seco,criterio propio (apoyo indirecto: Jiménez et al. 2022),"La época seca limitaría la esporulación e infección; proxy de humedad mínima. Jiménez et al. 2022 respaldan el papel de la humedad, no esta variable en particular.",0.468,2.08,TRUE
+set1,bio1,Temperatura media anual,criterio propio (apoyo general: Jiménez et al. 2022),"Representante del bloque térmico (bio1 con bio5, bio6, bio10, bio11 y elev: |r| de 0.81 a 0.96).",0.468,2.08,TRUE
+set1,bio2,Rango diurno medio de temperatura,criterio propio,Variabilidad térmica diaria; poco correlacionada con el resto (|r| <= 0.51 salvo bio7).,0.468,2.08,TRUE
+set1,bio3,Isotermalidad,criterio propio,Relación entre variabilidad diaria y anual; no puede ir con bio4 (r = -0.94).,0.468,2.08,TRUE
+set2,bio12,Precipitación anual,criterio propio,"Disponibilidad hídrica total como proxy de humedad; alternativa a bio13 (r = 0.86, no pueden ir juntas).",0.772,4.15,TRUE
+set2,bio14,Precipitación del mes más seco,criterio propio (apoyo indirecto: Jiménez et al. 2022),"La época seca limitaría la esporulación e infección; proxy de humedad mínima. Jiménez et al. 2022 respaldan el papel de la humedad, no esta variable en particular.",0.772,4.15,TRUE
+set2,bio6,Temperatura mínima del mes más frío,criterio propio (apoyo general: Jiménez et al. 2022),Límite térmico inferior (altitud) para el patógeno y el hospedero; alternativa a bio1 (r = 0.87).,0.772,4.15,TRUE
+set2,bio2,Rango diurno medio de temperatura,criterio propio,Variabilidad térmica diaria; poco correlacionada con el resto (|r| <= 0.51 salvo bio7).,0.772,4.15,TRUE
+set2,bio3,Isotermalidad,criterio propio,Relación entre variabilidad diaria y anual; no puede ir con bio4 (r = -0.94).,0.772,4.15,TRUE
+set3,bio13,Precipitación del mes más húmedo,literatura,Variable más influyente en el ENM de M. roreri (Ortega-Andrade et al. 2017).,0.51,2.14,TRUE
+set3,bio17,Precipitación del trimestre más seco,criterio propio (apoyo indirecto: Jiménez et al. 2022),"Versión trimestral de bio14 (r = 0.99, no pueden ir juntas); duración de la época seca.",0.51,2.14,TRUE
+set3,bio6,Temperatura mínima del mes más frío,criterio propio (apoyo general: Jiménez et al. 2022),Límite térmico inferior (altitud) para el patógeno y el hospedero; alternativa a bio1 (r = 0.87).,0.51,2.14,TRUE
+set3,bio4,Estacionalidad de la temperatura (DE),criterio propio,"Estacionalidad térmica; separa sitios ecuatoriales de los de mayor latitud (México, Bolivia).",0.51,2.14,TRUE
+set3,bio2,Rango diurno medio de temperatura,criterio propio,Variabilidad térmica diaria; poco correlacionada con el resto (|r| <= 0.51 salvo bio7).,0.51,2.14,TRUE

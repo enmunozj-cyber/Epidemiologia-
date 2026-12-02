@@ -1,0 +1,16 @@
+# Credenciales (usuario y contraseña de GBIF): nunca subir
+.Renviron
+**/.Renviron
+
+# Archivos de sesión de R / RStudio
+.Rhistory
+.RData
+.Rproj.user/
+
+# renv: se versionan renv.lock, .Rprofile y renv/activate.R; la librería se reinstala con renv::restore()
+# (renv/.gitignore ya excluye library/, local/, staging/, etc.)
+
+# Datos grandes que los scripts vuelven a descargar o generar
+modelo_nicho_moniliasis/data/env/
+modelo_nicho_moniliasis/data/raw/ecoregions/
+modelo_nicho_moniliasis/data/raw/gadm/

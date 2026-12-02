@@ -1,0 +1,7 @@
+M,set,n_variables,variables,max_abs_r,par_max_r,max_VIF,var_max_VIF,cumple,vifstep_retiene
+M1_grinnell,set1,5,"bio13, bio14, bio1, bio2, bio3",0.62,bio3-bio14,2.15,bio14,TRUE,"bio2, bio3, bio4, bio5, bio13, bio14, bio15"
+M1_grinnell,set2,5,"bio12, bio14, bio6, bio2, bio3",0.756,bio14-bio12,3.59,bio14,TRUE,"bio2, bio3, bio4, bio5, bio13, bio14, bio15"
+M1_grinnell,set3,5,"bio13, bio17, bio6, bio4, bio2",0.62,bio2-bio6,1.9,bio6,TRUE,"bio2, bio3, bio4, bio5, bio13, bio14, bio15"
+M2_ecorregiones_buffer,set1,5,"bio13, bio14, bio1, bio2, bio3",0.431,bio1-bio13,1.6,bio13,TRUE,"bio1, bio2, bio3, bio13, bio14, bio15"
+M2_ecorregiones_buffer,set2,5,"bio12, bio14, bio6, bio2, bio3",0.537,bio14-bio12,2.25,bio12,TRUE,"bio1, bio2, bio3, bio13, bio14, bio15"
+M2_ecorregiones_buffer,set3,5,"bio13, bio17, bio6, bio4, bio2",0.457,bio6-bio13,1.54,bio13,TRUE,"bio1, bio2, bio3, bio13, bio14, bio15"

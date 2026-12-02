@@ -1,0 +1,8 @@
+download_key: 0012519-261118162104854
+doi: 10.15468/dl.skvdtj
+fecha_descarga: 2026-11-23 21:25:09 -05
+fecha_gbif: 2026-11-23T21:22:30.862+00:00
+registros: 10048
+taxonKeys: 3152205, 7691067, 3152202, 8401312, 11254552, 3152204, 8075687, 7599692, 8109222
+filtros: hasCoordinate=TRUE; hasGeospatialIssue=FALSE; occurrenceStatus=PRESENT
+cita: GBIF Occurrence Download https://doi.org/10.15468/dl.skvdtj Accessed from R via rgbif (https://github.com/ropensci/rgbif) on 2026-11-23

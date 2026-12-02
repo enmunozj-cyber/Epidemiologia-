@@ -1,0 +1,4 @@
+especie,lon,lat,pais,departamento,localidad,anio,fuente_cita,doi,metodo_georreferencia,incertidumbre_m
+Moniliophthora roreri,-72.67,-7.63,Brasil,Acre,"Pomar urbano, Cruzeiro do Sul",2021,"Siviero et al. 2022, Agrotrópica 34(2); Nota técnica CEPLAC/MAPA 2021",10.21757/0103-3816.2022v34n2p159-164,cabecera municipal,10000
+Moniliophthora roreri,-69.94,-4.25,Brasil,Amazonas,Tabatinga,2023,"Oliveira et al. 2025, CBBiotec (resumen, Embrapa)",,cabecera municipal,10000
+Moniliophthora roreri,-70.03,-4.38,Brasil,Amazonas,Benjamin Constant,2023,"Oliveira et al. 2025, CBBiotec (resumen, Embrapa)",,cabecera municipal,10000

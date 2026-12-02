@@ -1,0 +1,13 @@
+Simulation parameters
+
+    Suitability scenarios:  1 
+    Dispersal events:  25 
+    Replicates:  10 
+    Dispersal kernel:  log_normal 
+    Kernel spread (SD):  2 
+    Maximum number of dispersers:  4 
+
+Simulation time
+
+    Start date | time:  2026-11-27 16:24:16 -05 
+    Running time:  11.35661 secs

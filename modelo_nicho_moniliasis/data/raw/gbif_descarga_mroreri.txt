@@ -1,0 +1,8 @@
+download_key: 0012512-261118162104854
+doi: 10.15468/dl.syjh86
+fecha_descarga: 2026-11-23 21:22:29 -05
+fecha_gbif: 2026-11-23T21:20:22.670+00:00
+registros: 148
+taxonKeys: 2538068, 2538069, 7715330, 9666554
+filtros: hasCoordinate=TRUE; hasGeospatialIssue=FALSE; occurrenceStatus=PRESENT
+cita: GBIF Occurrence Download https://doi.org/10.15468/dl.syjh86 Accessed from R via rgbif (https://github.com/ropensci/rgbif) on 2026-11-23

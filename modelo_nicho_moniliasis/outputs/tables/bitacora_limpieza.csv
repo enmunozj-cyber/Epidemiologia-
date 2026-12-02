@@ -1,0 +1,20 @@
+paso,filtro,n_antes,n_eliminados,n_restantes
+0,"Descarga GBIF (hasCoordinate, sin geospatial issue, PRESENT)",148,0,148
+1,Unión con registros de literatura,148,-1,149
+2,Coordenadas inválidas (cc_val),149,0,149
+3,"basisOfRecord FOSSIL_SPECIMEN y LIVING_SPECIMEN, excepto LIVING_SPECIMEN del dataset CMCL (CasaLuker; coordenadas = sitios de colecta de aislamientos en fincas de cacao, revisión manual)",149,0,149
+4,Registros sin asociación al hospedero (ADN ambiental / metabarcoding),149,3,146
+5,"Coordenadas cero / 0,0 (cc_zero, buffer 0.5°)",146,0,146
+6,"Fuera de América tropical (lon -120 a -30, lat -25 a 25)",146,0,146
+7,coordinateUncertaintyInMeters > 5000 (NA conservados),146,3,143
+8,"Centroides de país (cc_cen, buffer 1 km)",143,0,143
+9,"Capitales (cc_cap, buffer 10 km)",143,0,143
+10,"Instituciones de biodiversidad (cc_inst, buffer 100 m)",143,0,143
+11,En el mar (fuera de tierra + 2 km),143,0,143
+12,Fuera del rango altitudinal del hospedero (> 2000 m),143,5,138
+13,"Exclusión manual (-101.554, 23.874): fuera del rango del hospedero (altiplano semiárido sin cacao), posible error de georreferencia",138,0,138
+14,"Exclusión manual (-78.463, -1.564): fuera del rango altitudinal del hospedero (3365 m, sin cultivo de cacao), posible error de georreferencia",138,0,138
+15,Duplicados exactos de coordenadas (prioridad: literatura > INSDC Host / CMCL / Agrosavia > resto),138,89,49
+16,Adelgazamiento spThin 5 km (mejor de 100 réplicas) - CONJUNTO PRINCIPAL,49,18,31
+NA,Sensibilidad: spThin 10 km desde el conjunto limpio (no se usa para calibrar),49,21,28
+NA,Sensibilidad: spThin 20 km desde el conjunto limpio (no se usa para calibrar),49,22,27
