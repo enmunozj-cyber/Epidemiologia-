@@ -11,6 +11,7 @@ Bitácora de decisiones del proyecto (insumo para el reporte ODMAP; Zurell et al
   - Detenerse y esperar al autor **solo** si: (a) una regla da un resultado ambiguo o no se puede aplicar; (b) ningún modelo pasa la selección ni con tolerancia; (c) algo falla dos veces; (d) aparece una decisión de método que no está en este archivo.
   - Mientras una corrida larga ocupa los núcleos, adelantar tareas livianas que no compitan por ellos (descargas, limpieza de datos, código de las fases siguientes, figuras).
   - Avisar siempre el tiempo estimado de las corridas largas.
+  - **Memoria** (equipo de 7.8 GB de RAM; decisión del autor, 2026-12-05): 4 procesos paralelos en vez de 6 (`NCORES`, 4 por defecto en `04_calibracion.R`). **Nunca dos tareas pesadas a la vez**: van en cola, una tras otra. Antes de lanzar cada una, revisar la memoria libre; **si hay menos de 2 GB, esperar y avisar al autor**.
   - Commit local al terminar cada tarea (sin push salvo que el autor lo pida) y resumen corto en la sección "Bitácora de avance": qué se hizo, resultados clave y qué sigue.
 - Toda decisión nueva se documenta en este archivo (CLAUDE.md), en la sección de su fase.
 - Las corridas largas (calibración, descargas) van en segundo plano, avisando el tiempo estimado; no dejar al autor esperando sin noticias.
@@ -302,9 +303,14 @@ Seleccionados (mejor AICc de cada partición y M):
 | checkerboard | M2 | set1 l rm2 | 1.24 | 0.017 | 573 | 2.2 | 0.58 | 0.04 | 0.02 | 0.20 | 0.95 |
 
 **Aplicación de la regla de partición**: con franjas, candidatos con pROC p < 0.05 y ≤ 1 presencia de evaluación omitida: **9 en M1** (6 con 0 omitidas) y **6 en M2** (todas con 1 omitida). La regla se cumple en ambas M → **partición principal: franjas**; bloques como sensibilidad; checkerboard descartado. Background principal: uniforme (regla 2). Los 3 puntos de Brasil se predicen presentes con todos los seleccionados (dentro de M1; fuera de M2).
+**Confirmado por el autor (2026-12-05): partición principal franjas y background uniforme**, por las reglas fijadas. Bloques y el background con sesgo se reportan como sensibilidad.
 Observación (sin decisión nueva): con franjas el AUC de evaluación es bajo (0.52-0.61) y el TSS casi 0 (0.01-0.10), con sensibilidad ~1 y especificidad sobre el background ~0.1: el umbral de 5 % de omisión de calibración deja casi todo el background por encima del umbral en las franjas de evaluación. Es esperable en una transferencia espacial con datos de solo presencia, pero debe discutirse.
 
 **Prueba con background con sesgo (`BG_SESGO=1`)**: incompleta. El primer intento falló al crear el clúster paralelo (2 de 6 procesos no conectaron, con el sistema sin memoria libre); el segundo lo detuvo Claude Code por falta de memoria del sistema tras terminar bloques en M1 y M2. Pendiente de relanzar cuando haya memoria (equipo de 7.8 GB de RAM).
+
+### Discusión (anotación del autor, 2026-12-05; no cambia decisiones)
+- La discriminación es baja en las **tres** particiones (AUC de evaluación 0.52-0.72, TSS ~0, especificidad sobre el background ~0.1 en franjas), así que es una propiedad de los datos y no de la partición. Discutir con Nair, Nakazawa & Peterson 2024 (*PLoS ONE*), sobre nichos amplios frente a ausencia de nicho en modelos solo del patógeno.
+- La predicción positiva de los 3 puntos de Brasil es **evidencia débil**, por la baja especificidad.
 
 ### Limitaciones
 - Con ~7-8 presencias por bloque, "omisión ≤ 5 %" (promedio de 4 bloques) equivale a **0 o 1 presencia omitida** en total (1 de 8 en un bloque = 12.5 %, que da 3.1 % de promedio; 2 omitidas ya superan el 5 %). En `franjas`, con una sola partición de 15-16 presencias, equivale a **0 omitidas** (1/15 = 6.7 %). El paso 2 es, por tanto, muy discreto y sensible a una sola presencia.
@@ -313,6 +319,7 @@ Observación (sin decisión nueva): con franjas el AUC de evaluación es bajo (0
 
 ## Fase 5 — Modelo final, proyecciones y MOP (plan; sin código)
 - Modelo(s) seleccionado(s) en la Fase 4, con 10 réplicas bootstrap; mapa de la **mediana** de las réplicas (plan del autor).
+- **Varios seleccionados** (p. ej. M1 con franjas en la prueba: 5 con ΔAICc ≤ 2): se combinan con la **mediana de sus predicciones** (criterio propio; decisión del autor, 2026-12-05).
 - Proyección al clima actual y a los 12 escenarios CMIP6 (3 GCM × 2 SSP × 2 periodos) **sin clamping** (plan del autor), con análisis **MOP** de extrapolación (Owens et al. 2013, *Ecol. Model.* 263:10-18; cita aprobada por el autor).
 - Revisar el cambio de la colinealidad de los sets con las capas CMIP6, porque la estructura de correlación puede cambiar en el futuro (ítem D7 de Feng et al. 2019, *Nat. Ecol. Evol.*).
 - Antes de proyectar: descargar el clima futuro (`02_variables.R futuro`, 12 archivos de ~440 MB) en el equipo nuevo.
@@ -337,7 +344,8 @@ Observación (sin decisión nueva): con franjas el AUC de evaluación es bajo (0
 - Descarga GBIF 0012519-261118162104854 (DOI 10.15468/dl.skvdtj; 10 048 registros; ver `data/raw/gbif_descarga_tcacao.txt`). No requiere credenciales: usa la descarga existente.
 - Mismo criterio y orden que *M. roreri*: `cc_val`; sin FOSSIL_SPECIMEN ni LIVING_SPECIMEN (para el cacao, los LIVING_SPECIMEN son jardines botánicos y colecciones vivas; no hay excepción como la de CMCL); `cc_zero`; caja de América tropical; incertidumbre ≤ 5 km (NA conservados); `cc_cen`, `cc_cap`, `cc_inst`; mar (GADM + 2 km); > 2000 m en el DEM; duplicados de coordenadas. No aplican el filtro de ADN ambiental ni las exclusiones manuales de *M. roreri*.
 - Resultado de la limpieza (`outputs/tables/bitacora_limpieza_tcacao.csv`): 10 048 → **6 032** coordenadas únicas (`data/processed/tcacao_limpio.csv`). Mayores pérdidas: fuera de la caja tropical 1 255 (cacao cultivado fuera del Neotrópico), duplicados 2 074, incertidumbre > 5 km 294, capitales 169, LIVING/FOSSIL 166. Por país: Colombia 2 400, Costa Rica 751, Ecuador 507, Brasil 477, México 391, Perú 275.
-- **Adelgazamiento a 5 km: pendiente.** Con 6 032 registros, `spThin` necesita una matriz de distancias de ~280 MB (y copias); el primer intento (1 réplica, para medir el tiempo) falló por falta de memoria mientras corría la prueba de la Fase 4. Reintentar con memoria libre.
+- **Adelgazamiento: un registro por celda de 2.5′** (~5 km, la resolución de las capas), elegido al azar con `set.seed(2026)` tras ordenar por coordenada. **Criterio propio** (decisión del autor, 2026-12-05), equivalente en escala al adelgazamiento a 5 km de *M. roreri*. Motivo: `spThin` no cabe en memoria con 6 032 registros (matriz de distancias de ~280 MB y copias; falló por memoria el 2026-12-05). Salida: `data/processed/tcacao_celda2.5m.csv`. Diferencia con *M. roreri*: spThin garantiza ≥ 5 km entre registros; una celda por registro permite registros a menos de 5 km si están en celdas vecinas.
+- **Antes de grinnell para el cacao**: estimar memoria y tiempo con ese número de presencias y avisar al autor si no cabe (decisión del autor, 2026-12-05).
 - **Mapa de riesgo por suma de mapas binarios**, adaptado a dos especies; se describe como "adaptado de Ramírez-Gil et al. 2021, Fig. 4" (decisión del autor, 2026-12-05, fijada antes de ver los resultados porque no es posible consultar al profesor). La ausencia del tercer modelo (patógeno sobre otros hospederos) se justifica con el conteo de la sección Exploratorio: 1 localidad a 5 km.
 
 | Código | Categoría | Definición |

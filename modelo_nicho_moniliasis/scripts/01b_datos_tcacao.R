@@ -6,13 +6,12 @@
 # requiere credenciales.
 #
 # Ejecutar desde la raíz de modelo_nicho_moniliasis/.
-#   Rscript scripts/01b_datos_tcacao.R            # limpieza + adelgazamiento a 5 km
+#   Rscript scripts/01b_datos_tcacao.R            # limpieza + un registro por celda de 2.5' (~5 km)
 #   SOLO_LIMPIEZA=1 Rscript scripts/01b_datos_tcacao.R   # solo limpieza (para revisar el N)
 # =============================================================================
 
 suppressPackageStartupMessages({
   library(CoordinateCleaner)
-  library(spThin)
   library(terra)
   library(geodata)
   library(dplyr)
@@ -25,8 +24,6 @@ for (d in c("data/processed", "outputs/tables")) dir.create(d, recursive = TRUE,
 # Parámetros (los mismos de 01_datos.R) -----------------------------------------
 CAJA       <- c(xmin = -120, xmax = -30, ymin = -25, ymax = 25)
 INCERT_MAX <- 5000    # m
-THIN_KM    <- 5
-THIN_REPS  <- 100
 BUF_MAR_M  <- 2000    # criterio propio: tolerancia costera por generalización de polígonos
 ELEV_MAX   <- 2000    # m, DEM WorldClim; margen conservador sobre el rango del cacao (ver CLAUDE.md, Fase 1)
 F_META     <- "data/raw/gbif_descarga_tcacao.txt"
@@ -113,15 +110,18 @@ cat("\n===== Bitácora de limpieza de T. cacao =====\n"); print(as.data.frame(bi
 cat("\n===== Registros limpios por país =====\n"); print(as.data.frame(count(limpio, pais, sort = TRUE)), row.names = FALSE)
 if (Sys.getenv("SOLO_LIMPIEZA") == "1") quit(save = "no")
 
-# Adelgazamiento (spThin, 5 km, 100 réplicas; mismo procedimiento que M. roreri) --------------
+# Adelgazamiento: un registro por celda de 2.5' (~5 km, la resolución de las capas) -------------
+# spThin no cabe en memoria con ~6000 registros (matriz de distancias de ~280 MB y copias, en un equipo
+# de 7.8 GB). Criterio propio (decisión del autor, 2026-12-05), equivalente en escala al adelgazamiento
+# a 5 km de M. roreri: se elige al azar un registro por celda (set.seed(2026)); las filas se ordenan
+# antes por coordenada para que el resultado solo dependa de las coordenadas.
+plantilla <- terra::rast("data/env/present/wc21_2.5m_bio_neotropico.tif")[[1]]
 set.seed(2026)
-th <- spThin::thin(loc.data = as.data.frame(arrange(limpio, lon, lat)), lat.col = "lat", long.col = "lon",
-                   spec.col = "especie", thin.par = THIN_KM, reps = THIN_REPS,
-                   locs.thinned.list.return = TRUE, write.files = FALSE,
-                   write.log.file = FALSE, verbose = FALSE)
-mejor <- th[[which.max(vapply(th, nrow, integer(1)))]]
-thin <- limpio |> semi_join(mejor, by = c(lon = "Longitude", lat = "Latitude"))
-write_csv(select(thin, especie, lon, lat, pais), sprintf("data/processed/tcacao_thin%dkm.csv", THIN_KM))
-bitacora <- registrar(thin, nrow(limpio), paste0("Adelgazamiento spThin ", THIN_KM, " km (mejor de ", THIN_REPS, " réplicas)"))
+thin <- limpio |> arrange(lon, lat) |>
+  mutate(celda = terra::cellFromXY(plantilla, cbind(lon, lat))) |>
+  group_by(celda) |> slice_sample(n = 1) |> ungroup() |> arrange(lon, lat)
+write_csv(select(thin, especie, lon, lat, pais, celda), "data/processed/tcacao_celda2.5m.csv")
+bitacora <- registrar(thin, nrow(limpio), "Adelgazamiento: 1 registro al azar por celda de 2.5' (~5 km; set.seed(2026))")
 write_csv(bitacora, "outputs/tables/bitacora_limpieza_tcacao.csv")
-cat("\nLimpio:", nrow(limpio), "| adelgazado a", THIN_KM, "km:", nrow(thin), "\n")
+cat("\nLimpio:", nrow(limpio), "| un registro por celda de 2.5':", nrow(thin), "\n")
+cat("Por país:\n"); print(as.data.frame(count(thin, pais, sort = TRUE)), row.names = FALSE)

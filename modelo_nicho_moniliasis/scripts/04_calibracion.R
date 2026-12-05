@@ -65,7 +65,8 @@ UMBRAL   <- 0.05        # omisión de calibración para binarizar, TSS y matriz 
                         # (Ramírez-Gil & Peterson 2019; Ramírez-Gil et al. 2021)
 CHECKER_AGG <- c(10, 2) # get.checkerboard jerárquico (4 grupos): celdas de 10 x 2.5' (~46 km) y
                         # agregación x2 (~93 km). Criterio propio.
-NCORES   <- max(1, detectCores() - 2)
+# 4 procesos paralelos (decisión del autor, 2026-12-05: equipo de 7.8 GB de RAM); NCORES=... lo cambia
+NCORES   <- min(as.integer(Sys.getenv("NCORES", "4")), max(1, detectCores() - 2))
 
 # Background con sesgo de muestreo (BG_SESGO=1). Criterio propio: densidad de registros de
 # T. cacao suavizada con un kernel gaussiano, como en el enfoque de grupo objetivo (Phillips et al. 2009)
