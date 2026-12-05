@@ -1,0 +1,31 @@
+particion,M,set,Features,R_multiplier,localidad,departamento,anio,dentro_de_M,idoneidad_cloglog,umbral_cloglog,predicho_presente
+bloques,M1,set2,lq,2,"Pomar urbano, Cruzeiro do Sul",Acre,2021,TRUE,0.4695803001176774,0.25480837092497854,TRUE
+bloques,M1,set2,lq,2,Tabatinga,Amazonas,2023,TRUE,0.31160028648756066,0.25480837092497854,TRUE
+bloques,M1,set2,lq,2,Benjamin Constant,Amazonas,2023,TRUE,0.3863404693960373,0.25480837092497854,TRUE
+bloques,M2,set1,l,2,"Pomar urbano, Cruzeiro do Sul",Acre,2021,FALSE,0.5816921493484902,0.4616783300078175,TRUE
+bloques,M2,set1,l,2,Tabatinga,Amazonas,2023,FALSE,0.6425179874800702,0.4616783300078175,TRUE
+bloques,M2,set1,l,2,Benjamin Constant,Amazonas,2023,FALSE,0.6511559900527475,0.4616783300078175,TRUE
+franjas,M1,set2,l,1,"Pomar urbano, Cruzeiro do Sul",Acre,2021,TRUE,0.3915255416272526,0.1933500198183657,TRUE
+franjas,M1,set2,l,1,Tabatinga,Amazonas,2023,TRUE,0.28791096000096505,0.1933500198183657,TRUE
+franjas,M1,set2,l,1,Benjamin Constant,Amazonas,2023,TRUE,0.3513261059354841,0.1933500198183657,TRUE
+franjas,M1,set2,l,2,"Pomar urbano, Cruzeiro do Sul",Acre,2021,TRUE,0.4301083813637121,0.23810511561481962,TRUE
+franjas,M1,set2,l,2,Tabatinga,Amazonas,2023,TRUE,0.3422967954060294,0.23810511561481962,TRUE
+franjas,M1,set2,l,2,Benjamin Constant,Amazonas,2023,TRUE,0.40283052573101197,0.23810511561481962,TRUE
+franjas,M1,set1,l,1,"Pomar urbano, Cruzeiro do Sul",Acre,2021,TRUE,0.4083839553308254,0.18142374501627695,TRUE
+franjas,M1,set1,l,1,Tabatinga,Amazonas,2023,TRUE,0.29130365738022734,0.18142374501627695,TRUE
+franjas,M1,set1,l,1,Benjamin Constant,Amazonas,2023,TRUE,0.36048399183015334,0.18142374501627695,TRUE
+franjas,M1,set1,lq,2,"Pomar urbano, Cruzeiro do Sul",Acre,2021,TRUE,0.4715625175428281,0.23491892739290568,TRUE
+franjas,M1,set1,lq,2,Tabatinga,Amazonas,2023,TRUE,0.33837730900658214,0.23491892739290568,TRUE
+franjas,M1,set1,lq,2,Benjamin Constant,Amazonas,2023,TRUE,0.4219476496254072,0.23491892739290568,TRUE
+franjas,M1,set1,l,2,"Pomar urbano, Cruzeiro do Sul",Acre,2021,TRUE,0.4442056601349499,0.22908563524158515,TRUE
+franjas,M1,set1,l,2,Tabatinga,Amazonas,2023,TRUE,0.3436135380143691,0.22908563524158515,TRUE
+franjas,M1,set1,l,2,Benjamin Constant,Amazonas,2023,TRUE,0.409097766686241,0.22908563524158515,TRUE
+franjas,M2,set1,lq,1,"Pomar urbano, Cruzeiro do Sul",Acre,2021,FALSE,0.5884529703560524,0.46261054510841004,TRUE
+franjas,M2,set1,lq,1,Tabatinga,Amazonas,2023,FALSE,0.6081913838070878,0.46261054510841004,TRUE
+franjas,M2,set1,lq,1,Benjamin Constant,Amazonas,2023,FALSE,0.6243575075916039,0.46261054510841004,TRUE
+checkerboard,M1,set2,lq,1,"Pomar urbano, Cruzeiro do Sul",Acre,2021,TRUE,0.47070610404496327,0.20463178901474294,TRUE
+checkerboard,M1,set2,lq,1,Tabatinga,Amazonas,2023,TRUE,0.23613667231492097,0.20463178901474294,TRUE
+checkerboard,M1,set2,lq,1,Benjamin Constant,Amazonas,2023,TRUE,0.3168004861919862,0.20463178901474294,TRUE
+checkerboard,M2,set1,l,2,"Pomar urbano, Cruzeiro do Sul",Acre,2021,FALSE,0.5816921493484902,0.4616783300078175,TRUE
+checkerboard,M2,set1,l,2,Tabatinga,Amazonas,2023,FALSE,0.6425179874800702,0.4616783300078175,TRUE
+checkerboard,M2,set1,l,2,Benjamin Constant,Amazonas,2023,FALSE,0.6511559900527475,0.4616783300078175,TRUE

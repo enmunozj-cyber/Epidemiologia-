@@ -1,0 +1,14 @@
+paso,filtro,n_antes,n_eliminados,n_restantes
+0,"Descarga GBIF 0012519-261118162104854 (hasCoordinate, sin geospatial issue, PRESENT)",10048,0,10048
+1,Sin coordenadas numéricas,10048,0,10048
+2,Coordenadas inválidas (cc_val),10048,0,10048
+3,basisOfRecord FOSSIL_SPECIMEN y LIVING_SPECIMEN (jardines botánicos y colecciones vivas),10048,166,9882
+4,"Coordenadas cero / 0,0 (cc_zero, buffer 0.5°)",9882,0,9882
+5,"Fuera de América tropical (lon -120 a -30, lat -25 a 25)",9882,1255,8627
+6,coordinateUncertaintyInMeters > 5000 (NA conservados),8627,294,8333
+7,"Centroides de país (cc_cen, buffer 1 km)",8333,6,8327
+8,"Capitales (cc_cap, buffer 10 km)",8327,169,8158
+9,"Instituciones de biodiversidad (cc_inst, buffer 100 m)",8158,20,8138
+10,En el mar (fuera de tierra + 2 km),8138,11,8127
+11,"Fuera del rango altitudinal (> 2000 m, DEM)",8127,21,8106
+12,Duplicados exactos de coordenadas,8106,2074,6032

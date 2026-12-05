@@ -6,7 +6,12 @@ Bitácora de decisiones del proyecto (insumo para el reporte ODMAP; Zurell et al
 - Responder en español, al grano, sin pasos de verificación innecesarios.
 - No generar archivos ni código que no se pidan.
 - Al proponer un método, separar lo respaldado en literatura (con cita) de lo que es criterio propio.
-- Ir fase por fase: **no pasar a la siguiente sin confirmación explícita del autor**.
+- **Forma de trabajo hasta el 10 de diciembre de 2026** (decisión del autor, 2026-12-05; reemplaza "no pasar a la siguiente fase sin confirmación explícita del autor"). El computador debe estar ocupado de día y de noche:
+  - Encadenar las tareas sin esperar al autor cuando el paso siguiente no requiera una decisión nueva: aplicar las reglas ya fijadas en este archivo y seguir con la siguiente tarea del orden de prioridad (sección "Alcance y prioridades").
+  - Detenerse y esperar al autor **solo** si: (a) una regla da un resultado ambiguo o no se puede aplicar; (b) ningún modelo pasa la selección ni con tolerancia; (c) algo falla dos veces; (d) aparece una decisión de método que no está en este archivo.
+  - Mientras una corrida larga ocupa los núcleos, adelantar tareas livianas que no compitan por ellos (descargas, limpieza de datos, código de las fases siguientes, figuras).
+  - Avisar siempre el tiempo estimado de las corridas largas.
+  - Commit local al terminar cada tarea (sin push salvo que el autor lo pida) y resumen corto en la sección "Bitácora de avance": qué se hizo, resultados clave y qué sigue.
 - Toda decisión nueva se documenta en este archivo (CLAUDE.md), en la sección de su fase.
 - Las corridas largas (calibración, descargas) van en segundo plano, avisando el tiempo estimado; no dejar al autor esperando sin noticias.
 - Métricas obligatorias en las fases de modelado: ROC parcial, omisión (5 % y 10 %), AICc, Boyce continuo, TSS, AUC; para mapas binarizados, matriz de confusión con FP y FN, sensibilidad, especificidad y F1, indicando el umbral.
@@ -21,10 +26,27 @@ Curso de Joaquín Guillermo Ramírez-Gil (profesor). Metodología de referencia:
 2. Variables ambientales — **confirmada** (reproducida en el equipo nuevo el 2026-12-05 y reconfirmada por el autor; ver Fase 2)
 3. Área M — **confirmada**
 4. Calibración (kuenm2) — **en curso**: `scripts/04_calibracion.R` modificado el 2026-12-05 (particiones, umbral de 5 %, matriz de confusión por bloque, evaluación independiente, opción `BG_SESGO`). La prueba reducida anterior (`PRUEBA=1`, bloques de `get.block`, umbral de 10 %) **terminó en M1** (12 candidatos, `outputs/tables/calibracion_M1.csv`) y **no tiene salida en M2**. El 2026-12-05 se relanzó por error una prueba reducida antes de la instrucción del autor; se detuvo en M1/set3 sin escribir salidas. La corrida completa no se ha hecho. Siguiente paso: prueba reducida con las tres particiones en M1 y M2, tras la confirmación de la Fase 2 por el autor; **el autor elige la partición**.
-5. Modelo final, proyecciones a futuro y MOP — plan documentado
+5. Modelo final, proyecciones a futuro y MOP — plan documentado (en el plan del 2026-12-05 cubre a *M. roreri* y a *T. cacao*)
 6. Espacio ambiental: elipsoides de volumen mínimo (ntbox) y modelo nulo — plan documentado
 7. Modelo de *T. cacao*, componente B del BAM y mapa de riesgo — plan documentado
 8. Reporte ODMAP
+
+## Alcance y prioridades (decisión del autor, 2026-12-05)
+Exposición: **jueves 10 de diciembre de 2026**; el artículo ya está atrasado. **No se recorta nada**: 12 escenarios CMIP6, M de *T. cacao* con grinnell (como para *M. roreri*) y sensibilidad al adelgazamiento.
+
+Orden de prioridad:
+1. **Núcleo**
+   - *M. roreri*: calibración completa con la partición y el background principales → modelo final → proyecciones a los 12 escenarios + MOP.
+   - *T. cacao*: Fases 1 a 5, con M simulada con grinnell.
+   - Fase 6: elipsoides, Jaccard, modelo nulo y sensibilidad con y sin la presencia sobre *T. bicolor*.
+   - Fase 7: mapa de riesgo.
+2. **Sensibilidades** (después del núcleo): la partición no elegida, el background con sesgo y el adelgazamiento a 10 y 20 km.
+
+## Bitácora de avance
+Resumen corto por tarea terminada: qué se hizo, resultados clave y qué sigue. Lo más reciente va al final.
+
+- **2026-12-05 — Equipo nuevo y Fase 4 preparada** (commit a5dec0a). R 4.5.3 y paquetes instalados; `renv.lock` completo; Fase 2 reproducida idéntica; script de la Fase 4 con particiones, umbral de 5 %, matriz por bloque, evaluación independiente y `BG_SESGO`; plan de las Fases 5 a 7; tercer modelo excluido (1 localidad). Colinealidad con el background con sesgo: los 3 sets cumplen. **Sigue**: prueba reducida comparativa (en curso), descarga CMIP6 y Fase 1 de *T. cacao*.
+- **2026-12-05 — Prueba reducida comparativa (uniforme), limpieza de *T. cacao* y criterios fijados.** Prueba con background uniforme completa: **por la regla del autor, partición principal = franjas** (M1: 9 candidatos cumplen, 6 sin omisión; M2: 6 cumplen, con tolerancia). Criterios de partición, background y mapa de riesgo fijados antes de los resultados. *T. cacao*: 6 032 registros limpios. **Detenido por falta de memoria** (RAM 7.8 GB, ~1 GB libre): prueba con sesgo (solo terminó bloques), descarga CMIP6 (3 de 12 escenarios; se borró un archivo incompleto) y `spThin` de *T. cacao*. **Sigue** (cuando haya memoria): calibración completa de *M. roreri* (franjas, uniforme) → CMIP6 → `spThin` de *T. cacao* → prueba con sesgo (sensibilidad).
 
 ## Entorno
 - R 4.5.3 (Windows, ucrt): `"C:\Program Files\R\R-4.5.3\bin\Rscript.exe"`. Los scripts se ejecutan **desde `modelo_nicho_moniliasis/`** (raíz del proyecto, dentro del repositorio `Epidemiologia-`; antes se llamaba `proyecto_moniliasis/`, nombre unificado el 2026-12-05 en scripts y en este archivo).
@@ -238,9 +260,51 @@ Diseño (sin resultados de la corrida completa todavía):
 - Respaldo: background con el mismo sesgo que las presencias, enfoque de grupo objetivo (Phillips et al. 2009, *Ecol. Appl.* 19:181-197). Aplicarlo con la densidad del hospedero es **criterio propio**.
 - Detalles (criterio propio): limpieza mínima de *T. cacao* (sin FOSSIL/LIVING_SPECIMEN, para excluir jardines botánicos; incertidumbre ≤ 5 km con NA conservados; `cc_val`, `cc_zero`, `cc_cen`, `cc_cap`, `cc_inst`; una coordenada por sitio). Conteo de registros a 10′, suavizado con un kernel gaussiano (σ = 50 km), remuestreado a 2.5′, enmascarado a M, y 10 000 celdas muestreadas sin reemplazo con probabilidad proporcional a la densidad (`set.seed(2026)`). El margen de 3σ alrededor de M deja que los registros justo fuera de M aporten densidad.
 - Prueba (2026-12-05, archivo temporal): 10 048 registros → 7 012 coordenadas únicas; celdas con densidad > 0: 221 851 en M1 y 56 063 en M2; 10 000 puntos en cada M. El script lo guarda en `data/processed/background_<M>_sesgo_tcacao.csv` la primera vez que se usa.
-- Pendiente: revisar la colinealidad de los sets sobre el background con sesgo.
+- Colinealidad de los sets sobre el background con sesgo (2026-12-05; mismos criterios que en la Fase 3): **los tres sets cumplen |r| ≤ 0.8 en ambas M**.
+
+| Set | M1 con sesgo: max abs(r) | M1: max VIF | M2 con sesgo: max abs(r) | M2: max VIF |
+|---|---|---|---|---|
+| set1 | 0.43 (bio13–bio14) | 1.60 | 0.46 (bio1–bio13) | 1.78 |
+| set2 | 0.78 (bio12–bio14) | 3.13 | 0.61 (bio12–bio14) | 2.68 |
+| set3 | 0.47 (bio13–bio17) | 1.59 | 0.50 (bio6–bio13) | 2.06 |
+
+  Con el background uniforme se reprodujeron los max abs(r) de la Fase 3; los VIF varían en el segundo decimal (p. ej. M1/set2: 3.71 frente a 3.59) porque `usdm::vif` calcula sobre una submuestra aleatoria de 5 000 puntos. Backgrounds guardados en `data/processed/background_M1_sesgo_tcacao.csv` y `background_M2_sesgo_tcacao.csv`.
 
 **Salidas**: llevan el sufijo de la partición, más `_bgsesgo` y `_prueba` cuando corresponde (p. ej. `calibracion_M1_franjas_prueba.csv`). En modo comparación: `comparacion_particiones_comparacion*.csv` (presencias por bloque, pROC, omisión 5 %, AICc, AUC de evaluación, Boyce, TSS y sensibilidad por bloque de los seleccionados). `outputs/tables/calibracion_M1.csv` (sin sufijo) es la prueba reducida anterior: bloques y umbral de 10 % para el TSS.
+
+### Criterios de decisión fijados ANTES de ver la prueba reducida comparativa (decisión del autor, 2026-12-05)
+No es posible consultar al profesor; los criterios se fijan de antemano.
+1. **Partición.** Principal: **franjas de latitud** (método de Ramírez-Gil et al. 2021), si al menos un candidato tiene pROC p < 0.05 y omite **como máximo 1 presencia de evaluación** (1/16 = 6.25 %, 1/15 = 6.7 %). Justificación (corregida el 2026-12-05): Ramírez-Gil et al. 2021 seleccionaron modelos con OR < 6.2 % (el 7.3 % de su Tabla 1 era un candidato no seleccionado). Con 15-16 presencias de evaluación, la menor omisión posible distinta de cero es 6.3-6.7 %, así que ese corte equivaldría a exigir 0 omisiones; aceptar 1 omisión es una **flexibilización mínima de ese umbral (criterio propio)**. Si ningún candidato cumple, la principal son los **bloques** (`get.block`). La partición no elegida se reporta como sensibilidad. **Checkerboard se descarta** por el desbalance de presencias en M2 (5/4/7/15).
+2. **Background.** Principal: **uniforme** (como en el artículo, que solo menciona el sesgo de muestreo como limitación). El background con sesgo de *T. cacao* se reporta como **sensibilidad**: si el modelo seleccionado y las métricas son similares, se reporta robustez al sesgo de muestreo; si no, se discute como limitación.
+3. Mapa de riesgo: ver Fase 7.
+
+### Prueba reducida comparativa — background uniforme (2026-12-05, 22.6 min)
+`PRUEBA=1 PARTICION=bloques,franjas,checkerboard`; 12 candidatos por partición y M (3 sets × l, lq × rm 1, 2). Salidas: `outputs/tables/calibracion_<M>_<partición>_prueba.csv`, `comparacion_particiones_comparacion_prueba.csv`, `seleccionados_comparacion_prueba.csv`, `evaluacion_independiente_comparacion_prueba.csv`.
+
+| Partición | M | Presencias por grupo | Paso 1 (pROC) | Paso 2 (omisión) | Seleccionados | Criterio de omisión |
+|---|---|---|---|---|---|---|
+| bloques | M1 | 8/7/8/7 | 12/12 | 2 | 1 | estricto |
+| bloques | M2 | 8/8/8/7 | 12/12 | 6 | 1 | estricto |
+| franjas | M1 | 8/7/7/8 (evaluación 15) | 12/12 | 6 | 5 | estricto (6 candidatos omiten 0) |
+| franjas | M2 | 8/8/7/8 (evaluación 16) | 12/12 | 6 | 1 | tolerancia: ≤ 0.072 (ninguno omite 0; mínimo 1/16) |
+| checkerboard | M1 | 6/11/7/6 | 11/12 | 7 | 1 | tolerancia: ≤ 0.093 |
+| checkerboard | M2 | 5/4/7/15 | 12/12 | 6 | 1 | estricto |
+
+Seleccionados (mejor AICc de cada partición y M):
+
+| Partición | M | Modelo | pROC ratio | Omisión 5 % | AICc | ΔAICc (todos) | AUC eval | AUCdiff | Boyce | TSS | Sensib. por bloque |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bloques | M1 | set2 lq rm2 | 1.21 | 0.031 | 544 | 6.4 | 0.63 | 0.10 | 0.42 | 0.10 | 0.90 |
+| bloques | M2 | set1 l rm2 | 1.27 | 0.031 | 573 | 2.2 | 0.57 | 0.06 | −0.04 | 0.15 | 0.94 |
+| franjas | M1 | set2 l rm1 (+4 con ΔAICc ≤ 2) | 1.13 | 0 | 545 | 7.4 | 0.61 | 0.17 | 0.48 | 0.09 | 1.00 |
+| franjas | M2 | set1 lq rm1 | 1.16 | 0.063 | 570 | 0 | 0.52 | 0.20 | 0.60 | 0.01 | 0.81 |
+| checkerboard | M1 | set2 lq rm1 | 1.21 | 0.083 | 537 | 0 | 0.72 | 0.02 | 0.71 | 0.05 | 0.88 |
+| checkerboard | M2 | set1 l rm2 | 1.24 | 0.017 | 573 | 2.2 | 0.58 | 0.04 | 0.02 | 0.20 | 0.95 |
+
+**Aplicación de la regla de partición**: con franjas, candidatos con pROC p < 0.05 y ≤ 1 presencia de evaluación omitida: **9 en M1** (6 con 0 omitidas) y **6 en M2** (todas con 1 omitida). La regla se cumple en ambas M → **partición principal: franjas**; bloques como sensibilidad; checkerboard descartado. Background principal: uniforme (regla 2). Los 3 puntos de Brasil se predicen presentes con todos los seleccionados (dentro de M1; fuera de M2).
+Observación (sin decisión nueva): con franjas el AUC de evaluación es bajo (0.52-0.61) y el TSS casi 0 (0.01-0.10), con sensibilidad ~1 y especificidad sobre el background ~0.1: el umbral de 5 % de omisión de calibración deja casi todo el background por encima del umbral en las franjas de evaluación. Es esperable en una transferencia espacial con datos de solo presencia, pero debe discutirse.
+
+**Prueba con background con sesgo (`BG_SESGO=1`)**: incompleta. El primer intento falló al crear el clúster paralelo (2 de 6 procesos no conectaron, con el sistema sin memoria libre); el segundo lo detuvo Claude Code por falta de memoria del sistema tras terminar bloques en M1 y M2. Pendiente de relanzar cuando haya memoria (equipo de 7.8 GB de RAM).
 
 ### Limitaciones
 - Con ~7-8 presencias por bloque, "omisión ≤ 5 %" (promedio de 4 bloques) equivale a **0 o 1 presencia omitida** en total (1 de 8 en un bloque = 12.5 %, que da 3.1 % de promedio; 2 omitidas ya superan el 5 %). En `franjas`, con una sola partición de 15-16 presencias, equivale a **0 omitidas** (1/15 = 6.7 %). El paso 2 es, por tanto, muy discreto y sensible a una sola presencia.
@@ -266,9 +330,15 @@ Diseño (sin resultados de la corrida completa todavía):
 | Elevación | indirecta (actúa a través de la temperatura); refuerza su exclusión de los sets | Hutchinson; Cuervo 2020 |
 | *T. cacao* | bionómica (recurso) | Hutchinson; Cuervo 2020 |
 
-## Fase 7 — Componente B del BAM: modelo de *T. cacao* y mapa de riesgo (plan; sin código)
-- Modelo de *T. cacao* con el mismo flujo que *M. roreri* (Fases 1 a 5).
-- **Mapa de riesgo por suma de mapas binarios** (Fig. 4 de Ramírez-Gil et al. 2021), adaptado a dos especies (criterio propio, **pendiente de confirmar con el profesor**):
+## Fase 7 — Componente B del BAM: modelo de *T. cacao* y mapa de riesgo
+- Modelo de *T. cacao* con el mismo flujo que *M. roreri* (Fases 1 a 5), con M simulada con grinnell.
+
+### *T. cacao* — Fase 1, presencias (`scripts/01b_datos_tcacao.R`, 2026-12-05)
+- Descarga GBIF 0012519-261118162104854 (DOI 10.15468/dl.skvdtj; 10 048 registros; ver `data/raw/gbif_descarga_tcacao.txt`). No requiere credenciales: usa la descarga existente.
+- Mismo criterio y orden que *M. roreri*: `cc_val`; sin FOSSIL_SPECIMEN ni LIVING_SPECIMEN (para el cacao, los LIVING_SPECIMEN son jardines botánicos y colecciones vivas; no hay excepción como la de CMCL); `cc_zero`; caja de América tropical; incertidumbre ≤ 5 km (NA conservados); `cc_cen`, `cc_cap`, `cc_inst`; mar (GADM + 2 km); > 2000 m en el DEM; duplicados de coordenadas. No aplican el filtro de ADN ambiental ni las exclusiones manuales de *M. roreri*.
+- Resultado de la limpieza (`outputs/tables/bitacora_limpieza_tcacao.csv`): 10 048 → **6 032** coordenadas únicas (`data/processed/tcacao_limpio.csv`). Mayores pérdidas: fuera de la caja tropical 1 255 (cacao cultivado fuera del Neotrópico), duplicados 2 074, incertidumbre > 5 km 294, capitales 169, LIVING/FOSSIL 166. Por país: Colombia 2 400, Costa Rica 751, Ecuador 507, Brasil 477, México 391, Perú 275.
+- **Adelgazamiento a 5 km: pendiente.** Con 6 032 registros, `spThin` necesita una matriz de distancias de ~280 MB (y copias); el primer intento (1 réplica, para medir el tiempo) falló por falta de memoria mientras corría la prueba de la Fase 4. Reintentar con memoria libre.
+- **Mapa de riesgo por suma de mapas binarios**, adaptado a dos especies; se describe como "adaptado de Ramírez-Gil et al. 2021, Fig. 4" (decisión del autor, 2026-12-05, fijada antes de ver los resultados porque no es posible consultar al profesor). La ausencia del tercer modelo (patógeno sobre otros hospederos) se justifica con el conteo de la sección Exploratorio: 1 localidad a 5 km.
 
 | Código | Categoría | Definición |
 |---|---|---|
