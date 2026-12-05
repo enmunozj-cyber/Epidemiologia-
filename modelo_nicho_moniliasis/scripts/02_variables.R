@@ -1,7 +1,7 @@
 # =============================================================================
 # 02_variables.R — Fase 2: variables ambientales y reducción de colinealidad
 #
-# Uso (desde la raíz de proyecto_moniliasis/):
+# Uso (desde la raíz de modelo_nicho_moniliasis/):
 #   Rscript scripts/02_variables.R presente   # clima actual + colinealidad + sets
 #   Rscript scripts/02_variables.R futuro     # CMIP6 (pesado: 12 archivos globales)
 #   Rscript scripts/02_variables.R            # ambos

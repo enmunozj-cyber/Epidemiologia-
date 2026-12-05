@@ -15,20 +15,32 @@ Bitácora de decisiones del proyecto (insumo para el reporte ODMAP; Zurell et al
 ## Objetivo y fases
 ENM de *M. roreri* en el Neotrópico (énfasis en Colombia), clima actual y futuro (SSP2-4.5 y SSP5-8.5), comparado con el modelo del hospedero *Theobroma cacao*.
 
+Curso de Joaquín Guillermo Ramírez-Gil (profesor). Metodología de referencia: Ramírez-Gil, Morales-Osorio & Peterson 2021, *Phytopathologia Mediterranea* 60(3):521-534, doi:10.36253/phyto-12327; y Ramírez-Gil & Peterson 2019, *J. Plant Prot. Res.* 59(2):214-228.
+
 1. Presencias — **confirmada**
-2. Variables ambientales — **confirmada**
+2. Variables ambientales — **confirmada** (reproducida en el equipo nuevo el 2026-12-05 y reconfirmada por el autor; ver Fase 2)
 3. Área M — **confirmada**
-4. Calibración (kuenm2) — **en curso**: `scripts/04_calibracion.R` escrito; la prueba reducida (`PRUEBA=1`) quedó detenida a pedido del autor y la corrida completa no se ha hecho.
-5. Modelo final, proyecciones a futuro y MOP
-6. Elipsoides de volumen mínimo (ntbox)
-7. Modelo de *T. cacao* y superposición
+4. Calibración (kuenm2) — **en curso**: `scripts/04_calibracion.R` modificado el 2026-12-05 (particiones, umbral de 5 %, matriz de confusión por bloque, evaluación independiente, opción `BG_SESGO`). La prueba reducida anterior (`PRUEBA=1`, bloques de `get.block`, umbral de 10 %) **terminó en M1** (12 candidatos, `outputs/tables/calibracion_M1.csv`) y **no tiene salida en M2**. El 2026-12-05 se relanzó por error una prueba reducida antes de la instrucción del autor; se detuvo en M1/set3 sin escribir salidas. La corrida completa no se ha hecho. Siguiente paso: prueba reducida con las tres particiones en M1 y M2, tras la confirmación de la Fase 2 por el autor; **el autor elige la partición**.
+5. Modelo final, proyecciones a futuro y MOP — plan documentado
+6. Espacio ambiental: elipsoides de volumen mínimo (ntbox) y modelo nulo — plan documentado
+7. Modelo de *T. cacao*, componente B del BAM y mapa de riesgo — plan documentado
 8. Reporte ODMAP
 
 ## Entorno
-- R 4.5.3 (Windows, ucrt): `"/c/Program Files/R/R-4.5.3/bin/Rscript.exe"`. Los scripts se ejecutan **desde `proyecto_moniliasis/`**, donde está el `.Renviron` con las credenciales de GBIF (no versionar; nunca escribirlas en código ni mostrarlas).
+- R 4.5.3 (Windows, ucrt): `"C:\Program Files\R\R-4.5.3\bin\Rscript.exe"`. Los scripts se ejecutan **desde `modelo_nicho_moniliasis/`** (raíz del proyecto, dentro del repositorio `Epidemiologia-`; antes se llamaba `proyecto_moniliasis/`, nombre unificado el 2026-12-05 en scripts y en este archivo).
+- Credenciales de GBIF (`GBIF_USER`, `GBIF_PWD`, `GBIF_EMAIL`): en `modelo_nicho_moniliasis/.Renviron`. R lee al iniciar el `.Renviron` del directorio de trabajo; si no existe, el de `~` (en Windows, `Documentos`). Está en `.gitignore`; nunca escribirlas en código ni mostrarlas. Solo las usa `01_datos.R`, que las exige aunque reutilice las descargas existentes (la verificación está antes de la reutilización). En el equipo nuevo (2026-12-05) **todavía no existe** el `.Renviron`; lo crea el autor.
+- Repositorio: GitHub `enmunozj-cyber/Epidemiologia-`. Copia local: `C:\Users\DELL\Epidemiologia-`. Datos no versionados (`.gitignore`): `data/env/`, `data/raw/ecoregions/`, `data/raw/gadm/`; se regeneran con los scripts.
 - Paquetes fijados con `renv` (`renv.lock`). `terra`, `sf`, `CoordinateCleaner` y `geodata` instalados como binarios de CRAN (la compilación de `terra` desde la fuente falló por falta de GDAL en Rtools 4.5); instalar siempre con `type = "binary"`. `grinnell` viene de GitHub (commit 1c40c96).
 - Conflictos de nombres: usar `terra::aggregate()` y `terra::intersect()` cuando hay `dplyr`/`usdm` cargados.
-- Scripts: `01_datos.R`, `02_variables.R` (`presente` / `futuro`), `03_M.R`, `04_calibracion.R` (`PRUEBA=1` para una prueba rápida con 2 features × 2 multiplicadores).
+- Scripts: `01_datos.R`, `02_variables.R` (`presente` / `futuro`), `03_M.R`, `04_calibracion.R` (variables de entorno: `PRUEBA=1` prueba rápida con 2 features × 2 multiplicadores; `PARTICION=bloques|franjas|checkerboard`, o varias separadas por comas para compararlas; `BG_SESGO=1` background con sesgo de muestreo).
+
+### Equipo nuevo y `renv.lock` (2026-12-05)
+- Instalación en un equipo nuevo: R 4.5.3 (winget), `renv::restore()`. Los paquetes con código compilado del lock anterior (`terra`, `sf`, `curl`, etc.) ya no tienen binario en CRAN para esas versiones y no se pueden compilar sin Rtools; se instalaron los **binarios actuales** de CRAN.
+- El `renv.lock` anterior **no incluía** los paquetes de las fases 2 a 4 (`kuenm2`, `ENMeval`, `ecospat`, `usdm`, `grinnell`, `maxnet`, `glmnet`). `renv::snapshot()` del 2026-12-05: 225 paquetes.
+- Versiones clave: kuenm2 0.1.4, ENMeval 2.0.6, ecospat 4.1.4, usdm 2.1-7, grinnell 0.0.22 (GitHub fmachados/grinnell@1c40c96), maxnet 0.1.4, glmnet 5.2, terra 1.9-60, sf 1.1-4, geodata 0.6-9, rgbif 3.9.0, CoordinateCleaner 3.0.1, spThin 0.2.0.
+- **Cambios respecto al lock anterior**: terra 1.9-50 → 1.9-60; sf 1.1-3 → 1.1-4; DBI 1.3.0 → 1.4.0; curl 8.1.0 → 8.2.0; ggplot2 4.0.4 → 4.0.5; xfun 0.62 → 0.63. Efecto en la Fase 2: ninguno (ver la verificación en la Fase 2).
+- `04_calibracion.R` exige kuenm2 0.1.4 (`stopifnot`), porque usa funciones internas (`kuenm2:::glmnet_mx`, `kuenm2:::predict.glmnet_mx`) que pueden cambiar entre versiones.
+- `ntbox` (Fase 6) no está instalado todavía.
 
 ## Fase 1 — Presencias (`scripts/01_datos.R`)
 
@@ -45,6 +57,8 @@ ENM de *M. roreri* en el Neotrópico (énfasis en Colombia), clima actual y futu
 
 ### Criterio de presencia
 El modelo usa solo presencias de la enfermedad asociadas a *Theobroma* o *Herrania* (aislamientos, especímenes o reportes), porque *M. roreri* infecta exclusivamente frutos de esos géneros. Se excluyen los registros de ADN ambiental o metabarcoding (OTU de muestras de suelo, agua o aire, sin hospedero asociado), sin importar su ubicación.
+
+**Presencia sobre *T. bicolor* en Loreto, Perú (−73.43, −3.96; gbifID 3968712479) — se conserva en el conjunto principal** (decisión del autor, 2026-12-05). Es un aislamiento confirmado de *M. roreri* (INSDC Host Organism Sequences, `associatedTaxa` = *Theobroma bicolor*) y cumple el criterio de presencia (género *Theobroma*). El modelo es del nicho del patógeno, no del patógeno en cacao. Es la única de las 31 presencias de 5 km que no es sobre *T. cacao*. Su efecto en la comparación con el nicho del cacao se evalúa en la Fase 6 (sensibilidad con y sin ese punto).
 
 ### Limpieza (orden de aplicación; conteos en `outputs/tables/bitacora_limpieza.csv`)
 1. Coordenadas inválidas (`cc_val`).
@@ -110,7 +124,7 @@ No se filtra por año: 28 de 49 registros limpios no tienen año.
 - bio7 = bio5 − bio6 (colinealidad exacta, VIF infinito).
 - Bloque térmico: bio1 tiene |r| de 0.81 a 0.96 con bio5, bio6, bio10, bio11 y elev. Solo un representante por set (bio1 o bio6).
 - Elevación excluida de los sets (criterio propio): correlacionada con la temperatura (r = −0.81 con bio1, −0.88 con bio10) y estática en las proyecciones a futuro.
-- bio8, bio9, bio18 y bio19 excluidas: combinan temperatura y precipitación y pueden tener discontinuidades artificiales (Booth 2022, Austral Ecology).
+- bio8, bio9, bio18 y bio19 excluidas: combinan temperatura y precipitación y pueden tener discontinuidades artificiales (Escobar et al. 2014, *Geospatial Health* 9:221-229, el mismo criterio que usa el profesor; Booth 2022, *Austral Ecology*).
 - Prioridad a precipitación (Ortega-Andrade et al. 2017: bio13 la más influyente; Jiménez et al. 2022: temperatura y humedad relativa en la epidemiología de M. roreri). WorldClim no ofrece humedad relativa; la precipitación se usa como proxy de humedad.
 
 ### Limitaciones de la fuente climática
@@ -127,6 +141,9 @@ No se filtra por año: 28 de 49 registros limpios no tienen año.
 Valores en las 31 presencias. **Sets ajustados en la fase 3 (2026-11-27)**: se retiró bio15 porque superaba |r| = 0.8 con bio14 y bio17 en el background de M1; se eligió bio15 por ser la variable con menos respaldo (criterio propio), y set1 y set3 se completaron con bio3 y bio2. Sets originales de la fase 2: set1 = bio13, bio14, bio15, bio1, bio2 (0.73 / 2.8); set2 = bio12, bio14, bio15, bio6, bio2, bio3 (0.77 / 4.4); set3 = bio13, bio17, bio15, bio6, bio4 (0.75 / 3.7).
 
 **Fases 1 y 2 confirmadas por el autor el 2026-11-27.**
+
+### Verificación de reproducibilidad en el equipo nuevo (2026-12-05)
+`02_variables.R presente` con terra 1.9-60 y sf 1.1-4 (antes 1.9-50 y 1.1-3), tras descargar de nuevo WorldClim 2.1: `correlacion_pearson.csv`, `pares_correlacionados.csv`, `sets_variables.csv`, `valores_presencias.csv` y `vif.csv` son **idénticos byte a byte** a los versionados (solo cambia el fin de línea, LF/CRLF). `correlacion_variables.png` es visualmente idéntica; el archivo cambia (82 → 171 kB) por la versión del dispositivo gráfico. Se conservaron las versiones del repositorio. Sets: set1 0.468 / 2.08; set2 0.772 / 4.15; set3 0.510 / 2.14 (max |r| / max VIF en las presencias). **Confirmado por el autor el 2026-12-05.**
 
 ## Fase 3 — Área accesible M (`scripts/03_M.R`)
 
@@ -185,11 +202,93 @@ La dispersión asistida por humanos no sigue un kernel de difusión: depende de 
 **Fase 3 confirmada por el autor el 2026-11-27.**
 
 ## Fase 4 — Calibración (`scripts/04_calibracion.R`) — en curso
-Diseño acordado (sin resultados todavía):
+Diseño (sin resultados de la corrida completa todavía):
 - maxnet con `kuenm2` (`prepare_user_data()` + `calibration()`); features l, q, lq, lp, lqp, lqh; multiplicadores de regularización 0.1, 0.25, 0.5, 1, 2, 3, 4; 3 sets → 126 candidatos por M. Solo el set completo de variables (`min_number` = número de variables del set).
 - Presencias del conjunto de 5 km dentro de cada M (M1: 30, sin Tabasco; M2: 31) y los 10 000 puntos de background de cada M.
-- Partición: 4 bloques espaciales de `ENMeval::get.block()`, incorporados con `kuenm2::replace_partition()`. Se usa kuenm2 y no ENMeval porque kuenm2 acepta particiones definidas por el usuario.
+- Se usa kuenm2 y no ENMeval porque kuenm2 acepta particiones definidas por el usuario (`kuenm2::replace_partition()`).
 - Selección en tres pasos (Cobos et al. 2019, PeerJ 7:e6281), entre los 3 sets de cada M: pROC p < 0.05 → omisión (5 %) ≤ 5 % → ΔAICc ≤ 2. Si ningún candidato cumple el paso 2, tolerancia de kuenm2 (omisión mínima + 0.01), marcada en la columna `criterio_omision`. La selección interna de kuenm2 (por set) no se usa.
 - AUC de calibración y evaluación, AUCdiff, Boyce continuo y TSS se calculan por bloque con la misma función de ajuste de kuenm2 (`glmnet_mx`), porque kuenm2 no los reporta.
-- Matriz de confusión de los seleccionados al umbral de 10 % de omisión de entrenamiento; con datos de solo presencia, FP y especificidad se calculan sobre el background, no sobre ausencias reales.
-- Calibración en M1 y M2 por separado; sensibilidad al adelgazamiento (10 y 20 km) con la M principal (M1) y el set del mejor modelo (Lamboley & Fourcade 2024).
+- Calibración en M1 y M2 por separado; sensibilidad al adelgazamiento (10 y 20 km) con la M principal (M1) y el set del mejor modelo (Lamboley & Fourcade 2024). Con varias particiones a la vez (modo comparación) la sensibilidad no se corre: va en la corrida final, con la partición elegida.
+
+### Cambios del 2026-12-05 (instrucciones del autor; script modificado, sin correr la versión completa)
+
+**Particiones (`PARTICION`)** — el autor elige la partición tras la prueba reducida comparativa; no la elige Claude.
+| Opción | Método | Respaldo |
+|---|---|---|
+| `bloques` | 4 bloques de `ENMeval::get.block()` (cortes de latitud y longitud con igual número de presencias) | diseño previo |
+| `franjas` | 4 franjas de latitud con igual número de presencias (de sur a norte); **calibración en las franjas 1 y 3, evaluación en la 2 y la 4** (una sola partición) | Ramírez-Gil et al. 2021. Asignar el background con los mismos cortes de latitud: criterio propio |
+| `checkerboard` | `ENMeval::get.checkerboard()` jerárquico (4 grupos), `aggregation.factor = c(10, 2)`: celdas de 25′ (~46 km) agregadas ×2 (~93 km) | método de ENMeval; el factor de agregación es criterio propio |
+
+- La evaluación es **deliberadamente transferencia espacial**: los datos de evaluación están en otra región que los de calibración. El AUC de evaluación se reporta, pero **no se usa para seleccionar**; la selección sigue siendo pROC → omisión → ΔAICc ≤ 2.
+- En `franjas`, `kuenm2::replace_partition()` exige al menos 2 particiones; el script la aplica con las 4 franjas y luego reemplaza `part_data` por una sola partición de evaluación (franjas 2 y 4). `calibration()` recorre `part_data` con `lapply`, así que funciona con una sola partición.
+- Prueba de funciones (2026-12-05, sin calibrar; set2): presencias por grupo.
+
+| M | bloques | franjas (sur → norte) | checkerboard |
+|---|---|---|---|
+| M1 (n = 30) | 8/7/8/7 | 8/7/7/8 (evaluación: 15 presencias, 4 802 bg) | 6/11/7/6 |
+| M2 (n = 31) | 8/8/8/7 | 8/8/7/8 (evaluación: 16 presencias, 5 693 bg) | 5/4/7/15 (desbalanceado) |
+
+**Umbral**: 5 % de omisión de las presencias de calibración (antes 10 %), para binarizar, para el TSS y para la matriz de confusión (Ramírez-Gil & Peterson 2019; Ramírez-Gil et al. 2021).
+
+**Matriz de confusión por bloque**: antes se ajustaba y evaluaba con los mismos datos, y la sensibilidad salía ≈ 0.95 por construcción. Ahora, por cada bloque: se entrena con los k−1 restantes, el umbral es el 5 % de omisión de las presencias de entrenamiento y se evalúa en el bloque que queda fuera; se suman los conteos (VP, FN, FP, VN) y se promedian sensibilidad, especificidad y F1 (criterio propio). Con datos de solo presencia, FP y especificidad se calculan sobre el background, no sobre ausencias reales, así que la "especificidad" mide qué fracción del background queda por debajo del umbral, y F1 sale muy bajo porque el background es mucho mayor que las presencias.
+
+**Evaluación independiente (Brasil)**: para cada modelo seleccionado se ajusta el modelo completo (todas las presencias y el background de la M), se aplica el umbral de 5 % y se predicen los 3 puntos de `data/raw/evaluacion_independiente.csv` (Cruzeiro do Sul, Tabatinga, Benjamin Constant). Los 3 quedan **dentro de M1 y fuera de M2** (verificado con los polígonos el 2026-12-05). En M2 la predicción es una extrapolación fuera del área de calibración (criterio propio: interpretarla con cautela y revisarla con el MOP de la Fase 5). Salida: `outputs/tables/evaluacion_independiente*.csv`.
+
+**Sesgo de muestreo (`BG_SESGO=1`)**: background alternativo, ponderado por la densidad de registros de *T. cacao* (descarga GBIF 0012519-261118162104854) y muestreado **solo dentro de cada M**. No reemplaza el background uniforme.
+- Respaldo: background con el mismo sesgo que las presencias, enfoque de grupo objetivo (Phillips et al. 2009, *Ecol. Appl.* 19:181-197). Aplicarlo con la densidad del hospedero es **criterio propio**.
+- Detalles (criterio propio): limpieza mínima de *T. cacao* (sin FOSSIL/LIVING_SPECIMEN, para excluir jardines botánicos; incertidumbre ≤ 5 km con NA conservados; `cc_val`, `cc_zero`, `cc_cen`, `cc_cap`, `cc_inst`; una coordenada por sitio). Conteo de registros a 10′, suavizado con un kernel gaussiano (σ = 50 km), remuestreado a 2.5′, enmascarado a M, y 10 000 celdas muestreadas sin reemplazo con probabilidad proporcional a la densidad (`set.seed(2026)`). El margen de 3σ alrededor de M deja que los registros justo fuera de M aporten densidad.
+- Prueba (2026-12-05, archivo temporal): 10 048 registros → 7 012 coordenadas únicas; celdas con densidad > 0: 221 851 en M1 y 56 063 en M2; 10 000 puntos en cada M. El script lo guarda en `data/processed/background_<M>_sesgo_tcacao.csv` la primera vez que se usa.
+- Pendiente: revisar la colinealidad de los sets sobre el background con sesgo.
+
+**Salidas**: llevan el sufijo de la partición, más `_bgsesgo` y `_prueba` cuando corresponde (p. ej. `calibracion_M1_franjas_prueba.csv`). En modo comparación: `comparacion_particiones_comparacion*.csv` (presencias por bloque, pROC, omisión 5 %, AICc, AUC de evaluación, Boyce, TSS y sensibilidad por bloque de los seleccionados). `outputs/tables/calibracion_M1.csv` (sin sufijo) es la prueba reducida anterior: bloques y umbral de 10 % para el TSS.
+
+### Limitaciones
+- Con ~7-8 presencias por bloque, "omisión ≤ 5 %" (promedio de 4 bloques) equivale a **0 o 1 presencia omitida** en total (1 de 8 en un bloque = 12.5 %, que da 3.1 % de promedio; 2 omitidas ya superan el 5 %). En `franjas`, con una sola partición de 15-16 presencias, equivale a **0 omitidas** (1/15 = 6.7 %). El paso 2 es, por tanto, muy discreto y sensible a una sola presencia.
+- El Boyce por bloque es inestable con 7-8 presencias de evaluación (pocas observaciones por clase de idoneidad).
+- En la prueba reducida anterior (M1, bloques), el modelo seleccionado (set2, lq, rm 2) tiene **ΔAICc = 6.4** respecto al de menor AICc (set2, lq, rm 1), que quedó descartado en el paso 2 por omisión (10.3 %). Es lo esperado con la selección secuencial de Cobos et al. 2019: el AICc solo ordena a los que pasan los filtros de significancia y omisión.
+
+## Fase 5 — Modelo final, proyecciones y MOP (plan; sin código)
+- Modelo(s) seleccionado(s) en la Fase 4, con 10 réplicas bootstrap; mapa de la **mediana** de las réplicas (plan del autor).
+- Proyección al clima actual y a los 12 escenarios CMIP6 (3 GCM × 2 SSP × 2 periodos) **sin clamping** (plan del autor), con análisis **MOP** de extrapolación (Owens et al. 2013, *Ecol. Model.* 263:10-18; cita aprobada por el autor).
+- Revisar el cambio de la colinealidad de los sets con las capas CMIP6, porque la estructura de correlación puede cambiar en el futuro (ítem D7 de Feng et al. 2019, *Nat. Ecol. Evol.*).
+- Antes de proyectar: descargar el clima futuro (`02_variables.R futuro`, 12 archivos de ~440 MB) en el equipo nuevo.
+
+## Fase 6 — Espacio ambiental, dualidad de Hutchinson (plan; sin código)
+- **Elipsoides de volumen mínimo** de *M. roreri* y *T. cacao* (como la Fig. 3 de Ramírez-Gil et al. 2021) en los 3 primeros componentes de **una sola PCA** sobre un fondo común a ambas especies, con las variables comunes a los modelos seleccionados. Volumen de cada elipsoide e índice de Jaccard de su traslape (Qiao et al. 2017). Con `ntbox` en R (por instalar).
+- **Modelo nulo** (como la Fig. 2 de Ramírez-Gil et al. 2021): 100 muestras aleatorias de registros de *T. cacao* del mismo tamaño que las presencias de *M. roreri*; por variable común, histograma de las medias nulas con la media y la desviación estándar reales de *M. roreri*. Hipótesis nula: el patógeno cae al azar dentro del nicho del cacao.
+- **Sensibilidad a la presencia sobre *T. bicolor*** (Loreto, Perú; ver Fase 1): repetir el modelo nulo y los elipsoides contra *T. cacao* con y sin ese punto, y reportar si cambian las conclusiones (decisión del autor, 2026-12-05).
+- **Clasificación de variables** (Hutchinson; Cuervo 2020):
+
+| Variable | Clase | Respaldo |
+|---|---|---|
+| Temperatura (bio1-bio7) | scenopoética directa | Hutchinson; Cuervo 2020 |
+| Precipitación (bio12-bio17) | scenopoética indirecta, proxy de humedad | criterio propio (WorldClim no tiene humedad relativa; ver Fase 2) |
+| Elevación | indirecta (actúa a través de la temperatura); refuerza su exclusión de los sets | Hutchinson; Cuervo 2020 |
+| *T. cacao* | bionómica (recurso) | Hutchinson; Cuervo 2020 |
+
+## Fase 7 — Componente B del BAM: modelo de *T. cacao* y mapa de riesgo (plan; sin código)
+- Modelo de *T. cacao* con el mismo flujo que *M. roreri* (Fases 1 a 5).
+- **Mapa de riesgo por suma de mapas binarios** (Fig. 4 de Ramírez-Gil et al. 2021), adaptado a dos especies (criterio propio, **pendiente de confirmar con el profesor**):
+
+| Código | Categoría | Definición |
+|---|---|---|
+| 0 | sin hospedero | *T. cacao* no apto |
+| 1 | riesgo bajo | *T. cacao* apto, *M. roreri* no apto |
+| 2 | riesgo actual | ambos aptos con el clima actual |
+| 3 | riesgo potencial | *T. cacao* apto y *M. roreri* apto solo con clima futuro |
+
+- Discusión: hipótesis del ruido eltoniano (Peterson et al. 2011) y por qué con un hospedero obligado lo biótico sí importa a escala geográfica; comparar con Másmela-Mendoza 2019 (*Agron. Mesoam.* 30(3)) y Plasencia-Vázquez et al. 2022 (*Terra Latinoamericana* 40).
+
+## Exploratorio — tercer modelo: *M. roreri* sobre hospederos distintos de *T. cacao*
+**Conteo (2026-12-05; solo reporte, sin modelar).** Hospedero según `associatedTaxa` verbatim (API de GBIF) en los 148 registros crudos: *T. cacao* 92, *T. grandiflorum* 5, *T. bicolor* 2, sin dato 49. Los 7 registros sobre otros hospederos son del dataset INSDC Host Organism Sequences (2016) y caen en **2 coordenadas**:
+
+| Hospedero | Registros | Coordenada | Ubicación | Conjunto limpio | 5 km | ¿También *T. cacao* en la coordenada? |
+|---|---|---|---|---|---|---|
+| *T. grandiflorum* | 5 | −79.52, −2.55 | Ecuador (costa; GBIF no da provincia) | sí (la coordenada queda representada por el registro 3968715555, sobre *T. cacao*) | **no** | sí |
+| *T. bicolor* | 2 | −73.43, −3.96 | Perú, Loreto (cerca de Iquitos; GBIF no da provincia) | sí (gbifID 3968712479) | **sí** | no |
+
+- Localidades únicas sobre otros hospederos: **2 en el conjunto limpio, 1 en el de 5 km** (Perú, *T. bicolor*). La de Ecuador comparte coordenada con registros sobre *T. cacao*, así que no es una localidad exclusiva de otro hospedero.
+- Nota: una de las 31 presencias del conjunto principal de 5 km (Perú, −73.43, −3.96) es de *M. roreri* sobre *T. bicolor*, no sobre *T. cacao*. Es coherente con el criterio de presencia de la Fase 1 (*Theobroma* o *Herrania*).
+
+**Plan y criterio fijado de antemano** (autor): si hay 5 o más localidades, evaluar con el jackknife de Pearson et al. (2007, *J. Biogeogr.* 34:102-117), como hicieron Ramírez-Gil & Peterson (2019) con muestras pequeñas, y ajustar sus elipsoides en la PCA común de la Fase 6 (comparación tipo Fig. 3B: sobre cacao / sobre otros hospederos / todos). Se incluye como exploratorio si hay 5 o más localidades y p < 0.05; si no, se excluye y se menciona como limitación.
+**Resultado del criterio**: 1 localidad a 5 km (2 en el conjunto limpio) < 5 → **no cumple; el tercer modelo se excluye y se menciona como limitación** (confirmado por el autor el 2026-12-05).

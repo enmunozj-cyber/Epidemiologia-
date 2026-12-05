@@ -3,7 +3,7 @@
 #   M1 (principal): simulación de dispersión con grinnell (Machado-Stredel et al. 2021)
 #   M2 (comparación): ecorregiones RESOLVE 2017 con presencias, recortadas a 250 km
 #
-# Ejecutar desde la raíz de proyecto_moniliasis/. Requiere las salidas de 01 y 02.
+# Ejecutar desde la raíz de modelo_nicho_moniliasis/. Requiere las salidas de 01 y 02.
 # =============================================================================
 
 suppressPackageStartupMessages({

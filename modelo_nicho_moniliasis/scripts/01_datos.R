@@ -2,8 +2,10 @@
 # 01_datos.R — Fase 1: extracción y limpieza de presencias
 # Moniliophthora roreri (y descarga de Theobroma cacao para la fase 7)
 #
-# Ejecutar desde la raíz de proyecto_moniliasis/ (el working directory).
-# Credenciales en ~/.Renviron: GBIF_USER, GBIF_PWD, GBIF_EMAIL
+# Ejecutar desde la raíz de modelo_nicho_moniliasis/ (el working directory).
+# Credenciales GBIF (GBIF_USER, GBIF_PWD, GBIF_EMAIL) en modelo_nicho_moniliasis/.Renviron: R lee al
+# iniciar el .Renviron del directorio de trabajo (si no existe, el de ~, que en Windows es Documentos).
+# No versionar (.gitignore).
 # renv: la primera vez correr renv::init(); tras instalar paquetes, renv::snapshot()
 # =============================================================================
 
