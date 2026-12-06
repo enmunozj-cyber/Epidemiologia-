@@ -443,7 +443,7 @@ Seleccionados (umbral de 5 %; matriz de confusión en la franja de evaluación, 
 ## Fase 6 — Espacio ambiental, dualidad de Hutchinson (`scripts/06_espacio_ambiental.R`)
 
 ### Implementación y resultados (2026-12-06)
-- `ntbox` 0.7.2 instalado desde GitHub (luismurao/ntbox; sin código compilado, dependencias como binarios de CRAN). Elipsoides con `ntbox::cov_center` (MVE, nivel 0.95). **Falta agregar ntbox al `renv.lock`** (`renv::snapshot()`).
+- `ntbox` 0.7.2 instalado desde GitHub (luismurao/ntbox; sin código compilado, dependencias como binarios de CRAN). Registrado en `renv.lock`. Elipsoides con `ntbox::cov_center` (MVE, nivel 0.95; el nivel es criterio propio, pendiente de revisión del autor).
 - **Variables**: las comunes a los seleccionados serían solo bio6 y bio2 (*M. roreri* M1: set2; *T. cacao*: set3), menos de 3. Se usa la **unión de los dos sets** (bio12, bio14, bio6, bio2, bio3, bio13, bio17, bio4): **criterio propio, pendiente de revisión del autor**.
 - PCA estandarizada sobre el fondo común (background de M1 + background de Mtc, 20 000 puntos). Varianza explicada: PC1 57.3 %, PC2 14.9 %, PC3 13.3 % (85.5 %). Presencias: *M. roreri* 31 (todas las de 5 km, no solo las de M1; criterio propio) y *T. cacao* 2 412.
 - **Elipsoides** (PC1-3; Jaccard por Monte Carlo con 100 000 puntos; Qiao et al. 2017):
