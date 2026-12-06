@@ -78,8 +78,10 @@ idon <- function(esp, M, e) {
 for (esp in list(list("mroreri", "M1", "Moniliophthora roreri (M1)", "fig4_idoneidad_mroreri.png"),
                  list("tcacao", "Mtc", "Theobroma cacao", "fig5_idoneidad_tcacao.png"))) {
   u <- read_csv(sprintf("outputs/tables/proyecciones_%s_%s.csv", esp[[1]], esp[[2]]), show_col_types = FALSE)$umbral[1]
-  df <- bind_rows(lapply(names(ESC), function(e) mutate(a_df(idon(esp[[1]], esp[[2]], e), 3), escenario = ESC[[e]])))
-  names(df)[3] <- "idoneidad"; df$escenario <- factor(df$escenario, ESC)
+  df <- bind_rows(lapply(names(ESC), function(e) {
+    d <- a_df(idon(esp[[1]], esp[[2]], e), 3); names(d)[3] <- "idoneidad"; mutate(d, escenario = ESC[[e]])
+  }))
+  df$escenario <- factor(df$escenario, ESC)
   g <- ggplot(df) + geom_raster(aes(x, y, fill = idoneidad)) + mapa_base() +
     scale_fill_viridis_c(option = "D", limits = c(0, 1), name = "Idoneidad (cloglog)") +
     facet_wrap(~ escenario, ncol = 2) +
@@ -100,13 +102,16 @@ mop_df <- function(e) {
 }
 mp <- bind_rows(mutate(mop_df("presente"), escenario = "Presente"),
                 mutate(mop_df("IPSL-CM6A-LR_ssp585_2061-2080"), escenario = "IPSL-CM6A-LR SSP5-8.5 2061-2080"),
-                mutate(mop_df("MPI-ESM1-2-HR_ssp245_2041-2060"), escenario = "MPI-ESM1-2-HR SSP2-4.5 2041-2060"))
+                mutate(mop_df("MPI-ESM1-2-HR_ssp245_2041-2060"), escenario = "MPI-ESM1-2-HR SSP2-4.5 2041-2060")) |>
+  mutate(escenario = factor(escenario, c("Presente", "MPI-ESM1-2-HR SSP2-4.5 2041-2060", "IPSL-CM6A-LR SSP5-8.5 2061-2080")))
 g <- ggplot(mp) + geom_raster(aes(x, y, fill = factor(pmin(n, 3)))) + mapa_base() +
   scale_fill_manual(values = c("0" = "grey90", "1" = "#fdae61", "2" = "#d7191c", "3" = "#7b0000"),
                     labels = c("análogo", "1 variable fuera de rango", "2", "3 o más"), name = NULL) +
   facet_wrap(~ escenario, ncol = 1) +
   labs(title = "Extrapolación del modelo de M. roreri (MOP)", x = NULL, y = NULL,
-       caption = "MOP (Owens et al. 2013; paquete mop): referencia = background de M1. Colores: número de variables fuera del rango de calibración.") +
+       caption = paste0("MOP (Owens et al. 2013; paquete mop): referencia = background de M1 (set2: bio12, bio14, bio6, bio2, bio3).\n",
+                        "Colores: número de variables fuera del rango de calibración. Escenarios futuros: el más\n",
+                        "moderado (MPI-ESM1-2-HR SSP2-4.5 2041-2060) y el más extremo (IPSL-CM6A-LR SSP5-8.5 2061-2080).")) +
   tema
 guardar(g, "fig6_MOP_mroreri.png", w = 6.5, h = 10)
 
