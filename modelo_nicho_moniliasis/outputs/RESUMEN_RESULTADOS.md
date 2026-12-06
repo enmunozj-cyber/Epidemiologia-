@@ -112,12 +112,12 @@ Cambio = mediana de los 3 GCM. Por GCM: IPSL es el más extremo (M1: hasta −37
 ## Limitaciones
 1. **Discriminación baja** del modelo de *M. roreri* en las tres particiones, que es una propiedad de los datos y no de la partición. Puede reflejar un nicho amplio o la falta de un nicho climático propio del patógeno, distinto del del hospedero (Nair, Nakazawa & Peterson 2024). La especificidad baja infla el riesgo.
 2. **n pequeño** (31 presencias; 15-16 de evaluación). En la partición por franjas el paso de omisión equivale a 0 presencias omitidas, así que es muy discreto.
-3. **La dirección del cambio futuro depende de M**: con M1 el área idónea se reduce y con M2 aumenta. El MOP de M2 muestra que gran parte del área idónea futura de M2 está en extrapolación (0.9-8.9 millones de km²; con IPSL SSP5-8.5 2061-2080, 8.9 de 10.65), frente a 0.3-3.2 en M1. El aumento en M2 depende sobre todo de extrapolar a climas fuera del rango de calibración, lo que apoya usar M1 como principal. Falta el MOP del cacao.
+3. **La dirección del cambio futuro depende de M**: con M1 el área idónea se reduce y con M2 aumenta. El MOP de M2 muestra que gran parte del área idónea futura de M2 está en extrapolación (0.9-8.9 millones de km²; con IPSL SSP5-8.5 2061-2080, 8.9 de 10.65), frente a 0.3-3.2 en M1. El aumento en M2 depende sobre todo de extrapolar a climas fuera del rango de calibración, lo que apoya usar M1 como principal. Cacao: área idónea en extrapolación de 0.06 a 5.0 millones de km² (el máximo con IPSL SSP5-8.5 2061-2080).
 4. La M1 depende del kernel elegido (5.0 a 13.1 millones de km²). La dispersión humana no sigue un kernel de difusión.
 5. Desfase temporal: clima 1970-2000 frente a registros de 2008-2023. WorldClim no tiene humedad relativa. CHELSA podría representar mejor la precipitación en los Andes (Karger et al. 2017).
 6. Background con sesgo: cambia los sets seleccionados (sensibilidad del modelo al contraste elegido).
 7. El mapa de riesgo indica idoneidad climática conjunta, no presencia de la enfermedad. No incluye otros hospederos (1 sola localidad) ni factores de manejo.
-8. Pendientes: MOP del cacao (opcional). Las decisiones marcadas como "pendiente de revisión del autor" (bootstrap, área de proyección, unión de variables en la Fase 6 y códigos del riesgo futuro) esperan su revisión.
+8. Las decisiones marcadas como "pendiente de revisión del autor" (bootstrap, área de proyección, unión de variables en la Fase 6 y códigos del riesgo futuro) esperan su revisión.
 
 ## Para discutir
 - Ruido eltoniano (Peterson et al. 2011): con un hospedero obligado, el componente biótico sí importa a escala geográfica.

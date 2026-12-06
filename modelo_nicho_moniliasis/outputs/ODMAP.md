@@ -91,7 +91,7 @@ Borrador generado el 2026-12-06 a partir de `CLAUDE.md` y de los resultados (`ou
 | Extensión | Neotrópico completo, lon −120 a −30, lat −25 a 25; 761 583 celdas (criterio propio, pendiente de revisión del autor) |
 | Escenarios | Presente y 12 escenarios CMIP6 (3 GCM × 2 SSP × 2 periodos); los mapas resumen usan la mediana de los 3 GCM |
 | Umbral | 5 % de omisión de las presencias sobre la mediana del presente (Ramírez-Gil & Peterson 2019): *M. roreri* M1 0.335; M2 0.506; *T. cacao* 0.287 |
-| Extrapolación | Sin clamping. MOP (Owens et al. 2013; paquete mop 0.1.5) con referencia en el background de M1, distancia al 1 % más cercano y extrapolación estricta. Calculado para *M. roreri* en M1 y en M2 (13 escenarios cada una), con referencia en el background de su propia M; pendiente para el cacao |
+| Extrapolación | Sin clamping. MOP (Owens et al. 2013; paquete mop 0.1.5) con referencia en el background de M1, distancia al 1 % más cercano y extrapolación estricta. Calculado para *M. roreri* en M1 y en M2 (13 escenarios cada una), y para *T. cacao* en Mtc (13 escenarios cada una), con referencia en el background de su propia M |
 | Incertidumbre | IQR de las réplicas; dispersión entre GCM (tabla por GCM); comparación M1 frente a M2 |
 | Mapa de riesgo | Suma de binarios en 4 categorías (adaptado de Ramírez-Gil et al. 2021, Fig. 4); la definición de los códigos en el futuro es criterio propio, pendiente de revisión del autor. Áreas totales y en Colombia (GADM) |
 | Resultados | *M. roreri* M1: 11.70 millones de km² presente; −6.5 % a −21.5 % (mediana de los GCM). M2: 9.19 millones de km²; +7.7 % a +15.9 %. *T. cacao*: 10.13 millones de km²; +5.2 % a +9.7 %. Riesgo actual: 7.85 millones de km² (49.5 %; 89 % de Colombia); riesgo potencial: 0.8-1.3 % |
