@@ -11,7 +11,7 @@ Bitácora de decisiones del proyecto (insumo para el reporte ODMAP; Zurell et al
   - Detenerse y esperar al autor **solo** si: (a) una regla da un resultado ambiguo o no se puede aplicar; (b) ningún modelo pasa la selección ni con tolerancia; (c) algo falla dos veces; (d) aparece una decisión de método que no está en este archivo.
   - Mientras una corrida larga ocupa los núcleos, adelantar tareas livianas que no compitan por ellos (descargas, limpieza de datos, código de las fases siguientes, figuras).
   - Avisar siempre el tiempo estimado de las corridas largas.
-  - **Memoria** (equipo de 7.8 GB de RAM; decisión del autor, 2026-12-05): 4 procesos paralelos en vez de 6 (`NCORES`, 4 por defecto en `04_calibracion.R`). **Nunca dos tareas pesadas a la vez**: van en cola, una tras otra. Antes de lanzar cada una, revisar la memoria libre; **si hay menos de 2 GB, esperar y avisar al autor**.
+  - **Memoria** (equipo de 7.8 GB de RAM; decisión del autor, 2026-12-05): 4 procesos paralelos en vez de 6 (`NCORES`, 4 por defecto en `04_calibracion.R`). **Nunca dos tareas pesadas a la vez**: van en cola, una tras otra. Antes de lanzar cada una, revisar la memoria libre; **si hay menos de 2 GB, esperar y avisar al autor**. Alternativa (autor, 2026-12-05, tras reiniciar el equipo): si no hay 2 GB, usar **3 procesos y mínimo 1.5 GB**. La cola nocturna espera hasta 20 min a que se cumpla alguno de los dos mínimos.
   - Commit local al terminar cada tarea (sin push salvo que el autor lo pida) y resumen corto en la sección "Bitácora de avance": qué se hizo, resultados clave y qué sigue.
 - Toda decisión nueva se documenta en este archivo (CLAUDE.md), en la sección de su fase.
 - Las corridas largas (calibración, descargas) van en segundo plano, avisando el tiempo estimado; no dejar al autor esperando sin noticias.
@@ -48,6 +48,7 @@ Resumen corto por tarea terminada: qué se hizo, resultados clave y qué sigue. 
 
 - **2026-12-05 — Equipo nuevo y Fase 4 preparada** (commit a5dec0a). R 4.5.3 y paquetes instalados; `renv.lock` completo; Fase 2 reproducida idéntica; script de la Fase 4 con particiones, umbral de 5 %, matriz por bloque, evaluación independiente y `BG_SESGO`; plan de las Fases 5 a 7; tercer modelo excluido (1 localidad). Colinealidad con el background con sesgo: los 3 sets cumplen. **Sigue**: prueba reducida comparativa (en curso), descarga CMIP6 y Fase 1 de *T. cacao*.
 - **2026-12-05 — Prueba reducida comparativa (uniforme), limpieza de *T. cacao* y criterios fijados.** Prueba con background uniforme completa: **por la regla del autor, partición principal = franjas** (M1: 9 candidatos cumplen, 6 sin omisión; M2: 6 cumplen, con tolerancia). Criterios de partición, background y mapa de riesgo fijados antes de los resultados. *T. cacao*: 6 032 registros limpios. **Detenido por falta de memoria** (RAM 7.8 GB, ~1 GB libre): prueba con sesgo (solo terminó bloques), descarga CMIP6 (3 de 12 escenarios; se borró un archivo incompleto) y `spThin` de *T. cacao*. **Sigue** (cuando haya memoria): calibración completa de *M. roreri* (franjas, uniforme) → CMIP6 → `spThin` de *T. cacao* → prueba con sesgo (sensibilidad).
+- **2026-12-05 19:03 — Calibración completa de *M. roreri* (tarea a de la cola), 14 min con 3 procesos.** M1: 2 seleccionados (set2 q, rm 4 y 3), omisión 0, criterio estricto; M2: 5 seleccionados. Mismos modelos a 10 y 20 km (robusto al adelgazamiento). Discriminación baja (AUC eval ~0.53, TSS ~0.09). Brasil: presente con todos. **Sigue**: tareas b (CMIP6, en curso), c (*T. cacao* por celda) y d (sensibilidad con sesgo); luego Fase 5 de *M. roreri* (modelo final con la mediana de los 2 de M1, bootstrap, proyecciones y MOP).
 
 ## Entorno
 - R 4.5.3 (Windows, ucrt): `"C:\Program Files\R\R-4.5.3\bin\Rscript.exe"`. Los scripts se ejecutan **desde `modelo_nicho_moniliasis/`** (raíz del proyecto, dentro del repositorio `Epidemiologia-`; antes se llamaba `proyecto_moniliasis/`, nombre unificado el 2026-12-05 en scripts y en este archivo).
@@ -307,6 +308,32 @@ Seleccionados (mejor AICc de cada partición y M):
 Observación (sin decisión nueva): con franjas el AUC de evaluación es bajo (0.52-0.61) y el TSS casi 0 (0.01-0.10), con sensibilidad ~1 y especificidad sobre el background ~0.1: el umbral de 5 % de omisión de calibración deja casi todo el background por encima del umbral en las franjas de evaluación. Es esperable en una transferencia espacial con datos de solo presencia, pero debe discutirse.
 
 **Prueba con background con sesgo (`BG_SESGO=1`)**: incompleta. El primer intento falló al crear el clúster paralelo (2 de 6 procesos no conectaron, con el sistema sin memoria libre); el segundo lo detuvo Claude Code por falta de memoria del sistema tras terminar bloques en M1 y M2. Pendiente de relanzar cuando haya memoria (equipo de 7.8 GB de RAM).
+
+### Calibración completa — franjas, background uniforme (2026-12-05, 13.6 min, 3 procesos)
+Salidas: `outputs/tables/calibracion_<M>_franjas.csv`, `seleccionados_franjas.csv`, `evaluacion_independiente_franjas.csv`, `comparacion_particiones_franjas.csv`, `sensibilidad_thin_franjas.csv`; figura `outputs/figs/omision_vs_AICc_franjas.png`.
+
+| M | Paso 1 (pROC) | Paso 2 (omisión ≤ 5 %) | Paso 3 (ΔAICc ≤ 2) | Criterio |
+|---|---|---|---|---|
+| M1 (30 presencias; 8/7/7/8) | 109 de 126 | 34 | **2** | estricto (0 omitidas) |
+| M2 (31 presencias; 8/8/7/8) | 104 de 126 | 18 | **5** | estricto (0 omitidas) |
+
+Seleccionados (umbral de 5 %; matriz de confusión en la franja de evaluación, 15-16 presencias y ~4 800-5 700 puntos de background):
+
+| M | Modelo | Parám. | pROC ratio | Omisión 5 % / 10 % | AICc | ΔAICc | AUC cal / eval | Boyce | TSS | Sensib. | Especif. (bg) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| M1 | set2 q rm4 | 2 | 1.15 | 0 / 0.067 | 540 | 0 | 0.74 / 0.53 | 0.55 | 0.09 | 1.00 | 0.09 |
+| M1 | set2 q rm3 | 3 | 1.15 | 0 / 0.067 | 541 | 1.3 | 0.77 / 0.57 | 0.56 | 0.09 | 1.00 | 0.09 |
+| M2 | set1 l rm3 | 2 | 1.16 | 0 / 0.063 | 570 | 0 | 0.70 / 0.50 | −0.33 | 0.10 | 0.94 | 0.17 |
+| M2 | set2 lq rm4 | 2 | 1.16 | 0 / 0.125 | 571 | 1.05 | 0.70 / 0.51 | −0.23 | 0.11 | 0.94 | 0.17 |
+| M2 | set2 q rm2 | 2 | 1.16 | 0 / 0.063 | 572 | 1.27 | 0.70 / 0.52 | 0.17 | 0.10 | 0.94 | 0.16 |
+| M2 | set2 q rm3 | 2 | 1.16 | 0 / 0.063 | 572 | 1.67 | 0.69 / 0.51 | −0.03 | 0.10 | 0.94 | 0.16 |
+| M2 | set1 q rm4 | 2 | 1.16 | 0 / 0.063 | 572 | 1.72 | 0.69 / 0.51 | −0.03 | 0.10 | 0.94 | 0.16 |
+
+- **M1 (M principal)**: 2 seleccionados, ambos set2 (bio12, bio14, bio6, bio2, bio3) con respuesta cuadrática y regularización alta (rm 3-4); modelos muy simples (2-3 parámetros). Para la Fase 5 se combinan con la mediana (decisión del autor).
+- **Sensibilidad al adelgazamiento (M1, set2)**: a 10 km (27 presencias) y 20 km (26) se seleccionan los mismos modelos (set2 q, rm 3-4; 2 seleccionados en cada caso); omisión 5 %: 0.071 y 0. La estructura del modelo es **robusta al adelgazamiento**.
+- **Brasil**: los 3 puntos se predicen presentes con los 7 seleccionados (dentro de M1; fuera de M2, extrapolación). Evidencia débil por la baja especificidad.
+- Discriminación baja, como en la prueba: AUC de evaluación 0.50-0.57, TSS ~0.1; Boyce negativo en 3 de los 5 de M2.
+- Nota técnica: los candidatos lqh con rm 0.1-0.25 tienen más parámetros que presencias (k = 32-49 con n = 30-31), así que su AICc no es válido (en M2, −477). Ninguno pasa el paso 2 (omisión 19-47 %), así que no afectan la selección, que usa el ΔAICc entre los filtrados; pero la columna `dAICc_todos` no es interpretable. 8 candidatos en M1 y 18 en M2 tienen AICc NA (ajustes sin convergencia, sobre todo con rm altos y features simples); quedan fuera en el paso 1.
 
 ### Discusión (anotación del autor, 2026-12-05; no cambia decisiones)
 - La discriminación es baja en las **tres** particiones (AUC de evaluación 0.52-0.72, TSS ~0, especificidad sobre el background ~0.1 en franjas), así que es una propiedad de los datos y no de la partición. Discutir con Nair, Nakazawa & Peterson 2024 (*PLoS ONE*), sobre nichos amplios frente a ausencia de nicho en modelos solo del patógeno.
