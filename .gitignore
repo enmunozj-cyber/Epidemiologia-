@@ -14,3 +14,6 @@
 modelo_nicho_moniliasis/data/env/
 modelo_nicho_moniliasis/data/raw/ecoregions/
 modelo_nicho_moniliasis/data/raw/gadm/
+
+# Rasters de proyección (se regeneran con scripts/05_proyecciones.R; ~250 MB)
+modelo_nicho_moniliasis/outputs/rasters/

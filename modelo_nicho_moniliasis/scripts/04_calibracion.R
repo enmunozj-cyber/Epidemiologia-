@@ -243,7 +243,7 @@ calibrar <- function(m, f_pres, sets, part) {
     sm <- cr$calibration_results$Summary
     cl <- makeCluster(NCORES)
     clusterExport(cl, c("auc_mw", "UMBRAL"))
-    clusterEvalQ(cl, suppressPackageStartupMessages(library(kuenm2)))
+    clusterEvalQ(cl, suppressPackageStartupMessages({ library(kuenm2); library(maxnet) }))
     ex <- parLapply(cl, seq_len(nrow(pd$d$formula_grid)), metricas_bloque, d = pd$d)
     stopCluster(cl)
     ex <- as.data.frame(do.call(rbind, ex))
