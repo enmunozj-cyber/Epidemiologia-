@@ -1,0 +1,3 @@
+analisis,n_mroreri,n_tcacao,volumen_mroreri,volumen_tcacao,razon_volumen,jaccard,fraccion_mroreri_dentro_de_tcacao,presencias_mroreri_dentro_elipsoide_tcacao
+todas las presencias,31,2412,68.20962565182475,180.94568915406433,0.3769618716572373,0.32801309596889705,0.89453125,1
+sin la presencia sobre T. bicolor,30,2412,70.22008943048769,175.05990327497852,0.40112034861682866,0.3352579090518681,0.8796794791536247,1

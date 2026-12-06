@@ -75,6 +75,7 @@ Resumen corto por tarea terminada: qué se hizo, resultados clave y qué sigue. 
 - **2026-12-06 06:45 — Proyecciones de M2 (tarea 2), 36 min, sin MOP.** Presente 9.19 millones de km²; **el área aumenta en los 12 escenarios** (mediana +7.7 % a +15.9 %), al revés que en M1. La tendencia futura depende de M. **Sigue**: *T. cacao* (tarea 3), con la prueba de grinnell.
 - **2026-12-06 07:20 — *T. cacao*, Fases 3 y 4.** M con grinnell (1.2 min; 14.3 millones de km²; 2 409 de 2 416 presencias dentro); background y colinealidad (los 3 sets cumplen). Calibración completa con franjas (7.4 min): tolerancia de omisión ≤ 0.081, **1 seleccionado: set3 lp rm 0.1** (15 parámetros). **Sigue**: Fase 5 del cacao (modelo final y proyecciones sin MOP).
 - **2026-12-06 07:50 — *T. cacao*, Fase 5 (tarea 3 completa).** Umbral 0.287; presente 10.13 millones de km²; aumento leve en el futuro (mediana +5.2 % a +9.7 %). **Sigue**: Fase 6 (tarea 4).
+- **2026-12-06 08:10 — Fase 6 (tarea 4).** ntbox instalado. PCA con la unión de los sets (criterio propio: solo 2 variables comunes). Jaccard 0.33; volumen de *M. roreri* = 38 % del del cacao; 89 % de su elipsoide dentro del del cacao. Modelo nulo: difiere en bio13, bio3, bio2 y bio4, **no en bio14**, coherente con la prueba del background con sesgo. Sin *T. bicolor*: igual. **Sigue**: Fase 7 (tarea 5).
 
 ## Entorno
 - R 4.5.3 (Windows, ucrt): `"C:\Program Files\R\R-4.5.3\bin\Rscript.exe"`. Los scripts se ejecutan **desde `modelo_nicho_moniliasis/`** (raíz del proyecto, dentro del repositorio `Epidemiologia-`; antes se llamaba `proyecto_moniliasis/`, nombre unificado el 2026-12-05 en scripts y en este archivo).
@@ -434,7 +435,24 @@ Seleccionados (umbral de 5 %; matriz de confusión en la franja de evaluación, 
 - Revisar el cambio de la colinealidad de los sets con las capas CMIP6, porque la estructura de correlación puede cambiar en el futuro (ítem D7 de Feng et al. 2019, *Nat. Ecol. Evol.*).
 - Antes de proyectar: descargar el clima futuro (`02_variables.R futuro`, 12 archivos de ~440 MB) en el equipo nuevo.
 
-## Fase 6 — Espacio ambiental, dualidad de Hutchinson (plan; sin código)
+## Fase 6 — Espacio ambiental, dualidad de Hutchinson (`scripts/06_espacio_ambiental.R`)
+
+### Implementación y resultados (2026-12-06)
+- `ntbox` 0.7.2 instalado desde GitHub (luismurao/ntbox; sin código compilado, dependencias como binarios de CRAN). Elipsoides con `ntbox::cov_center` (MVE, nivel 0.95). **Falta agregar ntbox al `renv.lock`** (`renv::snapshot()`).
+- **Variables**: las comunes a los seleccionados serían solo bio6 y bio2 (*M. roreri* M1: set2; *T. cacao*: set3), menos de 3. Se usa la **unión de los dos sets** (bio12, bio14, bio6, bio2, bio3, bio13, bio17, bio4): **criterio propio, pendiente de revisión del autor**.
+- PCA estandarizada sobre el fondo común (background de M1 + background de Mtc, 20 000 puntos). Varianza explicada: PC1 57.3 %, PC2 14.9 %, PC3 13.3 % (85.5 %). Presencias: *M. roreri* 31 (todas las de 5 km, no solo las de M1; criterio propio) y *T. cacao* 2 412.
+- **Elipsoides** (PC1-3; Jaccard por Monte Carlo con 100 000 puntos; Qiao et al. 2017):
+
+| Análisis | Vol. *M. roreri* | Vol. *T. cacao* | Razón | Jaccard | Fracción del elipsoide de *M. roreri* dentro del de *T. cacao* | Presencias de *M. roreri* dentro del elipsoide de *T. cacao* |
+|---|---|---|---|---|---|---|
+| Todas (31) | 68.2 | 180.9 | 0.38 | **0.33** | 0.89 | 100 % |
+| Sin *T. bicolor* (30) | 70.2 | 175.1 | 0.40 | 0.34 | 0.88 | 100 % |
+
+- **Modelo nulo** (100 muestras de 31 presencias de *T. cacao*; p bilateral; `outputs/tables/modelo_nulo.csv`). La media de *M. roreri* difiere de la del cacao en **bio13** (285 frente a 334 mm; p < 0.01; menos lluvia en el mes más húmedo), **bio3** (82.7 frente a 76.2 %; p < 0.01; más isotermal), **bio2** (10.2 frente a 9.5 °C; p < 0.01) y **bio4** (66 frente a 94; p < 0.01; menos estacional). **No difiere en bio14** (p = 0.76), bio17, bio12 ni bio6. La DE solo es menor en bio13 (p = 0.02). Sin la presencia sobre *T. bicolor*, mismas conclusiones (bio2 p = 0.06; bio4 p = 0.02).
+- **Lectura conjunta con la prueba de bio14 de la Fase 4** (como pidió el autor): ambos análisis coinciden. *M. roreri* ocupa un **subconjunto no aleatorio** del nicho del cacao: el más isotermal, menos estacional y sin los meses extremadamente lluviosos (bio13). **bio14 no distingue** al patógeno del hospedero, en línea con que su respuesta en el modelo con background uniforme reflejaba el contraste con la Amazonía y no al patógeno. El nicho de *M. roreri* queda casi completamente dentro del del cacao (89 %; todas sus presencias dentro), con un volumen de ~38 %. Es coherente con un parásito obligado restringido por el hospedero, con una restricción climática adicional. La sensibilidad sin *T. bicolor* no cambia nada.
+- Figuras: `outputs/figs/elipsoides_3d.png`, `outputs/figs/modelo_nulo.png`. Tablas: `elipsoides_jaccard.csv`, `modelo_nulo.csv`, `pca_cargas_fase6.csv`.
+
+### Plan original
 - **Elipsoides de volumen mínimo** de *M. roreri* y *T. cacao* (como la Fig. 3 de Ramírez-Gil et al. 2021) en los 3 primeros componentes de **una sola PCA** sobre un fondo común a ambas especies, con las variables comunes a los modelos seleccionados. Volumen de cada elipsoide e índice de Jaccard de su traslape (Qiao et al. 2017). Con `ntbox` en R (por instalar).
 - **Modelo nulo** (como la Fig. 2 de Ramírez-Gil et al. 2021): 100 muestras aleatorias de registros de *T. cacao* del mismo tamaño que las presencias de *M. roreri*; por variable común, histograma de las medias nulas con la media y la desviación estándar reales de *M. roreri*. Hipótesis nula: el patógeno cae al azar dentro del nicho del cacao.
 - El modelo nulo contra *T. cacao* debe **interpretarse junto con la prueba de bio14 de la Fase 4** (background uniforme frente a background con sesgo de *T. cacao*): ambos preguntan si el patógeno ocupa una parte no aleatoria del ambiente del hospedero o si su respuesta refleja la distribución del cacao (decisión del autor, 2026-12-05).
