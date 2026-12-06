@@ -71,6 +71,7 @@ Resumen corto por tarea terminada: qué se hizo, resultados clave y qué sigue. 
 - **2026-12-05 19:03 — Calibración completa de *M. roreri* (tarea a de la cola), 14 min con 3 procesos.** M1: 2 seleccionados (set2 q, rm 4 y 3), omisión 0, criterio estricto; M2: 5 seleccionados. Mismos modelos a 10 y 20 km (robusto al adelgazamiento). Discriminación baja (AUC eval ~0.53, TSS ~0.09). Brasil: presente con todos. **Sigue**: tareas b (CMIP6, en curso), c (*T. cacao* por celda) y d (sensibilidad con sesgo); luego Fase 5 de *M. roreri* (modelo final con la mediana de los 2 de M1, bootstrap, proyecciones y MOP).
 - **2026-12-05 20:40 — Cola completa (b, c, d, e) y prueba de bio14.** b: 12 escenarios CMIP6 (36 min). c: *T. cacao* 6 032 → **2 416** (1 por celda de 2.5'). d (background con sesgo; falló dos veces por `hinge()` sin cargar, corregido y repetido; 10.5 min): M1 con 3 seleccionados lineales de set1/set3, M2 con 2 de set3. e (bloques; 21 min): M1 con 10 seleccionados menos regularizados (rm 0.1-2). Curvas con background con sesgo: **bio14 desaparece, bio3 se mantiene**, aparece bio13 negativa. **Sigue**: Fase 5 de *M. roreri* (`05_proyecciones.R`).
 - **2026-12-05 21:51 → 2026-12-06 03:56 — Fase 5 de *M. roreri* (M1) detenida en el escenario 5 de 13.** El computador entró en suspensión a las 21:51 (registro de energía de Windows, eventos 506/507) y la tarea quedó congelada ~6 h. Al despertar (03:56), Claude Code la cortó por falta de memoria. Para corridas largas: desactivar la suspensión con el equipo conectado. Completos: presente e IPSL (SSP2-4.5 ambos periodos, SSP5-8.5 2041-2060). El MOP con distancia tarda ~31 min por escenario con 1 núcleo y 7-14 min con 4, pero con 4 procesos quedan ~1 GB libres. `05_proyecciones.R` ahora reanuda: omite los escenarios con predicción y MOP ya escritos. Umbral del presente: 0.335. **Pendiente**: relanzar (con confirmación del autor), probablemente con `MOP_CORES=3`.
+- **2026-12-06 05:45 — Fase 5 de *M. roreri* en M1 completa (tarea 1).** Relanzada con 3 procesos (cortada otra vez al despertar de una suspensión a las 04:56, con 9 de 13) y terminada con 2 procesos (48 min). Desde entonces las tareas corren con una solicitud temporal de Windows para no suspender el equipo (`SetThreadExecutionState`; no cambia la configuración de energía). Área idónea presente 11.7 millones de km²; **disminuye en todos los escenarios** (mediana de los GCM: −6.5 % a −21.5 %). Colinealidad futura estable. **Sigue**: M2 sin MOP (tarea 2).
 
 ## Entorno
 - R 4.5.3 (Windows, ucrt): `"C:\Program Files\R\R-4.5.3\bin\Rscript.exe"`. Los scripts se ejecutan **desde `modelo_nicho_moniliasis/`** (raíz del proyecto, dentro del repositorio `Epidemiologia-`; antes se llamaba `proyecto_moniliasis/`, nombre unificado el 2026-12-05 en scripts y en este archivo).
@@ -394,7 +395,31 @@ Seleccionados (umbral de 5 %; matriz de confusión en la franja de evaluación, 
 - El Boyce por bloque es inestable con 7-8 presencias de evaluación (pocas observaciones por clase de idoneidad).
 - En la prueba reducida anterior (M1, bloques), el modelo seleccionado (set2, lq, rm 2) tiene **ΔAICc = 6.4** respecto al de menor AICc (set2, lq, rm 1), que quedó descartado en el paso 2 por omisión (10.3 %). Es lo esperado con la selección secuencial de Cobos et al. 2019: el AICc solo ordena a los que pasan los filtros de significancia y omisión.
 
-## Fase 5 — Modelo final, proyecciones y MOP (plan; sin código)
+## Fase 5 — Modelo final, proyecciones y MOP (`scripts/05_proyecciones.R`)
+
+### Implementación (2026-12-06)
+- Seleccionados de franjas + background uniforme (M1: set2 q rm 3 y rm 4). **10 réplicas bootstrap** por modelo: se remuestrean las presencias con reemplazo (mismo n) y el background queda fijo (**criterio propio, pendiente de revisión del autor**). Mapa final = **mediana** de las 20 predicciones cloglog (réplicas × modelos); incertidumbre = rango intercuartílico.
+- Proyección sin clamping a **toda la extensión de las capas** (Neotrópico, −120 a −30, −25 a 25; 761 583 celdas). La calibración es solo en la M. Área de proyección: **criterio propio, pendiente de revisión del autor** (el objetivo es el Neotrópico; el MOP marca la extrapolación).
+- Umbral binario: 5 % de omisión de las presencias sobre la mediana del presente (**0.335** en M1), aplicado a todos los escenarios.
+- MOP (Owens et al. 2013; paquete `mop` 0.1.5): referencia = background de la M; extrapolación estricta y distancia al 1 % más cercano, con variables centradas y escaladas. Con 1 núcleo tarda ~31 min por escenario; con 2-4 núcleos, 7-15 min.
+- Salidas: `outputs/rasters/mroreri/M1/<escenario>.tif` (mediana, IQR, binario) y `mop_<escenario>.tif` (no versionados); `outputs/tables/proyecciones_mroreri_M1.csv`, `colinealidad_futuro_mroreri_M1.csv`.
+
+### Resultados de *M. roreri* en M1 (2026-12-06)
+- Presente: **11.70 millones de km²** idóneos (umbral 0.335); idoneidad mediana 0.42; IQR medio 0.18. Extrapolación estricta: 1.32 millones de km² (0.17 millones idóneos).
+- Cambio del área idónea frente al presente (IPSL / MIROC6 / MPI; **mediana de los 3 GCM**):
+
+| Escenario | IPSL-CM6A-LR | MIROC6 | MPI-ESM1-2-HR | Mediana |
+|---|---|---|---|---|
+| SSP2-4.5 2041-2060 | −14.8 % | −3.7 % | −6.5 % | **−6.5 %** |
+| SSP2-4.5 2061-2080 | −20.1 % | −2.1 % | −7.9 % | **−7.9 %** |
+| SSP5-8.5 2041-2060 | −22.0 % | −3.7 % | −13.2 % | **−13.2 %** |
+| SSP5-8.5 2061-2080 | −37.4 % | −7.6 % | −21.5 % | **−21.5 %** |
+
+- **El área idónea se reduce en los 12 escenarios**, más con SSP5-8.5 y hacia 2061-2080. IPSL es el GCM más extremo (mayor sensibilidad climática).
+- La extrapolación crece en el futuro: de 1.3 a 2.1-9.0 millones de km² (9.0 con IPSL SSP5-8.5 2061-2080). Parte del área idónea futura está en extrapolación (0.3-3.2 millones de km²), así que esas zonas se interpretan con cautela.
+- **Colinealidad futura del set2** (Feng et al. 2019, D7): |r| máx. 0.75-0.80, VIF máx. 2.9-4.2. Solo MIROC6 SSP5-8.5 2061-2080 llega a |r| = 0.801, apenas por encima de 0.8. La estructura de correlación se mantiene casi igual.
+
+### Plan original
 - Modelo(s) seleccionado(s) en la Fase 4, con 10 réplicas bootstrap; mapa de la **mediana** de las réplicas (plan del autor).
 - **Varios seleccionados** (p. ej. M1 con franjas en la prueba: 5 con ΔAICc ≤ 2): se combinan con la **mediana de sus predicciones** (criterio propio; decisión del autor, 2026-12-05).
 - Proyección al clima actual y a los 12 escenarios CMIP6 (3 GCM × 2 SSP × 2 periodos) **sin clamping** (plan del autor), con análisis **MOP** de extrapolación (Owens et al. 2013, *Ecol. Model.* 263:10-18; cita aprobada por el autor).
