@@ -76,6 +76,7 @@ Resumen corto por tarea terminada: qué se hizo, resultados clave y qué sigue. 
 - **2026-12-06 07:20 — *T. cacao*, Fases 3 y 4.** M con grinnell (1.2 min; 14.3 millones de km²; 2 409 de 2 416 presencias dentro); background y colinealidad (los 3 sets cumplen). Calibración completa con franjas (7.4 min): tolerancia de omisión ≤ 0.081, **1 seleccionado: set3 lp rm 0.1** (15 parámetros). **Sigue**: Fase 5 del cacao (modelo final y proyecciones sin MOP).
 - **2026-12-06 07:50 — *T. cacao*, Fase 5 (tarea 3 completa).** Umbral 0.287; presente 10.13 millones de km²; aumento leve en el futuro (mediana +5.2 % a +9.7 %). **Sigue**: Fase 6 (tarea 4).
 - **2026-12-06 08:10 — Fase 6 (tarea 4).** ntbox instalado. PCA con la unión de los sets (criterio propio: solo 2 variables comunes). Jaccard 0.33; volumen de *M. roreri* = 38 % del del cacao; 89 % de su elipsoide dentro del del cacao. Modelo nulo: difiere en bio13, bio3, bio2 y bio4, **no en bio14**, coherente con la prueba del background con sesgo. Sin *T. bicolor*: igual. **Sigue**: Fase 7 (tarea 5).
+- **2026-12-06 08:20 — Fase 7 (tarea 5).** Riesgo actual 7.85 millones de km² (49.5 % del área; 89 % de Colombia); riesgo potencial futuro 0.8-1.3 % (Colombia hasta 1.8 %). **Sigue**: figuras finales (tarea 6).
 
 ## Entorno
 - R 4.5.3 (Windows, ucrt): `"C:\Program Files\R\R-4.5.3\bin\Rscript.exe"`. Los scripts se ejecutan **desde `modelo_nicho_moniliasis/`** (raíz del proyecto, dentro del repositorio `Epidemiologia-`; antes se llamaba `proyecto_moniliasis/`, nombre unificado el 2026-12-05 en scripts y en este archivo).
@@ -502,6 +503,20 @@ Seleccionados (umbral de 5 %; matriz de confusión en la franja de evaluación, 
 | 2 | riesgo actual | ambos aptos con el clima actual |
 | 3 | riesgo potencial | *T. cacao* apto y *M. roreri* apto solo con clima futuro |
 
+### Mapa de riesgo (`scripts/07_riesgo.R`, 2026-12-06)
+- Binarios con el umbral de 5 % de cada especie (*M. roreri* M1: 0.335; *T. cacao*: 0.287). Futuros: mediana de la idoneidad de los 3 GCM, binarizada con el umbral del presente. **Criterio propio, pendiente de revisión del autor**: en cada escenario futuro el hospedero es el del escenario; el código 2 usa *M. roreri* del presente; el código 3 = *M. roreri* apto solo en el futuro; en el presente no existe el código 3.
+- Áreas (millones de km²; % del total; en Colombia, miles de km² y %; `outputs/tables/riesgo_areas.csv`):
+
+| Escenario | Sin hospedero | Riesgo bajo | Riesgo actual | Riesgo potencial | Colombia: riesgo actual | Colombia: potencial |
+|---|---|---|---|---|---|---|
+| Presente | 5.72 (36.1 %) | 2.28 (14.4 %) | **7.85 (49.5 %)** | — | 1 038 (89.4 %) | — |
+| SSP2-4.5 2041-2060 | 5.26 | 2.34 | 8.13 (51.3 %) | 0.13 (0.8 %) | 1 034 (89.0 %) | 5.0 (0.4 %) |
+| SSP5-8.5 2041-2060 | 5.07 | 2.42 | 8.21 (51.8 %) | 0.16 (1.0 %) | 1 022 (88.0 %) | 13.8 (1.2 %) |
+| SSP2-4.5 2061-2080 | 4.96 | 2.45 | 8.32 (52.4 %) | 0.13 (0.8 %) | 1 034 (89.1 %) | 5.5 (0.5 %) |
+| SSP5-8.5 2061-2080 | 4.61 | 2.51 | 8.53 (53.8 %) | 0.21 (1.3 %) | 1 019 (87.7 %) | 20.6 (1.8 %) |
+
+- Lectura: con el clima actual, casi la mitad del Neotrópico (y ~89 % de Colombia) tiene hospedero apto y clima apto para el patógeno. El riesgo actual crece un poco en el futuro, porque crece el área del cacao. El riesgo potencial (nuevas zonas aptas para el patógeno) es pequeño (0.8-1.3 %) y se concentra en Centroamérica y Yucatán, el oriente de Brasil y el piedemonte andino. En Colombia llega a 1.8 % con SSP5-8.5 2061-2080. La baja especificidad del modelo de *M. roreri* (Fase 4) infla el riesgo actual; el mapa indica idoneidad climática conjunta, no presencia de la enfermedad.
+- Figura: `outputs/figs/riesgo.png`; rásters en `outputs/rasters/riesgo/`.
 - Discusión: hipótesis del ruido eltoniano (Peterson et al. 2011) y por qué con un hospedero obligado lo biótico sí importa a escala geográfica; comparar con Másmela-Mendoza 2019 (*Agron. Mesoam.* 30(3)) y Plasencia-Vázquez et al. 2022 (*Terra Latinoamericana* 40).
 
 ## Exploratorio — tercer modelo: *M. roreri* sobre hospederos distintos de *T. cacao*
