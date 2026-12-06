@@ -1,0 +1,4 @@
+M,set,max_abs_r,max_VIF,cumple
+Mtc_grinnell,set1,0.608,1.79,TRUE
+Mtc_grinnell,set2,0.732,2.79,TRUE
+Mtc_grinnell,set3,0.681,2.36,TRUE

@@ -1,0 +1,2 @@
+particion,M,set,Features,R_multiplier,n_presencias,presencias_por_bloque,pROC_AUCratio_5,pROC_p_5,omision_5,AICc,dAICc_todos,AUC_eval,AUC_diff,Boyce,TSS,sensibilidad,especificidad_background,criterio_omision
+franjas,Mtc,set3,l,1,2405,601/601/602/601,1.0663,0,0.0724,44393.45686656348,381.0057521517956,0.524606211869107,0.28409802256967165,0.891,0.04351585740936814,0.9359400998336106,0.10757575757575757,tolerancia: omisión <= 0.081 (mínima + 0.01)
