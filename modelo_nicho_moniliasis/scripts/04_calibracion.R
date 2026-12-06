@@ -255,7 +255,10 @@ calibrar <- function(m, f_pres, sets, part) {
               pROC_AUCratio_5 = Mean_AUC_ratio_at_5.mean, pROC_p_5 = pval_pROC_at_5.mean,
               omision_5 = Omission_rate_at_5.mean, omision_10 = Omission_rate_at_10.mean,
               AUC_cal, AUC_eval, AUC_diff, AICc, Boyce, TSS, curva_concava = Is_concave) |>
-    mutate(dAICc_todos = AICc - min(AICc, na.rm = TRUE))
+    mutate(n_presencias = vapply(set, function(s) info[[s]]$n_pres, integer(1)),
+           # AICc no válido si el ajuste falló (NA) o si parámetros >= n - 1 (corrección de AICc indefinida)
+           aicc_valido = !is.na(AICc) & !is.na(n_parametros) & n_parametros < n_presencias - 1,
+           dAICc_todos = AICc - min(AICc, na.rm = TRUE))
   # Selección en tres pasos entre todos los candidatos de la M
   tab <- tab |> mutate(paso1_pROC = !is.na(pROC_p_5) & pROC_p_5 < P_PROC,
                        paso2_omision = paso1_pROC & omision_5 <= OMISION_MAX / 100)

@@ -333,11 +333,22 @@ Seleccionados (umbral de 5 %; matriz de confusión en la franja de evaluación, 
 - **Sensibilidad al adelgazamiento (M1, set2)**: a 10 km (27 presencias) y 20 km (26) se seleccionan los mismos modelos (set2 q, rm 3-4; 2 seleccionados en cada caso); omisión 5 %: 0.071 y 0. La estructura del modelo es **robusta al adelgazamiento**.
 - **Brasil**: los 3 puntos se predicen presentes con los 7 seleccionados (dentro de M1; fuera de M2, extrapolación). Evidencia débil por la baja especificidad.
 - Discriminación baja, como en la prueba: AUC de evaluación 0.50-0.57, TSS ~0.1; Boyce negativo en 3 de los 5 de M2.
+- **Coeficientes y curvas de respuesta de los 2 seleccionados de M1** (`scripts/04b_respuesta_M1.R`; ajuste con todas las presencias y el background de M1; `outputs/tables/coeficientes_seleccionados_M1_franjas.csv`, `outputs/figs/curvas_respuesta_M1_franjas.png`). Solo términos cuadráticos; bio6 y bio2 quedan en 0 en ambos modelos:
+
+| Término | set2 q rm 4 | set2 q rm 3 |
+|---|---|---|
+| bio14² (precipitación del mes más seco) | −3.09 × 10⁻⁵ | −3.51 × 10⁻⁵ |
+| bio3² (isotermalidad) | +5.81 × 10⁻⁴ | +6.53 × 10⁻⁴ |
+| bio12² (precipitación anual) | 0 | −7.18 × 10⁻⁹ |
+
+  Curvas marginales (demás variables en su mediana; criterio propio): la idoneidad **baja** al aumentar la precipitación del mes más seco (máxima con 0 mm; casi nula sobre ~300 mm) y **sube** con la isotermalidad (de ~0.15 con 62 % a ~1 con 95 %); bio12 tiene un efecto mínimo. Para discutir (sin decisión nueva): la respuesta a bio14 sugiere que las presencias se asocian a sitios con un mes seco marcado en comparación con el background de M1, que incluye la Amazonía muy húmeda. Eso no es lo mismo que una preferencia por la sequía, y contrasta en apariencia con el papel de la humedad en la epidemiología de *M. roreri* (Jiménez et al. 2022). bio3 y bio14 tienen r = 0.62 en el background de M1, así que sus efectos no son del todo separables.
 - Nota técnica: los candidatos lqh con rm 0.1-0.25 tienen más parámetros que presencias (k = 32-49 con n = 30-31), así que su AICc no es válido (en M2, −477). Ninguno pasa el paso 2 (omisión 19-47 %), así que no afectan la selección, que usa el ΔAICc entre los filtrados; pero la columna `dAICc_todos` no es interpretable. 8 candidatos en M1 y 18 en M2 tienen AICc NA (ajustes sin convergencia, sobre todo con rm altos y features simples); quedan fuera en el paso 1.
 
 ### Discusión (anotación del autor, 2026-12-05; no cambia decisiones)
 - La discriminación es baja en las **tres** particiones (AUC de evaluación 0.52-0.72, TSS ~0, especificidad sobre el background ~0.1 en franjas), así que es una propiedad de los datos y no de la partición. Discutir con Nair, Nakazawa & Peterson 2024 (*PLoS ONE*), sobre nichos amplios frente a ausencia de nicho en modelos solo del patógeno.
 - La predicción positiva de los 3 puntos de Brasil es **evidencia débil**, por la baja especificidad.
+- Con franjas, el criterio de 0 omisiones favorece los modelos **más regularizados y amplios** (2-3 parámetros, rm 3-4, especificidad sobre el background ~0.09). Se compara con la partición por bloques (tarea e de la cola) para mostrar el efecto de la partición en la complejidad del modelo seleccionado. No cambia la decisión, que se fijó antes de ver los resultados (anotación del autor, 2026-12-05).
+- Columna `aicc_valido` en las tablas de calibración (desde el 2026-12-05): FALSE si el AICc es NA o si parámetros ≥ n − 1 (corrección del AICc indefinida). Los candidatos con AICc no válido no pasan el paso 2 y los NA quedan fuera en el paso 1, así que la selección no cambia (revisado por el autor).
 
 ### Limitaciones
 - Con ~7-8 presencias por bloque, "omisión ≤ 5 %" (promedio de 4 bloques) equivale a **0 o 1 presencia omitida** en total (1 de 8 en un bloque = 12.5 %, que da 3.1 % de promedio; 2 omitidas ya superan el 5 %). En `franjas`, con una sola partición de 15-16 presencias, equivale a **0 omitidas** (1/15 = 6.7 %). El paso 2 es, por tanto, muy discreto y sensible a una sola presencia.

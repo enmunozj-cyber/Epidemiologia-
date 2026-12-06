@@ -1,0 +1,6 @@
+modelo,termino,coeficiente
+set2 q rm 4,I(bio14^2),-3.089267278487016e-5
+set2 q rm 4,I(bio3^2),5.807573519664697e-4
+set2 q rm 3,I(bio12^2),-7.177330223408097e-9
+set2 q rm 3,I(bio14^2),-3.513207338800797e-5
+set2 q rm 3,I(bio3^2),6.532807515761862e-4
