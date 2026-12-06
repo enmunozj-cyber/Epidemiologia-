@@ -79,6 +79,7 @@ Resumen corto por tarea terminada: qué se hizo, resultados clave y qué sigue. 
 - **2026-12-06 08:20 — Fase 7 (tarea 5).** Riesgo actual 7.85 millones de km² (49.5 % del área; 89 % de Colombia); riesgo potencial futuro 0.8-1.3 % (Colombia hasta 1.8 %). **Sigue**: figuras finales (tarea 6).
 - **2026-12-06 08:40 — Figuras finales (tarea 6).** `scripts/08_figuras.R` → `outputs/figs/finales/`: fig1 presencias, fig2 áreas M, fig3 curvas de respuesta, fig4-5 idoneidad presente y futura (*M. roreri* M1 y *T. cacao*; futuros = mediana de 3 GCM), fig6 MOP, fig7 elipsoides 3D, fig8 modelo nulo, fig9 riesgo; suplementarias: curvas con background con sesgo y omisión frente a AICc. **Sigue**: RESUMEN_RESULTADOS.md (tarea 7).
 - **2026-12-06 09:00 — `outputs/RESUMEN_RESULTADOS.md` (tarea 7).** Mensajes principales, resultados por fase con tablas, figuras, decisiones y limitaciones. **Sigue**: ODMAP (7b).
+- **2026-12-06 09:15 — Borrador ODMAP (tarea 7b).** `outputs/ODMAP.md` con las 5 secciones (Overview, Data, Model, Assessment, Prediction); [REVISAR] en autores, contacto, título, palabras clave e hipótesis. **Sigue**: referencias (7c).
 
 ## Entorno
 - R 4.5.3 (Windows, ucrt): `"C:\Program Files\R\R-4.5.3\bin\Rscript.exe"`. Los scripts se ejecutan **desde `modelo_nicho_moniliasis/`** (raíz del proyecto, dentro del repositorio `Epidemiologia-`; antes se llamaba `proyecto_moniliasis/`, nombre unificado el 2026-12-05 en scripts y en este archivo).
