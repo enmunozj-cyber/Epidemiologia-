@@ -11,6 +11,7 @@
 
 suppressPackageStartupMessages({
   library(kuenm2)
+  library(maxnet)   # hinge() y thresholds() para fórmulas con features h/t
   library(terra)
   library(dplyr)
   library(readr)

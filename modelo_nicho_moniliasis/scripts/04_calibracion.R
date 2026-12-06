@@ -24,6 +24,7 @@
 
 suppressPackageStartupMessages({
   library(kuenm2)
+  library(maxnet)   # hinge() y thresholds(): las fórmulas de kuenm2 con features h/t los buscan en la sesión
   library(ENMeval)
   library(terra)
   library(dplyr)
