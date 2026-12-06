@@ -80,6 +80,7 @@ Resumen corto por tarea terminada: qué se hizo, resultados clave y qué sigue. 
 - **2026-12-06 08:40 — Figuras finales (tarea 6).** `scripts/08_figuras.R` → `outputs/figs/finales/`: fig1 presencias, fig2 áreas M, fig3 curvas de respuesta, fig4-5 idoneidad presente y futura (*M. roreri* M1 y *T. cacao*; futuros = mediana de 3 GCM), fig6 MOP, fig7 elipsoides 3D, fig8 modelo nulo, fig9 riesgo; suplementarias: curvas con background con sesgo y omisión frente a AICc. **Sigue**: RESUMEN_RESULTADOS.md (tarea 7).
 - **2026-12-06 09:00 — `outputs/RESUMEN_RESULTADOS.md` (tarea 7).** Mensajes principales, resultados por fase con tablas, figuras, decisiones y limitaciones. **Sigue**: ODMAP (7b).
 - **2026-12-06 09:15 — Borrador ODMAP (tarea 7b).** `outputs/ODMAP.md` con las 5 secciones (Overview, Data, Model, Assessment, Prediction); [REVISAR] en autores, contacto, título, palabras clave e hipótesis. **Sigue**: referencias (7c).
+- **2026-12-06 09:35 — Referencias (tarea 7c) y `renv.lock`.** `outputs/referencias.md`: 35 referencias verificadas con Crossref (DOI o búsqueda). **[VERIFICAR]**: Núñez-Rodríguez 2020 (hay un candidato de 2023 en AiBi), Ortega-Andrade 2017, Jiménez 2022, Cuervo 2020, spThin, y algunos datos de autores de Cárdenas Pardo 2017, Plasencia-Vázquez 2022 y kuenm2. `renv.lock` actualizado (273 paquetes, ntbox desde GitHub). **Sigue**: push (tarea 8) y luego los MOP opcionales.
 
 ## Entorno
 - R 4.5.3 (Windows, ucrt): `"C:\Program Files\R\R-4.5.3\bin\Rscript.exe"`. Los scripts se ejecutan **desde `modelo_nicho_moniliasis/`** (raíz del proyecto, dentro del repositorio `Epidemiologia-`; antes se llamaba `proyecto_moniliasis/`, nombre unificado el 2026-12-05 en scripts y en este archivo).
@@ -95,7 +96,7 @@ Resumen corto por tarea terminada: qué se hizo, resultados clave y qué sigue. 
 - Versiones clave: kuenm2 0.1.4, ENMeval 2.0.6, ecospat 4.1.4, usdm 2.1-7, grinnell 0.0.22 (GitHub fmachados/grinnell@1c40c96), maxnet 0.1.4, glmnet 5.2, terra 1.9-60, sf 1.1-4, geodata 0.6-9, rgbif 3.9.0, CoordinateCleaner 3.0.1, spThin 0.2.0.
 - **Cambios respecto al lock anterior**: terra 1.9-50 → 1.9-60; sf 1.1-3 → 1.1-4; DBI 1.3.0 → 1.4.0; curl 8.1.0 → 8.2.0; ggplot2 4.0.4 → 4.0.5; xfun 0.62 → 0.63. Efecto en la Fase 2: ninguno (ver la verificación en la Fase 2).
 - `04_calibracion.R` exige kuenm2 0.1.4 (`stopifnot`), porque usa funciones internas (`kuenm2:::glmnet_mx`, `kuenm2:::predict.glmnet_mx`) que pueden cambiar entre versiones.
-- `ntbox` (Fase 6) no está instalado todavía.
+- `ntbox` 0.7.2 (Fase 6) instalado desde GitHub (luismurao/ntbox) el 2026-12-06; `renv::snapshot()` del 2026-12-06: 273 paquetes (incluye ntbox, mop 0.1.5 y scatterplot3d).
 
 ## Fase 1 — Presencias (`scripts/01_datos.R`)
 
