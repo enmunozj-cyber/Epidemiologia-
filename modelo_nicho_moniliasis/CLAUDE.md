@@ -43,6 +43,26 @@ Orden de prioridad:
    - Fase 7: mapa de riesgo.
 2. **Sensibilidades** (después del núcleo): la partición no elegida, el background con sesgo y el adelgazamiento a 10 y 20 km.
 
+## Trabajo sin el autor (decisión del autor, 2026-12-06)
+Reglas mientras el autor no puede responder (reemplazan las condiciones de parada anteriores durante ese periodo):
+- Una tarea pesada a la vez. Si algo se corta por memoria, se reintenta con menos procesos (hasta 1) sin preguntar.
+- Si una tarea falla dos veces por otra razón, **no** se detiene el trabajo: se anota como pendiente en la Bitácora de avance (con el error) y se sigue con la siguiente tarea que no dependa de ella.
+- Si aparece una decisión de método nueva, se elige la opción más simple y defendible, se anota como **"criterio propio, pendiente de revisión del autor"** y se sigue.
+- Commit local al terminar cada tarea, con su entrada en la Bitácora de avance.
+
+Orden de tareas:
+1. Terminar el MOP de M1 de *M. roreri* y las tablas de resumen de la Fase 5 (área idónea por escenario, cambio %, colinealidad futura).
+2. Proyecciones de M2 (presente y 12 escenarios). MOP de M2 solo si queda tiempo al final.
+3. *T. cacao*, Fases 3 a 5: M con grinnell (estimación previa; respaldo ecorregiones + 250 km), background de 10 000 puntos, colinealidad de los 3 sets, calibración completa (franjas, background uniforme, selección en tres pasos), modelo final (mediana de los seleccionados, bootstrap) y proyecciones al presente y a los 12 escenarios. MOP del cacao solo si queda tiempo.
+4. Fase 6: instalar ntbox (si no se instala, elipsoides de volumen mínimo con `MASS::cov.mve`, mismo método, y anotarlo); una sola PCA sobre un fondo común a ambas especies con las variables comunes a los modelos seleccionados; elipsoides en los 3 primeros componentes, volumen e índice de Jaccard, figura 3D como la Fig. 3 de Ramírez-Gil et al. 2021; modelo nulo como la Fig. 2 (100 muestras de *T. cacao* del tamaño de *M. roreri*; histogramas por variable común con la media y la DE reales); sensibilidad con y sin la presencia sobre *T. bicolor* (Loreto).
+5. Fase 7: mapa de riesgo por suma de mapas binarios (umbral del 5 %), 4 categorías, presente y cada SSP y periodo (mediana de los 3 GCM); tabla de área por categoría, total y en Colombia.
+6. Figuras finales (títulos en negrita, aclaraciones al pie) en `outputs/figs/finales/`: presencias, M, curvas de respuesta, idoneidad presente y futura de las dos especies, MOP, elipsoides, modelo nulo y riesgo.
+7. `outputs/RESUMEN_RESULTADOS.md`: resumen por fase con números clave, figuras, tablas, decisiones (literatura frente a criterio propio) y limitaciones.
+7b. Fase 8: borrador del reporte ODMAP (Zurell et al. 2020) en `outputs/ODMAP.md`, con todas sus secciones llenadas a partir de CLAUDE.md y los resultados; lo no documentado se marca con "[REVISAR]".
+7c. `outputs/referencias.md`: todas las referencias citadas en CLAUDE.md y en RESUMEN_RESULTADOS.md (autores, año, título, revista, DOI), verificadas con la información disponible (paquetes de R, DOI en los datos, búsqueda); las no confirmadas se marcan con "[VERIFICAR]".
+8. Push a GitHub al terminar (sin `.Renviron` ni `data/env/`).
+Opcional si sobra tiempo: MOP de M2 y MOP del cacao.
+
 ## Bitácora de avance
 Resumen corto por tarea terminada: qué se hizo, resultados clave y qué sigue. Lo más reciente va al final.
 
@@ -50,7 +70,7 @@ Resumen corto por tarea terminada: qué se hizo, resultados clave y qué sigue. 
 - **2026-12-05 — Prueba reducida comparativa (uniforme), limpieza de *T. cacao* y criterios fijados.** Prueba con background uniforme completa: **por la regla del autor, partición principal = franjas** (M1: 9 candidatos cumplen, 6 sin omisión; M2: 6 cumplen, con tolerancia). Criterios de partición, background y mapa de riesgo fijados antes de los resultados. *T. cacao*: 6 032 registros limpios. **Detenido por falta de memoria** (RAM 7.8 GB, ~1 GB libre): prueba con sesgo (solo terminó bloques), descarga CMIP6 (3 de 12 escenarios; se borró un archivo incompleto) y `spThin` de *T. cacao*. **Sigue** (cuando haya memoria): calibración completa de *M. roreri* (franjas, uniforme) → CMIP6 → `spThin` de *T. cacao* → prueba con sesgo (sensibilidad).
 - **2026-12-05 19:03 — Calibración completa de *M. roreri* (tarea a de la cola), 14 min con 3 procesos.** M1: 2 seleccionados (set2 q, rm 4 y 3), omisión 0, criterio estricto; M2: 5 seleccionados. Mismos modelos a 10 y 20 km (robusto al adelgazamiento). Discriminación baja (AUC eval ~0.53, TSS ~0.09). Brasil: presente con todos. **Sigue**: tareas b (CMIP6, en curso), c (*T. cacao* por celda) y d (sensibilidad con sesgo); luego Fase 5 de *M. roreri* (modelo final con la mediana de los 2 de M1, bootstrap, proyecciones y MOP).
 - **2026-12-05 20:40 — Cola completa (b, c, d, e) y prueba de bio14.** b: 12 escenarios CMIP6 (36 min). c: *T. cacao* 6 032 → **2 416** (1 por celda de 2.5'). d (background con sesgo; falló dos veces por `hinge()` sin cargar, corregido y repetido; 10.5 min): M1 con 3 seleccionados lineales de set1/set3, M2 con 2 de set3. e (bloques; 21 min): M1 con 10 seleccionados menos regularizados (rm 0.1-2). Curvas con background con sesgo: **bio14 desaparece, bio3 se mantiene**, aparece bio13 negativa. **Sigue**: Fase 5 de *M. roreri* (`05_proyecciones.R`).
-- **2026-12-05 21:52 — Fase 5 de *M. roreri* (M1) detenida por Claude Code por falta de memoria, en el escenario 5 de 13.** Completos: presente e IPSL (SSP2-4.5 ambos periodos, SSP5-8.5 2041-2060). El MOP con distancia tarda ~31 min por escenario con 1 núcleo y 7-14 min con 4, pero con 4 procesos quedan ~1 GB libres. `05_proyecciones.R` ahora reanuda: omite los escenarios con predicción y MOP ya escritos. Umbral del presente: 0.335. **Pendiente**: relanzar (con confirmación del autor), probablemente con `MOP_CORES=3`.
+- **2026-12-05 21:51 → 2026-12-06 03:56 — Fase 5 de *M. roreri* (M1) detenida en el escenario 5 de 13.** El computador entró en suspensión a las 21:51 (registro de energía de Windows, eventos 506/507) y la tarea quedó congelada ~6 h. Al despertar (03:56), Claude Code la cortó por falta de memoria. Para corridas largas: desactivar la suspensión con el equipo conectado. Completos: presente e IPSL (SSP2-4.5 ambos periodos, SSP5-8.5 2041-2060). El MOP con distancia tarda ~31 min por escenario con 1 núcleo y 7-14 min con 4, pero con 4 procesos quedan ~1 GB libres. `05_proyecciones.R` ahora reanuda: omite los escenarios con predicción y MOP ya escritos. Umbral del presente: 0.335. **Pendiente**: relanzar (con confirmación del autor), probablemente con `MOP_CORES=3`.
 
 ## Entorno
 - R 4.5.3 (Windows, ucrt): `"C:\Program Files\R\R-4.5.3\bin\Rscript.exe"`. Los scripts se ejecutan **desde `modelo_nicho_moniliasis/`** (raíz del proyecto, dentro del repositorio `Epidemiologia-`; antes se llamaba `proyecto_moniliasis/`, nombre unificado el 2026-12-05 en scripts y en este archivo).

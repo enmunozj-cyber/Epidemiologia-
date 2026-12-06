@@ -1,6 +1,8 @@
 # =============================================================================
-# 05_proyecciones.R — Fase 5 de M. roreri: modelo final, proyecciones al presente y a los 12
-# escenarios CMIP6, y MOP
+# 05_proyecciones.R — Fase 5: modelo final, proyecciones al presente y a los 12 escenarios CMIP6, y MOP
+# (M. roreri en M1 o M2; T. cacao en su M con ESPECIE=tcacao)
+#   ESPECIE=tcacao Rscript scripts/05_proyecciones.R   # seleccionados de seleccionados_tcacao_franjas.csv
+#   MOP=0 ...                                          # sin MOP (se agrega después; reanuda)
 #
 # Modelos: los seleccionados de la Fase 4 (partición franjas, background uniforme, 5 km;
 # outputs/tables/seleccionados_franjas.csv) en la M indicada.
@@ -36,9 +38,12 @@ stopifnot("Se requiere kuenm2 0.1.4 (el script usa funciones internas)" = packag
 stopifnot("Ejecuta desde la raíz del proyecto (modelo_nicho_moniliasis/)" = dir.exists("scripts"))
 t_inicio <- Sys.time()
 
-M        <- Sys.getenv("M", "M1")
+ESPECIE  <- Sys.getenv("ESPECIE", "mroreri")   # mroreri o tcacao (hospedero, Fase 7)
+stopifnot(ESPECIE %in% c("mroreri", "tcacao"))
+M        <- Sys.getenv("M", if (ESPECIE == "tcacao") "Mtc" else "M1")
 N_REP    <- 10
 SOLO_PRESENTE <- Sys.getenv("SOLO_PRESENTE") == "1"
+HACER_MOP <- Sys.getenv("MOP", "1") == "1"   # MOP=0: solo proyecciones (el MOP se puede agregar después)
 MOP_DIST <- Sys.getenv("MOP_DIST", "1") == "1"
 # Núcleos para la distancia MOP (~31 min por escenario con 1 núcleo en el equipo de 7.8 GB)
 MOP_CORES <- as.integer(Sys.getenv("MOP_CORES", "4"))
@@ -50,8 +55,19 @@ SETS <- list(
 )
 MS <- list(M1 = list(poly = "data/processed/M1_grinnell.gpkg",            bg = "data/processed/background_M1_grinnell.csv"),
            M2 = list(poly = "data/processed/M2_ecorregiones_buffer.gpkg", bg = "data/processed/background_M2_ecorregiones_buffer.csv"))
+F_PRES <- "data/processed/mroreri_thin5km.csv"
+F_SEL  <- "outputs/tables/seleccionados_franjas.csv"
+ESP_NOMBRE <- "Moniliophthora roreri"
+if (ESPECIE == "tcacao") {
+  f_mtc <- list.files("data/processed", pattern = "^Mtc_.*\\.gpkg$", full.names = TRUE)
+  stopifnot("Falta la M de T. cacao (scripts/03b_M_tcacao.R)" = length(f_mtc) == 1)
+  MS <- list(Mtc = list(poly = f_mtc, bg = sub("\\.gpkg$", ".csv", sub("/Mtc_", "/background_Mtc_", f_mtc))))
+  F_PRES <- "data/processed/tcacao_celda2.5m.csv"
+  F_SEL  <- "outputs/tables/seleccionados_tcacao_franjas.csv"
+  ESP_NOMBRE <- "Theobroma cacao"
+}
 stopifnot(M %in% names(MS))
-DIR_R <- file.path("outputs/rasters/mroreri", M)
+DIR_R <- file.path("outputs/rasters", ESPECIE, M)
 dir.create(DIR_R, recursive = TRUE, showWarnings = FALSE)
 
 escenarios <- c(presente = "data/env/present/wc21_2.5m_bio_neotropico.tif")
@@ -61,12 +77,12 @@ if (!SOLO_PRESENTE) {
   escenarios <- c(escenarios, setNames(fut, sub("_bio_neotropico\\.tif$", "", basename(fut))))
 }
 
-sel <- read_csv("outputs/tables/seleccionados_franjas.csv", show_col_types = FALSE) |>
+sel <- read_csv(F_SEL, show_col_types = FALSE) |>
   filter(adelgazamiento == "5km", M == !!M)
 stopifnot(nrow(sel) > 0)
 vars_todas <- unique(unlist(SETS[unique(sel$set)]))
 
-pres <- read_csv("data/processed/mroreri_thin5km.csv", show_col_types = FALSE)
+pres <- read_csv(F_PRES, show_col_types = FALSE)
 pres <- pres[is.related(vect(pres, geom = c("lon", "lat"), crs = "EPSG:4326"), vect(MS[[M]]$poly), "intersects"), ]
 bg   <- read_csv(MS[[M]]$bg, show_col_types = FALSE)
 bio0 <- rast(escenarios[["presente"]])
@@ -81,7 +97,7 @@ ajustes <- list()
 for (i in seq_len(nrow(sel))) {
   s <- sel[i, ]; vars <- SETS[[s$set]]
   ud <- rbind(data.frame(pr_bg = 1, x = 0, y = 0, occ[, vars]), data.frame(pr_bg = 0, x = 0, y = 0, bgd[, vars]))
-  d <- prepare_user_data(algorithm = "maxnet", user_data = ud, pr_bg = "pr_bg", species = "Moniliophthora roreri",
+  d <- prepare_user_data(algorithm = "maxnet", user_data = ud, pr_bg = "pr_bg", species = ESP_NOMBRE,
                          x = "x", y = "y", features = s$Features, r_multiplier = s$R_multiplier,
                          min_number = length(vars), partition_method = "kfolds", n_partitions = 4)
   f <- as.formula(d$formula_grid$Formulas[1])
@@ -112,10 +128,10 @@ for (e in names(escenarios)) {
   vals <- as.data.frame(values(r, mat = TRUE)[celdas, , drop = FALSE])
   ok <- complete.cases(vals); celdas <- celdas[ok]; vals <- vals[ok, , drop = FALSE]
   f_pred <- file.path(DIR_R, paste0(e, ".tif")); f_mop <- file.path(DIR_R, paste0("mop_", e, ".tif"))
-  # Reanudar: si el escenario ya está completo (predicción y MOP), se leen sus salidas
-  ya <- file.exists(f_pred) && file.exists(f_mop)
+  # Reanudar: si la predicción ya existe, se lee; el MOP se calcula solo si falta (y si MOP=1)
+  ya <- file.exists(f_pred)
   if (ya) {
-    message(sprintf("  [%s] ya calculado: se leen las salidas", e))
+    message(sprintf("  [%s] predicción ya calculada: se lee", e))
     prev <- rast(f_pred); med <- values(prev[[1]], mat = FALSE)[celdas]; iqr <- values(prev[[2]], mat = FALSE)[celdas]
   } else {
     P <- predecir(vals)                                           # celdas x (modelos x réplicas)
@@ -135,7 +151,8 @@ for (e in names(escenarios)) {
     out_bin <- out; out_bin[celdas] <- as.integer(med >= umbral); names(out_bin) <- "presente_umbral5"
     writeRaster(c(out_med, out_iqr, out_bin), f_pred, overwrite = TRUE,
                 gdal = c("COMPRESS=DEFLATE", "PREDICTOR=3"), datatype = "FLT4S")
-
+  }
+  if (HACER_MOP && !file.exists(f_mop)) {
     # MOP (Owens et al. 2013)
     mp <- mop::mop(m = ref_mop, g = r, type = "detailed", calculate_distance = MOP_DIST,
                    where_distance = "in_range", scale = TRUE, center = TRUE, percentage = 1,
@@ -146,7 +163,10 @@ for (e in names(escenarios)) {
     writeRaster(capas_mop, f_mop, overwrite = TRUE, gdal = c("COMPRESS=DEFLATE"))
     rm(mp); gc()
   }
-  extrap <- values(rast(f_mop)[["extrapolacion_estricta"]], mat = FALSE)[celdas]; extrap[is.na(extrap)] <- 0
+  extrap <- if (file.exists(f_mop)) values(rast(f_mop)[["extrapolacion_estricta"]], mat = FALSE)[celdas] else
+    rep(NA_real_, length(celdas))
+  sin_mop <- all(is.na(extrap)) && !file.exists(f_mop)
+  if (!sin_mop) extrap[is.na(extrap)] <- 0
 
   # Colinealidad del set en el escenario (puntos de background de la M)
   if (e != "presente") {
@@ -163,15 +183,15 @@ for (e in names(escenarios)) {
   resumen[[e]] <- tibble(M = M, escenario = e, celdas = length(celdas), umbral = umbral,
                          area_idonea_km2 = sum(area[med >= umbral]),
                          idoneidad_mediana = median(med), iqr_medio = mean(iqr),
-                         area_extrapolacion_km2 = sum(area[extrap > 0]),
-                         area_idonea_en_extrapolacion_km2 = sum(area[med >= umbral & extrap > 0]))
+                         area_extrapolacion_km2 = if (sin_mop) NA_real_ else sum(area[extrap > 0]),
+                         area_idonea_en_extrapolacion_km2 = if (sin_mop) NA_real_ else sum(area[med >= umbral & extrap > 0]))
   message(sprintf("  [%s] %.1f min", e, as.numeric(difftime(Sys.time(), t0, units = "mins"))))
 }
 
 resumen <- bind_rows(resumen) |>
   mutate(cambio_area_pct = 100 * (area_idonea_km2 / area_idonea_km2[escenario == "presente"] - 1))
-write_csv(resumen, sprintf("outputs/tables/proyecciones_mroreri_%s.csv", M))
-if (length(colin)) write_csv(bind_rows(colin), sprintf("outputs/tables/colinealidad_futuro_mroreri_%s.csv", M))
+write_csv(resumen, sprintf("outputs/tables/proyecciones_%s_%s.csv", ESPECIE, M))
+if (length(colin)) write_csv(bind_rows(colin), sprintf("outputs/tables/colinealidad_futuro_%s_%s.csv", ESPECIE, M))
 
 options(width = 200)
 cat("\n===== Proyecciones (", M, ") =====\n"); print(as.data.frame(resumen), row.names = FALSE, digits = 4)

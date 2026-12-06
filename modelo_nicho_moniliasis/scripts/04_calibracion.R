@@ -87,7 +87,21 @@ F_PRES <- c(`5km` = "data/processed/mroreri_thin5km.csv",
             `20km` = "data/processed/mroreri_thin20km.csv")
 M_SENS <- "M1"   # M principal (fase 3) para el análisis de sensibilidad al adelgazamiento
 
-sufijo <- function(part) paste0("_", part, if (BG_SESGO) "_bgsesgo", if (PRUEBA) "_prueba")
+# ESPECIE=tcacao: hospedero (Fase 7). Misma calibración en su M (03b_M_tcacao.R), presencias de
+# 1 registro por celda de 2.5'; sin evaluación independiente (Brasil) ni sensibilidad al adelgazamiento.
+ESPECIE <- Sys.getenv("ESPECIE", "mroreri")
+stopifnot(ESPECIE %in% c("mroreri", "tcacao"))
+ESP_NOMBRE <- if (ESPECIE == "tcacao") "Theobroma cacao" else "Moniliophthora roreri"
+if (ESPECIE == "tcacao") {
+  f_mtc <- list.files("data/processed", pattern = "^Mtc_.*\\.gpkg$", full.names = TRUE)
+  stopifnot("Falta la M de T. cacao (scripts/03b_M_tcacao.R)" = length(f_mtc) == 1)
+  MS <- list(Mtc = list(poly = f_mtc, bg = sub("\\.gpkg$", ".csv", sub("/Mtc_", "/background_Mtc_", f_mtc))))
+  stopifnot(file.exists(MS$Mtc$bg))
+  F_PRES <- c(`5km` = "data/processed/tcacao_celda2.5m.csv")
+  stopifnot("BG_SESGO no aplica a T. cacao" = !BG_SESGO)
+}
+
+sufijo <- function(part) paste0(if (ESPECIE == "tcacao") "_tcacao", "_", part, if (BG_SESGO) "_bgsesgo", if (PRUEBA) "_prueba")
 bio <- rast(F_BIO)
 
 # Funciones --------------------------------------------------------------------
@@ -177,7 +191,7 @@ preparar <- function(m, f_pres, vars, part) {
   bg <- read_csv(if (BG_SESGO) bg_sesgo(m) else MS[[m]]$bg, show_col_types = FALSE)
   bgd <- data.frame(x = bg$lon, y = bg$lat, as.data.frame(bg)[, vars])
   ud <- rbind(data.frame(pr_bg = 1, occ), data.frame(pr_bg = 0, bgd))
-  d <- prepare_user_data(algorithm = "maxnet", user_data = ud, pr_bg = "pr_bg", species = "Moniliophthora roreri",
+  d <- prepare_user_data(algorithm = "maxnet", user_data = ud, pr_bg = "pr_bg", species = ESP_NOMBRE,
                          x = "x", y = "y", features = FEATURES, r_multiplier = RM,
                          min_number = length(vars),   # solo el set completo, sin subconjuntos
                          partition_method = "kfolds", n_partitions = 4)
@@ -332,7 +346,7 @@ for (part in PARTICIONES) {
     for (i in seq_len(nrow(s))) {
       sel[[length(sel) + 1]] <- bind_cols(mutate(s[i, ], adelgazamiento = "5km", .before = 1),
                                           matriz_confusion(s[i, ], F_PRES[["5km"]]))
-      ev_ind[[length(ev_ind) + 1]] <- evaluacion_independiente(s[i, ], F_PRES[["5km"]])
+      if (ESPECIE == "mroreri") ev_ind[[length(ev_ind) + 1]] <- evaluacion_independiente(s[i, ], F_PRES[["5km"]])
     }
   }
 }
@@ -341,7 +355,7 @@ for (part in PARTICIONES) {
 # Sensibilidad al adelgazamiento (M principal y set del mejor modelo en esa M); solo con una partición
 # -----------------------------------------------------------------------------
 sens_tab <- NULL
-if (!COMPARAR) {
+if (!COMPARAR && ESPECIE == "mroreri") {
   part <- PARTICIONES
   mejor_ref <- filter(cal[[part]][[M_SENS]], seleccionado) |> slice_min(AICc, n = 1, with_ties = FALSE)
   set_sens <- mejor_ref$set
@@ -399,7 +413,7 @@ g <- ggplot(fig, aes(omision_5, AICc)) +
   scale_size_manual(values = c(Candidato = 1.6, Seleccionado = 3.2), name = NULL) +
   scale_colour_manual(values = c(set1 = "#0072b2", set2 = "#e69f00", set3 = "#009e73"), name = "Set") +
   facet_grid(particion ~ M, scales = "free_y") +
-  labs(title = "Omisión vs AICc de los modelos candidatos de M. roreri",
+  labs(title = sprintf("Omisión vs AICc de los modelos candidatos de %s", ESP_NOMBRE),
        x = "Tasa de omisión al 5 % (datos de evaluación)", y = "AICc",
        caption = paste0(n_cand, " candidatos por M (", length(SETS), " sets x ", length(FEATURES), " clases de features x ",
                         length(RM), " multiplicadores de regularización); maxnet con kuenm2. Particiones: ",
