@@ -1,0 +1,124 @@
+# Resumen de resultados — Modelo de nicho ecológico de *Moniliophthora roreri*
+
+Borrador generado el 2026-12-06 a partir de `CLAUDE.md` (bitácora de decisiones) y de las salidas en `outputs/`. Es para el artículo y para la exposición del 10 de diciembre de 2026. Las decisiones marcadas como **criterio propio** no tienen respaldo directo en la literatura; las marcadas **pendiente de revisión del autor** se tomaron sin el autor el 2026-12-06.
+
+Metodología de referencia: Ramírez-Gil, Morales-Osorio & Peterson 2021 (*Phytopathol. Mediterr.* 60(3):521-534) y Ramírez-Gil & Peterson 2019 (*J. Plant Prot. Res.* 59(2):214-228). Las referencias completas están en `outputs/referencias.md`.
+
+## Mensajes principales
+1. *M. roreri* tiene un nicho climático **amplio y poco discriminante** (AUC de evaluación 0.53-0.57, TSS ~0.09, especificidad sobre el background ~0.09). Se describe mejor como un patógeno que ocupa casi todo el clima donde hay cacao que como uno con un nicho estrecho propio.
+2. Aun así, ocupa una **parte no aleatoria del nicho del cacao**: la más isotermal (bio3), menos estacional (bio4) y sin los meses extremadamente lluviosos (bio13). Esto lo indican tanto el modelo nulo (Fase 6) como la prueba con background con sesgo (Fase 4). La respuesta a la precipitación del mes más seco (bio14) **no es robusta**.
+3. El nicho del patógeno queda **casi dentro del nicho del hospedero**: 89 % de su elipsoide y todas sus presencias. Su volumen es ~38 % del del cacao (Jaccard 0.33).
+4. **Futuro**: con la M principal (M1), el área climáticamente idónea para *M. roreri* **se reduce** en los 12 escenarios (mediana de los GCM −6.5 % a −21.5 %). Con M2 **aumenta** (+7.7 % a +15.9 %). **La dirección del cambio depende del área de calibración**, así que no es un resultado robusto. El cacao aumenta un poco (+5 % a +10 %).
+5. **Riesgo**: hoy ~50 % del Neotrópico y ~89 % de Colombia tienen hospedero y clima aptos a la vez. Las zonas nuevas de riesgo en el futuro son pocas (0.8-1.3 %; en Colombia hasta 1.8 %).
+
+## Fase 1 — Presencias
+- GBIF (DOI 10.15468/dl.syjh86; 148 registros) + literatura (Cárdenas Pardo et al. 2017). **Criterio de presencia**: solo registros asociados a *Theobroma* o *Herrania*. Se excluye el ADN ambiental (3 registros de metagenomas).
+- Limpieza con CoordinateCleaner (Zizka et al. 2019), incertidumbre ≤ 5 km, mar (GADM + 2 km; criterio propio) y altitud > 2000 m sobre el DEM (rango del cacao; Núñez-Rodríguez et al. 2020; el margen de 2000 m es criterio propio). **49 registros limpios.**
+- Adelgazamiento con spThin a 5 km: **31 presencias** (principal); 10 km: 28 y 20 km: 27 (sensibilidad; Pearson et al. 2007; Lamboley & Fourcade 2024). La distancia de 5 km es decisión del director.
+- Una presencia es sobre *T. bicolor* (Loreto, Perú); se conserva y se evalúa su efecto en la Fase 6. El tercer modelo (patógeno sobre otros hospederos) se excluye: solo hay 1 localidad a 5 km.
+- Evaluación independiente: 3 registros de Brasil (2021-2023), no usados para calibrar.
+- *T. cacao*: GBIF (DOI 10.15468/dl.skvdtj; 10 048 registros) → 6 032 limpios → **2 416** (1 por celda de 2.5′; criterio propio, porque spThin no cabe en memoria).
+- Figura: `figs/finales/fig1_presencias.png`. Tablas: `tables/bitacora_limpieza.csv`, `bitacora_limpieza_tcacao.csv`.
+
+## Fase 2 — Variables
+- WorldClim 2.1 (Fick & Hijmans 2017), 2.5′, 1970-2000. CMIP6: IPSL-CM6A-LR, MIROC6 y MPI-ESM1-2-HR; SSP2-4.5 y SSP5-8.5; 2041-2060 y 2061-2080 (12 escenarios).
+- Se excluyen bio8, bio9, bio18 y bio19 (Escobar et al. 2014; Booth 2022) y la elevación (criterio propio). Se prioriza la precipitación como proxy de humedad (Ortega-Andrade et al. 2017; Jiménez et al. 2022).
+- Tres sets (|r| ≤ 0.8 y VIF ≤ 10 en las presencias y en el background):
+  - set1 = bio13, bio14, bio1, bio2, bio3;
+  - set2 = bio12, bio14, bio6, bio2, bio3;
+  - set3 = bio13, bio17, bio6, bio4, bio2.
+- Tabla: `tables/sets_variables.csv`.
+
+## Fase 3 — Área M
+- **M1 (principal)**: simulación de dispersión con grinnell (Machado-Stredel et al. 2021); kernel lognormal con sdlog = 1 píxel de 10′ (criterio propio, elegido por el autor). Resultado: **4.97 millones de km²**, 30 de 31 presencias (Tabasco queda fuera). Sensibilidad: con sdlog 1.5 son 10.7 y con 2.0, 13.1 millones de km².
+- **M2 (comparación)**: ecorregiones RESOLVE (Dinerstein et al. 2017) con presencias, recortadas a buffers de 250 km (radio: criterio propio).
+- *T. cacao*: grinnell con los mismos parámetros, **14.34 millones de km²**.
+- Background: 10 000 puntos uniformes por M. Background con sesgo (densidad de registros de cacao; Phillips et al. 2009; aplicarlo así es criterio propio) como sensibilidad.
+- Figura: `figs/finales/fig2_areas_M.png`.
+
+## Fase 4 — Calibración y selección
+- maxnet con kuenm2 (Cobos et al. 2019): features l, q, lq, lp, lqp, lqh; rm 0.1-4; 3 sets; 126 candidatos por M. Selección: pROC p < 0.05 → omisión 5 % ≤ 5 % → ΔAICc ≤ 2.
+- **Partición principal: franjas de latitud** (calibración en las franjas 1 y 3, evaluación en la 2 y la 4; Ramírez-Gil et al. 2021). Bloques (`get.block`) como sensibilidad. Las reglas se fijaron antes de ver resultados.
+- Umbral: 5 % de omisión (Ramírez-Gil & Peterson 2019).
+
+| Especie / M | Pasan pROC | Pasan omisión | Seleccionados | Modelo(s) | AUC eval | TSS | Especif. (bg) |
+|---|---|---|---|---|---|---|---|
+| *M. roreri* M1 | 109/126 | 34 | 2 | set2 q rm 3 y 4 (2-3 parám.) | 0.53-0.57 | 0.09 | 0.09 |
+| *M. roreri* M2 | 104/126 | 18 | 5 | set1/set2, l/lq/q, rm 2-4 | 0.50-0.52 | 0.10-0.11 | 0.16-0.17 |
+| *T. cacao* Mtc | 126/126 | 28 (tolerancia ≤ 0.081) | 1 | set3 lp rm 0.1 (15 parám.) | 0.59 | 0.05 | 0.12 |
+
+- **Respuesta de *M. roreri* (M1)**: solo términos cuadráticos de bio14 (negativo) y bio3 (positivo). La idoneidad baja con la precipitación del mes más seco y sube con la isotermalidad (`figs/finales/fig3_curvas_respuesta.png`).
+- **Sensibilidades**:
+  - **Adelgazamiento** (10 y 20 km): se seleccionan los mismos modelos, así que es robusto.
+  - **Background con sesgo**: se seleccionan set1/set3 lineales. **bio14 desaparece, bio3 se mantiene** y aparece bio13 con efecto negativo (`figs/finales/figS_curvas_respuesta_bgsesgo.png`).
+  - **Bloques**: 10 seleccionados, menos regularizados (rm 0.1-2). Con franjas, el criterio de 0 omisiones favorece los modelos más simples.
+- **Brasil**: los 3 puntos se predicen presentes con todos los seleccionados. Es evidencia débil por la baja especificidad.
+- Tablas: `tables/calibracion_*`, `seleccionados_*`, `evaluacion_independiente_*`, `sensibilidad_thin_*`, `coeficientes_seleccionados_*`.
+
+## Fase 5 — Modelo final y proyecciones
+- 10 réplicas bootstrap por modelo seleccionado (presencias con reemplazo, background fijo; criterio propio, pendiente de revisión del autor). Mapa = mediana de las réplicas y los modelos; incertidumbre = IQR.
+- Proyección sin clamping a todo el Neotrópico (−120 a −30, −25 a 25). Que el área de proyección sea todo el Neotrópico es criterio propio, pendiente de revisión del autor. MOP (Owens et al. 2013) con referencia en el background de M1.
+
+| Especie / M | Umbral | Área idónea presente (millones de km²) | SSP2-4.5 2041-60 | SSP2-4.5 2061-80 | SSP5-8.5 2041-60 | SSP5-8.5 2061-80 |
+|---|---|---|---|---|---|---|
+| *M. roreri* M1 | 0.335 | 11.70 | −6.5 % | −7.9 % | −13.2 % | −21.5 % |
+| *M. roreri* M2 | 0.506 | 9.19 | +7.7 % | +9.7 % | +8.9 % | +15.9 % |
+| *T. cacao* | 0.287 | 10.13 | +5.2 % | +8.1 % | +6.7 % | +9.7 % |
+
+Cambio = mediana de los 3 GCM. Por GCM: IPSL es el más extremo (M1: hasta −37 %) y MIROC6 el más moderado.
+
+- **MOP (M1)**: extrapolación estricta de 1.3 millones de km² en el presente (desierto costero peruano y chileno, norte de México, sur de Brasil). En el futuro va de 2.1 a 9.0 millones de km²; el máximo es IPSL SSP5-8.5 2061-2080, con gran parte de la Amazonía y del centro de Brasil con 1 variable fuera de rango. Las zonas idóneas en extrapolación se interpretan con cautela (`figs/finales/fig6_MOP_mroreri.png`).
+- Colinealidad futura (Feng et al. 2019): estable (set2 |r| ≤ 0.80; set3 ≤ 0.71).
+- Figuras: `figs/finales/fig4_idoneidad_mroreri.png`, `fig5_idoneidad_tcacao.png`. Tablas: `tables/proyecciones_*.csv`, `colinealidad_futuro_*.csv`.
+
+## Fase 6 — Espacio ambiental (dualidad de Hutchinson)
+- Una PCA estandarizada sobre el fondo común (background de M1 + background de Mtc) con la **unión** de los sets seleccionados (bio12, bio14, bio6, bio2, bio3, bio13, bio17, bio4). Solo bio6 y bio2 eran comunes. Usar la unión es criterio propio, pendiente de revisión del autor. PC1-3 explican 85.5 % de la varianza.
+- Elipsoides de volumen mínimo al 95 % (ntbox; Osorio-Olvera et al. 2020) y Jaccard por Monte Carlo (Qiao et al. 2017):
+
+| Análisis | Vol. *M. roreri* / *T. cacao* | Jaccard | Elipsoide de *M. roreri* dentro del de *T. cacao* | Presencias de *M. roreri* dentro |
+|---|---|---|---|---|
+| Todas (31) | 0.38 | 0.33 | 89 % | 100 % |
+| Sin *T. bicolor* (30) | 0.40 | 0.34 | 88 % | 100 % |
+
+- **Modelo nulo** (100 muestras de 31 presencias de cacao). La media de *M. roreri* difiere en:
+  - bio13: menos lluvia en el mes más húmedo;
+  - bio3: más isotermal;
+  - bio2: mayor rango diurno;
+  - bio4: menos estacional (todas p < 0.01).
+
+  No difiere en bio14, bio17, bio12 ni bio6. Sin *T. bicolor* las conclusiones son las mismas.
+- Lectura conjunta con la prueba de bio14: el patógeno ocupa un subconjunto no aleatorio del nicho del hospedero. bio14 no lo distingue del hospedero.
+- Figuras: `figs/finales/fig7_elipsoides_3d.png`, `fig8_modelo_nulo.png`. Tablas: `tables/elipsoides_jaccard.csv`, `modelo_nulo.csv`, `pca_cargas_fase6.csv`.
+
+## Fase 7 — Mapa de riesgo
+- Suma de binarios (umbral 5 %), adaptada de Ramírez-Gil et al. 2021 (Fig. 4). Categorías:
+  - 0 = sin hospedero;
+  - 1 = riesgo bajo (cacao apto, patógeno no);
+  - 2 = riesgo actual (ambos aptos con el clima actual);
+  - 3 = riesgo potencial (patógeno apto solo en el futuro).
+- Futuros: mediana de los 3 GCM binarizada con el umbral del presente. La definición de los códigos en el futuro es criterio propio, pendiente de revisión del autor.
+
+| Escenario | Riesgo actual | Riesgo potencial | Colombia: riesgo actual | Colombia: potencial |
+|---|---|---|---|---|
+| Presente | 7.85 millones de km² (49.5 %) | — | 1.04 millones de km² (89.4 %) | — |
+| SSP2-4.5 2041-2060 | 8.13 (51.3 %) | 0.13 (0.8 %) | 89.0 % | 0.4 % |
+| SSP5-8.5 2041-2060 | 8.21 (51.8 %) | 0.16 (1.0 %) | 88.0 % | 1.2 % |
+| SSP2-4.5 2061-2080 | 8.32 (52.4 %) | 0.13 (0.8 %) | 89.1 % | 0.5 % |
+| SSP5-8.5 2061-2080 | 8.53 (53.8 %) | 0.21 (1.3 %) | 87.7 % | 1.8 % |
+
+- El riesgo potencial se concentra en Centroamérica y Yucatán, el piedemonte andino y el oriente de Brasil.
+- Figura: `figs/finales/fig9_riesgo.png`. Tabla: `tables/riesgo_areas.csv`.
+
+## Limitaciones
+1. **Discriminación baja** del modelo de *M. roreri* en las tres particiones, que es una propiedad de los datos y no de la partición. Puede reflejar un nicho amplio o la falta de un nicho climático propio del patógeno, distinto del del hospedero (Nair, Nakazawa & Peterson 2024). La especificidad baja infla el riesgo.
+2. **n pequeño** (31 presencias; 15-16 de evaluación). En la partición por franjas el paso de omisión equivale a 0 presencias omitidas, así que es muy discreto.
+3. **La dirección del cambio futuro depende de M** (M1 se reduce, M2 aumenta). Sin MOP en M2 ni en el cacao.
+4. La M1 depende del kernel elegido (5.0 a 13.1 millones de km²). La dispersión humana no sigue un kernel de difusión.
+5. Desfase temporal: clima 1970-2000 frente a registros de 2008-2023. WorldClim no tiene humedad relativa. CHELSA podría representar mejor la precipitación en los Andes (Karger et al. 2017).
+6. Background con sesgo: cambia los sets seleccionados (sensibilidad del modelo al contraste elegido).
+7. El mapa de riesgo indica idoneidad climática conjunta, no presencia de la enfermedad. No incluye otros hospederos (1 sola localidad) ni factores de manejo.
+8. Pendientes: MOP de M2 y del cacao (opcionales). Las decisiones marcadas como "pendiente de revisión del autor" (bootstrap, área de proyección, unión de variables en la Fase 6 y códigos del riesgo futuro) esperan su revisión.
+
+## Para discutir
+- Ruido eltoniano (Peterson et al. 2011): con un hospedero obligado, el componente biótico sí importa a escala geográfica.
+- Comparación con Másmela-Mendoza 2019 (*Agron. Mesoam.*) y Plasencia-Vázquez et al. 2022 (*Terra Latinoam.*).
