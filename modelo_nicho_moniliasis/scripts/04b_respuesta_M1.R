@@ -29,15 +29,21 @@ DESC <- c(bio1 = "Temperatura media anual (°C)", bio2 = "Rango diurno medio (°
           bio12 = "Precipitación anual (mm)", bio13 = "Precipitación del mes más húmedo (mm)",
           bio14 = "Precipitación del mes más seco (mm)", bio17 = "Precipitación del trimestre más seco (mm)")
 
+# BG_SESGO=1: modelos seleccionados con el background ponderado por la densidad de T. cacao (tarea d)
+BG_SESGO <- Sys.getenv("BG_SESGO") == "1"
+SUF      <- if (BG_SESGO) "_franjas_bgsesgo" else "_franjas"
+F_BG     <- if (BG_SESGO) "data/processed/background_M1_sesgo_tcacao.csv" else "data/processed/background_M1_grinnell.csv"
+TXT_BG   <- if (BG_SESGO) "de background ponderado por la densidad de T. cacao" else "de background uniforme"
+
 bio  <- rast("data/env/present/wc21_2.5m_bio_neotropico.tif")
 poly <- vect("data/processed/M1_grinnell.gpkg")
-sel  <- read_csv("outputs/tables/seleccionados_franjas.csv", show_col_types = FALSE) |>
+sel  <- read_csv(sprintf("outputs/tables/seleccionados%s.csv", SUF), show_col_types = FALSE) |>
   filter(adelgazamiento == "5km", M == "M1")
 stopifnot(nrow(sel) > 0)
 
 p <- read_csv("data/processed/mroreri_thin5km.csv", show_col_types = FALSE)
 p <- p[is.related(vect(p, geom = c("lon", "lat"), crs = "EPSG:4326"), poly, "intersects"), ]
-bg <- read_csv("data/processed/background_M1_grinnell.csv", show_col_types = FALSE)
+bg <- read_csv(F_BG, show_col_types = FALSE)
 
 coefs <- list(); curvas <- list(); rangos <- list()
 for (i in seq_len(nrow(sel))) {
@@ -67,7 +73,7 @@ for (i in seq_len(nrow(sel))) {
   }
 }
 coefs <- bind_rows(coefs); curvas <- bind_rows(curvas); rangos <- distinct(bind_rows(rangos))
-write_csv(coefs, "outputs/tables/coeficientes_seleccionados_M1_franjas.csv")
+write_csv(coefs, sprintf("outputs/tables/coeficientes_seleccionados_M1%s.csv", SUF))
 
 curvas$variable <- factor(curvas$variable, levels = unique(curvas$variable), labels = DESC[unique(curvas$variable)])
 rangos$variable <- factor(rangos$variable, levels = names(DESC)[names(DESC) %in% unique(rangos$variable)],
@@ -81,13 +87,13 @@ g <- ggplot(curvas, aes(valor, idoneidad, colour = modelo)) +
   labs(title = "Curvas de respuesta de los modelos seleccionados de M. roreri (M1)",
        x = NULL, y = "Idoneidad (cloglog)",
        caption = paste0("Maxent (maxnet con kuenm2) ajustado con las ", nrow(occ), " presencias de M1 (adelgazadas a 5 km) y ",
-                        nrow(bgd), " puntos de background uniforme de M1; partición franjas.\n",
+                        nrow(bgd), " puntos ", TXT_BG, " en M1; partición franjas.\n",
                         "Solo variables con coeficientes distintos de cero. Curvas marginales: las demás variables en su ",
                         "mediana en los datos de calibración. Marcas inferiores: valores en las presencias.")) +
   theme_bw(base_size = 10) +
   theme(plot.title = element_text(face = "bold"), plot.caption = element_text(hjust = 0, size = 7),
         legend.position = "bottom", panel.spacing.x = unit(1.2, "lines"))
-ggsave("outputs/figs/curvas_respuesta_M1_franjas.png", g, width = 9, height = 4.5, dpi = 300)
+ggsave(sprintf("outputs/figs/curvas_respuesta_M1%s.png", SUF), g, width = 9, height = 4.5, dpi = 300)
 
 options(width = 200)
 cat("\n===== Coeficientes distintos de cero =====\n"); print(as.data.frame(coefs), row.names = FALSE, digits = 4)
