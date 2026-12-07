@@ -22,7 +22,7 @@ Metodología de referencia: Ramírez-Gil, Morales-Osorio & Peterson 2021 (*Phyto
 
 ## Fase 2 — Variables
 - WorldClim 2.1 (Fick & Hijmans 2017), 2.5′, 1970-2000. CMIP6: IPSL-CM6A-LR, MIROC6 y MPI-ESM1-2-HR; SSP2-4.5 y SSP5-8.5; 2041-2060 y 2061-2080 (12 escenarios).
-- Se excluyen bio8, bio9, bio18 y bio19 (Escobar et al. 2014; Booth 2022) y la elevación (criterio propio). Se prioriza la precipitación como proxy de humedad (Ortega-Andrade et al. 2017; Jiménez et al. 2022).
+- Se excluyen bio8, bio9, bio18 y bio19 (Escobar et al. 2014; Booth 2022) y la elevación (criterio propio). Se prioriza la precipitación como proxy de humedad (Ortega Andrade et al. 2017; Jiménez et al. 2022).
 - Tres sets (|r| ≤ 0.8 y VIF ≤ 10 en las presencias y en el background):
   - set1 = bio13, bio14, bio1, bio2, bio3;
   - set2 = bio12, bio14, bio6, bio2, bio3;
@@ -107,18 +107,23 @@ Cambio = mediana de los 3 GCM. Por GCM: IPSL es el más extremo (M1: hasta −37
 | SSP5-8.5 2061-2080 | 8.53 (53.8 %) | 0.21 (1.3 %) | 87.7 % | 1.8 % |
 
 - El riesgo potencial se concentra en Centroamérica y Yucatán, el piedemonte andino y el oriente de Brasil.
-- Figura: `figs/finales/fig9_riesgo.png`. Tabla: `tables/riesgo_areas.csv`.
+- En el futuro, el código 2 se asigna con *M. roreri* del **presente**, de modo que conserva celdas donde el patógeno deja de ser apto. Son el 8-27 % del riesgo actual futuro en el Neotrópico y el 7-20 % en Colombia (el máximo con SSP5-8.5 2061-2080). Por eso el riesgo actual "crece" con el cacao aunque la idoneidad del patógeno baje.
+- **Mapa continuo de idoneidad conjunta** (presente; criterio propio, pendiente de revisión del autor): el mínimo de las idoneidades cloglog de *M. roreri* (M1) y *T. cacao* (principal) y su producto (alternativa). Con el mínimo, el 81.7 % del Neotrópico queda por debajo de 0.5 y solo el 0.3 % llega a ≥ 0.75. En Colombia, el 66.5 % queda por debajo de 0.5 y el 3.2 % llega a ≥ 0.75. Según la figura, las zonas de mayor idoneidad conjunta son los Andes colombianos (vertientes, valles interandinos y piedemontes), Panamá y Costa Rica, y el sur de Venezuela y el norte de la Amazonía. La costa pacífica de Colombia tiene idoneidad conjunta baja.
+- Figuras: `figs/finales/fig9_riesgo.png` (categórico) y `fig10_riesgo_continuo.png` (continuo). Tablas: `tables/riesgo_areas.csv`, `riesgo_continuo_areas.csv`.
 
 ## Limitaciones
 1. **Discriminación baja** del modelo de *M. roreri* en las tres particiones, que es una propiedad de los datos y no de la partición. Puede reflejar un nicho amplio o la falta de un nicho climático propio del patógeno, distinto del del hospedero (Nair, Nakazawa & Peterson 2024). La especificidad baja infla el riesgo.
 2. **n pequeño** (31 presencias; 15-16 de evaluación). En la partición por franjas el paso de omisión equivale a 0 presencias omitidas, así que es muy discreto.
-3. **La dirección del cambio futuro depende de M**: con M1 el área idónea se reduce y con M2 aumenta. El MOP de M2 muestra que gran parte del área idónea futura de M2 está en extrapolación (0.9-8.9 millones de km²; con IPSL SSP5-8.5 2061-2080, 8.9 de 10.65), frente a 0.3-3.2 en M1. El aumento en M2 depende sobre todo de extrapolar a climas fuera del rango de calibración, lo que apoya usar M1 como principal. Cacao: área idónea en extrapolación de 0.06 a 5.0 millones de km² (el máximo con IPSL SSP5-8.5 2061-2080).
+3. **La dirección del cambio futuro depende de M**: con M1 el área idónea se reduce y con M2 aumenta. El MOP de M2 muestra que gran parte del área idónea futura de M2 está en extrapolación (0.9-8.9 millones de km²; con IPSL SSP5-8.5 2061-2080, 8.9 de 10.65), frente a 0.3-3.2 en M1. **El aumento en M2 cae casi todo en extrapolación**: depende de proyectar a climas fuera del rango de calibración, lo que justifica usar M1 como principal. Cacao: área idónea en extrapolación de 0.06 a 5.0 millones de km² (el máximo con IPSL SSP5-8.5 2061-2080).
 4. La M1 depende del kernel elegido (5.0 a 13.1 millones de km²). La dispersión humana no sigue un kernel de difusión.
 5. Desfase temporal: clima 1970-2000 frente a registros de 2008-2023. WorldClim no tiene humedad relativa. CHELSA podría representar mejor la precipitación en los Andes (Karger et al. 2017).
 6. Background con sesgo: cambia los sets seleccionados (sensibilidad del modelo al contraste elegido).
-7. El mapa de riesgo indica idoneidad climática conjunta, no presencia de la enfermedad. No incluye otros hospederos (1 sola localidad) ni factores de manejo.
+7. **El riesgo actual (89 % de Colombia) está inflado** por la baja especificidad del modelo de *M. roreri* (~0.09 sobre el background): casi todo el clima apto para el cacao resulta apto también para el patógeno. Por eso el mapa se presenta como **idoneidad climática conjunta, no como presencia de la enfermedad**, y siempre junto al mapa continuo (`fig10_riesgo_continuo.png`), que muestra que la mayor parte de esa área tiene idoneidad conjunta intermedia (Colombia: 66.5 % < 0.5). Además, en el futuro el código 2 incluye zonas donde el patógeno deja de ser apto (hasta 27 %; ver Fase 7). No incluye otros hospederos (1 sola localidad) ni factores de manejo.
 8. Las decisiones marcadas como "pendiente de revisión del autor" (bootstrap, área de proyección, unión de variables en la Fase 6 y códigos del riesgo futuro) esperan su revisión.
 
 ## Para discutir
+- **Hallazgo central**: con el cambio climático, la idoneidad para *M. roreri* disminuye (M1: −6.5 % a −21.5 % del área idónea, mediana de los 3 GCM) mientras la del cacao aumenta levemente (+5.2 % a +9.7 %). Esto sugiere que el clima futuro podría ser algo menos favorable para el patógeno que para su hospedero. Se interpreta con cautela por la baja discriminación del modelo del patógeno (AUC 0.53-0.57).
+- El aumento con M2 (+7.7 % a +15.9 %) cae casi todo en extrapolación (MOP: hasta 8.9 de 10.65 millones de km²). Es un artefacto de proyectar fuera del rango de calibración, no una señal climática, y justifica M1 como principal.
+- El riesgo actual (89 % de Colombia) refleja idoneidad climática conjunta inflada por la baja especificidad; se muestra con el mapa continuo para distinguir zonas de idoneidad alta de las intermedias.
 - Ruido eltoniano (Peterson et al. 2011): con un hospedero obligado, el componente biótico sí importa a escala geográfica.
 - Comparación con Másmela-Mendoza 2019 (*Agron. Mesoam.*) y Plasencia-Vázquez et al. 2022 (*Terra Latinoam.*).
