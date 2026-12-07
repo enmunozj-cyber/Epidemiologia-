@@ -104,7 +104,7 @@ Resumen corto por tarea terminada: qué se hizo, resultados clave y qué sigue. 
   - figS_omision_AICc: rehecha desde las tablas de calibración, con los modelos de AICc no válido marcados con x.
   - Nueva `figS_cambio_area_background.png`.
   - T. cacao: 2 416 registros, 2 412 con clima (el número de la fig7 es correcto).
-  - **11 registros de cacao en islas oceánicas** (10 Galápagos, 1 Isla del Coco), todos dentro de Mtc. No se borraron: pendiente de decisión del autor.
+  - **11 registros de cacao en islas oceánicas** (10 Galápagos, 1 Isla del Coco), todos dentro de Mtc (~24 000 km² de Galápagos en Mtc). **Decisión del autor (2026-12-07): se conservan y no se repite el modelo.**
   - RESUMEN: resultado de las DE del modelo nulo (menores en las 8 variables; significativa solo bio13, p = 0.038, y bio3 en el límite, p = 0.050).
 
 ## Entorno

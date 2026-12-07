@@ -22,7 +22,7 @@ Metodología de referencia: Ramírez-Gil, Morales-Osorio & Peterson 2021 (*Phyto
 - Una presencia es sobre *T. bicolor* (Loreto, Perú); se conserva y se evalúa su efecto en la Fase 6. El tercer modelo (patógeno sobre otros hospederos) se excluye: solo hay 1 localidad a 5 km.
 - Evaluación independiente: 3 registros de Brasil (2021-2023), no usados para calibrar.
 - *T. cacao*: GBIF (DOI 10.15468/dl.skvdtj; 10 048 registros) → 6 032 limpios → **2 416** (1 por celda de 2.5′; criterio propio, porque spThin no cabe en memoria). De ellos, 2 412 tienen valores climáticos (4 caen en celdas sin datos de WorldClim); ese es el n de la Fase 6.
-- Hay 11 registros de cacao en islas oceánicas: 10 en Galápagos (Santa Cruz y San Cristóbal) y 1 en la Isla del Coco. Se conservan y quedan dentro de la M del cacao, que por eso incluye unos 24 000 km² de Galápagos. **Pendiente de decisión del autor.**
+- Hay 11 registros de cacao en islas oceánicas: 10 en Galápagos (Santa Cruz y San Cristóbal) y 1 en la Isla del Coco. Quedan dentro de la M del cacao, que por eso incluye unos 24 000 km² de Galápagos. **Se conservan y no se repite el modelo (decisión del autor, 2026-12-07).**
 - Figura: `figs/finales/fig1_presencias.png`. Tablas: `tables/bitacora_limpieza.csv`, `bitacora_limpieza_tcacao.csv`.
 
 ## Fase 2 — Variables
