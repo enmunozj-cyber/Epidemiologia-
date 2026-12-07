@@ -131,6 +131,13 @@ add("RO", paste0("MIROC6, ", de_a(min(mi$cambio_area_pct), max(mi$cambio_area_pc
 cl <- T("proyecciones_mroreri_M1_clamp.csv")
 add("R", paste0("como mucho ", f1(max(abs(cl$cambio_area_pct - P$M1$cambio_area_pct[match(cl$escenario, P$M1$escenario)]))), " punto"),
     "clamping: diferencia máxima del cambio de área")
+# Background con sesgo + clamping
+if (file.exists("outputs/tables/proyecciones_mroreri_M1_bgsesgo_clamp.csv")) {
+  bc <- filter(T("proyecciones_mroreri_M1_bgsesgo_clamp.csv"), escenario != "presente")
+  add("RO", paste0("por GCM, ", de_a(min(bc$cambio_area_pct), max(bc$cambio_area_pct))), "sesgo + clamping: rango por GCM")
+  cc <- ce$cambio_mapa_mediana[ce$M == "M1_bgsesgo_clamp"]
+  add("R", paste0("consenso ", de_a(min(cc), max(cc))), "sesgo + clamping: rango del consenso")
+}
 # Contribución de variables (05c_contribucion_bgsesgo.R)
 cv <- T("contribucion_variables_bgsesgo_area.csv")
 tt <- c(cv$solo_bio1_pct[!is.na(cv$solo_bio1_pct)], cv$solo_bio6_pct[!is.na(cv$solo_bio6_pct)])

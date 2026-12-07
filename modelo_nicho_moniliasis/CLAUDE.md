@@ -462,7 +462,10 @@ Seleccionados (umbral de 5 %; matriz de confusión en la franja de evaluación, 
   - Consenso +3.5 / +4.0 / +4.4 / +5.8 %; por GCM +0.8 a +6.7 %, positivo en los 12.
   - Sin extrapolación: +3.2 / +3.3 / +3.7 / +5.8 % (`extrapolacion_M1_bgsesgo_perdida_retroceso.csv`).
   - `scripts/05c_contribucion_bgsesgo.R` (modelo completo, una variable futura a la vez): el aumento viene de la temperatura, con bio1 en set1 (solo bio1: +2.6 a +5.7 %) y bio6 en set3 (solo bio6: +3.2 a +6.9 %). La caída de bio3 lo compensa en parte (solo bio3: −0.1 a −8.6 %); bio13, bio2 y bio17 aportan poco.
-- **Con sesgo + clamping**: RESULTADO_BGSESGO_CLAMP.
+- **Con sesgo + clamping** (`BG_SESGO=1 CLAMP=1`; la primera corrida se cortó por falta de memoria con 4 de 13 escenarios, y la segunda terminó en 32 min el 2026-12-07):
+  - Presente: 14.46 millones de km² (umbral 0.264).
+  - El área **aumenta** en los 12 escenarios: por GCM, +0.8 a +5.7 %; consenso +3.3 / +3.8 / +4.1 / +5.4 %; sin extrapolación +3.2 / +3.3 / +3.7 / +5.8 % (`extrapolacion_M1_bgsesgo_clamp_perdida_retroceso.csv`).
+  - El clamping solo modera un poco el aumento: la dirección no cambia.
 
 ### Resultados de *M. roreri* en M2 (comparación; sin MOP; 2026-12-06)
 - 5 seleccionados (set1 l rm 3; set2 lq rm 4, q rm 2 y 3; set1 q rm 4), 50 ajustes. Umbral 0.506. Presente: **9.19 millones de km²** idóneos.

@@ -63,6 +63,9 @@ O,+4.6 % a +11.0 %,Mtc consenso: rango,TRUE
 R,"MIROC6, −1.3 % a +2.4 %",cacao con MIROC6: rango,TRUE
 O,"MIROC6, −1.3 % a +2.4 %",cacao con MIROC6: rango,TRUE
 R,como mucho 0.1 punto,clamping: diferencia máxima del cambio de área,TRUE
+R,"por GCM, +0.8 % a +5.7 %",sesgo + clamping: rango por GCM,TRUE
+O,"por GCM, +0.8 % a +5.7 %",sesgo + clamping: rango por GCM,TRUE
+R,consenso +3.3 % a +5.4 %,sesgo + clamping: rango del consenso,TRUE
 R,+2.6 % a +6.9 %,sesgo: solo bio1 o bio6 (rango),TRUE
 R,−0.1 % a −8.6 %,sesgo: solo bio3 (rango),TRUE
 R,set2 |r| ≤ 0.80,colinealidad futura M1,TRUE

@@ -87,6 +87,7 @@ Las dos cifras no coinciden porque la mediana de los mapas no es el mapa de la m
     - El aumento viene de la temperatura: si en el futuro solo cambia bio1 (set1) o bio6 (set3), el área sube +2.6 % a +6.9 %.
     - La caída de bio3 (menor isotermalidad) lo compensa en parte: si solo cambia bio3, el área baja −0.1 % a −8.6 %.
     - Tablas: `tables/contribucion_variables_bgsesgo_area.csv` y `_link.csv` (`scripts/05c_contribucion_bgsesgo.R`).
+  - **Background con sesgo + clamping**: el área también aumenta en los 12 escenarios (por GCM, +0.8 % a +5.7 %; consenso +3.3 % a +5.4 %). El clamping modera un poco el aumento, pero no cambia la dirección.
   - **Conclusión**: la reducción con M1 es robusta al clamping y a la extrapolación (aunque menor sin extrapolación), pero **no al background**. La dirección del cambio depende de qué variables entran al modelo (bio14 y bio3 cuadráticas frente a temperatura lineal), y las dos opciones de contraste son defendibles.
 - Colinealidad futura (Feng et al. 2019): estable (set2 |r| ≤ 0.80; set3 ≤ 0.71).
 - Figuras: `figs/finales/fig4_idoneidad_mroreri.png`, `fig5_idoneidad_tcacao.png`. Tablas: `tables/proyecciones_*.csv`, `colinealidad_futuro_*.csv`.
