@@ -19,14 +19,15 @@ suppressPackageStartupMessages({
 })
 stopifnot("Ejecuta desde la raíz del proyecto" = dir.exists("scripts"))
 
-D <- "outputs/rasters/mroreri/M1"
-u <- read_csv("outputs/tables/proyecciones_mroreri_M1.csv", show_col_types = FALSE)$umbral[1]
+SUF <- Sys.getenv("SUF", "")   # "", "_clamp", "_bgsesgo" o "_bgsesgo_clamp" (variantes de 05_proyecciones.R)
+D <- paste0("outputs/rasters/mroreri/M1", SUF); D_MOP <- "outputs/rasters/mroreri/M1"   # MOP: siempre el de M1 (background uniforme)
+u <- read_csv(sprintf("outputs/tables/proyecciones_mroreri_M1%s.csv", SUF), show_col_types = FALSE)$umbral[1]
 GCM <- c("IPSL-CM6A-LR", "MIROC6", "MPI-ESM1-2-HR")
 ESC <- expand.grid(ssp = c("ssp245", "ssp585"), periodo = c("2041-2060", "2061-2080"), stringsAsFactors = FALSE)
 
 idon <- function(e) rast(file.path(D, paste0(e, ".tif")))[["mediana_cloglog"]]
 extr <- function(e) {                       # 1 = extrapolación estricta; 0 = no (NA del MOP = sin extrapolación)
-  x <- rast(file.path(D, paste0("mop_", e, ".tif")))[["extrapolacion_estricta"]]
+  x <- rast(file.path(D_MOP, paste0("mop_", e, ".tif")))[["extrapolacion_estricta"]]
   x <- ifel(is.na(x), 0, ifel(x > 0, 1, 0))
   mask(x, idon("presente"))
 }
@@ -56,13 +57,13 @@ for (i in seq_len(nrow(ESC))) {
   es <- sprintf("%s_%s_%s", GCM, s, p)
   mrf <- median(rast(lapply(es, idon))) >= u
   xs <- rast(lapply(es, extr))
-  retro <- rast(sprintf("outputs/rasters/riesgo/riesgo_%s.tif", tag)) == 4
+  retro <- if (SUF == "") rast(sprintf("outputs/rasters/riesgo/riesgo_%s.tif", tag)) == 4 else NULL
   res[[length(res) + 1]] <- fila(tag, "mediana 3 GCM; extrapolación en >= 1 GCM", mrf, max(xs), retro)
   res[[length(res) + 1]] <- fila(tag, "mediana 3 GCM; extrapolación en los 3 GCM", mrf, min(xs), retro)
   for (k in seq_along(es)) res[[length(res) + 1]] <- fila(es[k], "por GCM", idon(es[k]) >= u, xs[[k]])
   message(tag, " listo")
 }
 tab <- bind_rows(res)
-write_csv(tab, "outputs/tables/extrapolacion_M1_perdida_retroceso.csv")
+write_csv(tab, sprintf("outputs/tables/extrapolacion_M1%s_perdida_retroceso.csv", SUF))
 options(width = 250)
 print(as.data.frame(tab |> mutate(across(where(is.numeric), ~ round(.x, 1)))), row.names = FALSE)

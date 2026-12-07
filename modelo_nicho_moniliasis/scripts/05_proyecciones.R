@@ -45,6 +45,13 @@ N_REP    <- 10
 SOLO_PRESENTE <- Sys.getenv("SOLO_PRESENTE") == "1"
 HACER_MOP <- Sys.getenv("MOP", "1") == "1"   # MOP=0: solo proyecciones (el MOP se puede agregar después)
 MOP_DIST <- Sys.getenv("MOP_DIST", "1") == "1"
+# Auditoría (2026-12-06), solo M. roreri:
+#   CLAMP=1    clamping: cada variable se recorta al rango de los datos de ajuste (presencias + background
+#              de la M), como el clamping de maxnet. Salidas con sufijo _clamp.
+#   BG_SESGO=1 modelos seleccionados con background con sesgo (seleccionados_franjas_bgsesgo.csv) y ese
+#              background. Salidas con sufijo _bgsesgo.
+CLAMP    <- Sys.getenv("CLAMP") == "1"
+BG_SESGO <- Sys.getenv("BG_SESGO") == "1"
 # Núcleos para la distancia MOP (~31 min por escenario con 1 núcleo en el equipo de 7.8 GB)
 MOP_CORES <- as.integer(Sys.getenv("MOP_CORES", "4"))
 UMBRAL   <- 0.05
@@ -67,7 +74,13 @@ if (ESPECIE == "tcacao") {
   ESP_NOMBRE <- "Theobroma cacao"
 }
 stopifnot(M %in% names(MS))
-DIR_R <- file.path("outputs/rasters", ESPECIE, M)
+if (BG_SESGO) {
+  stopifnot("BG_SESGO solo aplica a M. roreri" = ESPECIE == "mroreri")
+  F_SEL <- "outputs/tables/seleccionados_franjas_bgsesgo.csv"
+  MS[[M]]$bg <- sprintf("data/processed/background_%s_sesgo_tcacao.csv", M)
+}
+SUF <- paste0(if (BG_SESGO) "_bgsesgo", if (CLAMP) "_clamp")
+DIR_R <- file.path("outputs/rasters", ESPECIE, paste0(M, SUF))
 dir.create(DIR_R, recursive = TRUE, showWarnings = FALSE)
 
 escenarios <- c(presente = "data/env/present/wc21_2.5m_bio_neotropico.tif")
@@ -113,7 +126,9 @@ for (i in seq_len(nrow(sel))) {
 }
 message(sprintf("  %d ajustes (%d modelos x %d réplicas)", length(ajustes), nrow(sel), N_REP))
 
+rango <- sapply(rbind(occ, bgd)[, vars_todas, drop = FALSE], range)   # 2 x variables
 predecir <- function(vals) {
+  if (CLAMP) for (v in vars_todas) vals[[v]] <- pmin(pmax(vals[[v]], rango[1, v]), rango[2, v])
   sapply(ajustes, function(a) as.numeric(kuenm2:::predict.glmnet_mx(a$fit, newdata = vals[, a$vars, drop = FALSE],
                                                                     type = "cloglog")))
 }
@@ -190,8 +205,8 @@ for (e in names(escenarios)) {
 
 resumen <- bind_rows(resumen) |>
   mutate(cambio_area_pct = 100 * (area_idonea_km2 / area_idonea_km2[escenario == "presente"] - 1))
-write_csv(resumen, sprintf("outputs/tables/proyecciones_%s_%s.csv", ESPECIE, M))
-if (length(colin)) write_csv(bind_rows(colin), sprintf("outputs/tables/colinealidad_futuro_%s_%s.csv", ESPECIE, M))
+write_csv(resumen, sprintf("outputs/tables/proyecciones_%s_%s%s.csv", ESPECIE, M, SUF))
+if (length(colin)) write_csv(bind_rows(colin), sprintf("outputs/tables/colinealidad_futuro_%s_%s%s.csv", ESPECIE, M, SUF))
 
 options(width = 200)
 cat("\n===== Proyecciones (", M, ") =====\n"); print(as.data.frame(resumen), row.names = FALSE, digits = 4)

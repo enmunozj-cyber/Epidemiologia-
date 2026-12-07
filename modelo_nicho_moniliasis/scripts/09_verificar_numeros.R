@@ -85,10 +85,7 @@ for (m in names(P)) {
   add("R", paste0("| ", f3(pres$umbral), " | ", mill(pres$area_idonea_km2), " |"), paste(m, "umbral y área presente"))
   add("O", mill(pres$area_idonea_km2), paste(m, "área presente"))
   med <- sapply(ESC, function(e) median(p$cambio_area_pct[grepl(e, p$escenario)]))
-  add("R", paste0("| ", paste(sg(med), collapse = " | "), " |"), paste(m, "cambio por escenario (mediana de GCM)"))
-  add("RO", paste0(sg(min(med)) |> sub(" %", "", x = _), " % a ", sg(max(med))) |>
-        (\(z) if (m == "M1") paste0(sg(max(med)) |> sub(" %", "", x = _), " % a ", sg(min(med))) else z)(),
-      paste(m, "rango del cambio"))
+  add("R", paste(sg(med), collapse = ", ") |> sub(", ([^,]*)$", " y \\1", x = _), paste(m, "mediana de los cambios por GCM (versión anterior)"))
   fut <- filter(p, escenario != "presente")
   if (m == "M1") {
     add("R", paste0(f1(pres$area_extrapolacion_km2 / 1e6), " millones de km² en el presente"), "M1 MOP presente")
@@ -106,6 +103,41 @@ for (m in names(P)) {
   if (m == "Mtc") add("R", paste0(f2(min(fut$area_idonea_en_extrapolacion_km2) / 1e6), " a ", f1(max(fut$area_idonea_en_extrapolacion_km2) / 1e6)),
                       "cacao idóneo en extrapolación")
 }
+# Cambio del mapa de consenso (05b_cambio_ensamble.R): fila de la tabla y rangos del texto
+sgn <- function(x) sub(" %", "", sg(x))
+de_a <- function(a, b) paste0(sgn(a), " % a ", sg(b))      # "−8.0 % a −22.4 %"
+ce <- T("cambio_area_ensamble.csv")
+ce$esc <- paste(ce$ssp, ce$periodo, sep = "_")
+P$M1_bgsesgo <- T("proyecciones_mroreri_M1_bgsesgo.csv")
+for (m in c("M1", "M1_bgsesgo", "M2", "Mtc")) {
+  d <- ce[ce$M == m, ][match(ESC, ce$esc[ce$M == m]), ]
+  pres <- filter(P[[m]], escenario == "presente")
+  add("R", paste0("| ", f3(pres$umbral), " | ", mill(pres$area_idonea_km2), " | ",
+                  paste(sprintf("%s (%s a %s)", sg(d$cambio_mapa_mediana), sgn(d$min_gcm), sgn(d$max_gcm)), collapse = " | "), " |"),
+      paste(m, "fila de la tabla de proyecciones (consenso y rango por GCM)"))
+  cm <- d$cambio_mapa_mediana; fut <- filter(P[[m]], escenario != "presente")
+  if (m == "M1") {
+    add("RO", de_a(max(cm), min(cm)), "M1 consenso: rango")
+    add("RO", de_a(max(fut$cambio_area_pct), min(fut$cambio_area_pct)), "M1 por GCM: rango")
+  } else {
+    add("RO", de_a(min(cm), max(cm)), paste(m, "consenso: rango"))
+    if (m == "M1_bgsesgo") add("RO", de_a(min(fut$cambio_area_pct), max(fut$cambio_area_pct)), "M1 con sesgo por GCM: rango")
+    if (m == "M1_bgsesgo") add("R", paste0(mill(pres$area_idonea_km2), " millones de km²"), "M1 con sesgo: área presente")
+  }
+}
+mi <- filter(P$Mtc, grepl("MIROC6", escenario))
+add("RO", paste0("MIROC6, ", de_a(min(mi$cambio_area_pct), max(mi$cambio_area_pct))), "cacao con MIROC6: rango")
+# Clamping: diferencia máxima del cambio de área frente al original
+cl <- T("proyecciones_mroreri_M1_clamp.csv")
+add("R", paste0("como mucho ", f1(max(abs(cl$cambio_area_pct - P$M1$cambio_area_pct[match(cl$escenario, P$M1$escenario)]))), " punto"),
+    "clamping: diferencia máxima del cambio de área")
+# Contribución de variables (05c_contribucion_bgsesgo.R)
+cv <- T("contribucion_variables_bgsesgo_area.csv")
+tt <- c(cv$solo_bio1_pct[!is.na(cv$solo_bio1_pct)], cv$solo_bio6_pct[!is.na(cv$solo_bio6_pct)])
+add("R", de_a(min(tt), max(tt)), "sesgo: solo bio1 o bio6 (rango)")
+b3 <- cv$solo_bio3_pct[!is.na(cv$solo_bio3_pct)]
+add("R", de_a(max(b3), min(b3)), "sesgo: solo bio3 (rango)")
+
 add("R", paste0("set2 |r| ≤ ", f2(max(T("colinealidad_futuro_mroreri_M1.csv")$max_abs_r))), "colinealidad futura M1")
 add("R", paste0("set3 ≤ ", f2(max(T("colinealidad_futuro_tcacao_Mtc.csv")$max_abs_r))), "colinealidad futura cacao")
 
@@ -155,6 +187,12 @@ if (file.exists("outputs/tables/extrapolacion_M1_perdida_retroceso.csv")) {
   x <- filter(e1, escenario == "ssp585_2061-2080")
   add("R", paste0(round(x$perdida_en_extrap_pct), " % de la pérdida"), "SSP5-8.5 2061-2080: pérdida en extrapolación")
   add("R", paste0(round(x$retroceso_en_extrap_pct), " % del retroceso"), "SSP5-8.5 2061-2080: retroceso en extrapolación")
+  add("R", paste0("son solo el ", round(x$celdas_sin_extrap_pct_area), " % del área"), "SSP5-8.5 2061-2080: celdas sin extrapolación")
+  add("R", paste0("se queda en ", sg(x$cambio_area_sin_extrap_pct)), "SSP5-8.5 2061-2080: cambio sin extrapolación")
+}
+if (file.exists("outputs/tables/extrapolacion_M1_bgsesgo_perdida_retroceso.csv")) {
+  e2 <- filter(T("extrapolacion_M1_bgsesgo_perdida_retroceso.csv"), grepl(">= 1", tipo))
+  add("R", de_a(min(e2$cambio_area_sin_extrap_pct), max(e2$cambio_area_sin_extrap_pct)), "sesgo sin extrapolación: rango")
 }
 
 chk <- bind_rows(chk) |> filter(fuente != "texto")

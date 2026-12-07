@@ -29,40 +29,56 @@ R,0.05,cacao TSS,TRUE
 R,≤ 0.081,cacao tolerancia,TRUE
 R,| 0.335 | 11.70 |,M1 umbral y área presente,TRUE
 O,11.70,M1 área presente,TRUE
-R,| −6.5 % | −7.9 % | −13.2 % | −21.5 % |,M1 cambio por escenario (mediana de GCM),TRUE
-R,−6.5 % a −21.5 %,M1 rango del cambio,TRUE
-O,−6.5 % a −21.5 %,M1 rango del cambio,TRUE
+R,"−6.5 %, −7.9 %, −13.2 % y −21.5 %",M1 mediana de los cambios por GCM (versión anterior),TRUE
 R,1.3 millones de km² en el presente,M1 MOP presente,TRUE
 R,2.1 a 9.0,M1 MOP futuro,TRUE
 R,0.3-3.2 en M1,M1 idóneo en extrapolación,TRUE
 R,hasta −37 %,M1 GCM más extremo,TRUE
 R,| 0.506 | 9.19 |,M2 umbral y área presente,TRUE
 O,9.19,M2 área presente,TRUE
-R,| +7.7 % | +9.7 % | +8.9 % | +15.9 % |,M2 cambio por escenario (mediana de GCM),TRUE
-R,+7.7 % a +15.9 %,M2 rango del cambio,TRUE
-O,+7.7 % a +15.9 %,M2 rango del cambio,TRUE
+R,"+7.7 %, +9.7 %, +8.9 % y +15.9 %",M2 mediana de los cambios por GCM (versión anterior),TRUE
 R,0.9-8.9 millones de km²,M2 idóneo en extrapolación,TRUE
 R,8.9 de 10.65,M2 máximo (idóneo en extrap. de idóneo),TRUE
 R,| 0.287 | 10.13 |,Mtc umbral y área presente,TRUE
 O,10.13,Mtc área presente,TRUE
-R,| +5.2 % | +8.1 % | +6.7 % | +9.7 % |,Mtc cambio por escenario (mediana de GCM),TRUE
-R,+5.2 % a +9.7 %,Mtc rango del cambio,TRUE
-O,+5.2 % a +9.7 %,Mtc rango del cambio,TRUE
+R,"+5.2 %, +8.1 %, +6.7 % y +9.7 %",Mtc mediana de los cambios por GCM (versión anterior),TRUE
 R,0.06 a 5.0,cacao idóneo en extrapolación,TRUE
+R,| 0.335 | 11.70 | −8.0 % (−14.8 a −3.7) | −8.1 % (−20.1 a −2.1) | −12.4 % (−22.0 a −3.7) | −22.4 % (−37.4 a −7.6) |,M1 fila de la tabla de proyecciones (consenso y rango por GCM),TRUE
+R,−8.0 % a −22.4 %,M1 consenso: rango,TRUE
+O,−8.0 % a −22.4 %,M1 consenso: rango,TRUE
+R,−2.1 % a −37.4 %,M1 por GCM: rango,TRUE
+O,−2.1 % a −37.4 %,M1 por GCM: rango,TRUE
+R,| 0.264 | 14.42 | +3.5 % (+0.8 a +4.2) | +4.0 % (+2.1 a +5.2) | +4.4 % (+2.2 a +5.3) | +5.8 % (+3.8 a +6.7) |,M1_bgsesgo fila de la tabla de proyecciones (consenso y rango por GCM),TRUE
+R,+3.5 % a +5.8 %,M1_bgsesgo consenso: rango,TRUE
+O,+3.5 % a +5.8 %,M1_bgsesgo consenso: rango,TRUE
+R,+0.8 % a +6.7 %,M1 con sesgo por GCM: rango,TRUE
+O,+0.8 % a +6.7 %,M1 con sesgo por GCM: rango,TRUE
+R,14.42 millones de km²,M1 con sesgo: área presente,TRUE
+R,| 0.506 | 9.19 | +7.4 % (+6.2 a +9.8) | +10.6 % (+9.4 a +14.3) | +9.9 % (+8.4 a +14.5) | +16.3 % (+12.6 a +22.3) |,M2 fila de la tabla de proyecciones (consenso y rango por GCM),TRUE
+R,+7.4 % a +16.3 %,M2 consenso: rango,TRUE
+O,+7.4 % a +16.3 %,M2 consenso: rango,TRUE
+R,| 0.287 | 10.13 | +4.6 % (−1.3 a +8.3) | +7.5 % (−0.9 a +10.9) | +6.4 % (−0.6 a +11.0) | +11.0 % (+2.4 a +17.8) |,Mtc fila de la tabla de proyecciones (consenso y rango por GCM),TRUE
+R,+4.6 % a +11.0 %,Mtc consenso: rango,TRUE
+O,+4.6 % a +11.0 %,Mtc consenso: rango,TRUE
+R,"MIROC6, −1.3 % a +2.4 %",cacao con MIROC6: rango,TRUE
+O,"MIROC6, −1.3 % a +2.4 %",cacao con MIROC6: rango,TRUE
+R,como mucho 0.1 punto,clamping: diferencia máxima del cambio de área,TRUE
+R,+2.6 % a +6.9 %,sesgo: solo bio1 o bio6 (rango),TRUE
+R,−0.1 % a −8.6 %,sesgo: solo bio3 (rango),TRUE
 R,set2 |r| ≤ 0.80,colinealidad futura M1,TRUE
 R,set3 ≤ 0.71,colinealidad futura cacao,TRUE
 R, | 0.38 | 0.33 | 89 % | 100 % |,elipsoides fila 1,TRUE
 R, | 0.40 | 0.34 | 88 % | 100 % |,elipsoides fila 2,TRUE
-R,bio14 (p = 0.725),modelo nulo 1000: todas las presencias bio14,FALSE
-R,bio2 (p = 0.016),modelo nulo 1000: todas las presencias bio2,FALSE
-R,bio3 (p = 0.002),modelo nulo 1000: todas las presencias bio3,FALSE
-R,bio13 (p = 0.022),modelo nulo 1000: todas las presencias bio13,FALSE
-R,bio4 (p = 0.006),modelo nulo 1000: todas las presencias bio4,FALSE
-R,bio14 sin T. bicolor (p = 0.937),modelo nulo 1000: sin la presencia sobre T. bicolor bio14,FALSE
-R,bio2 sin T. bicolor (p = 0.026),modelo nulo 1000: sin la presencia sobre T. bicolor bio2,FALSE
-R,bio3 sin T. bicolor (p = 0.002),modelo nulo 1000: sin la presencia sobre T. bicolor bio3,FALSE
-R,bio13 sin T. bicolor (p = 0.018),modelo nulo 1000: sin la presencia sobre T. bicolor bio13,FALSE
-R,bio4 sin T. bicolor (p = 0.010),modelo nulo 1000: sin la presencia sobre T. bicolor bio4,FALSE
+R,bio14 (p = 0.725),modelo nulo 1000: todas las presencias bio14,TRUE
+R,bio2 (p = 0.016),modelo nulo 1000: todas las presencias bio2,TRUE
+R,bio3 (p = 0.002),modelo nulo 1000: todas las presencias bio3,TRUE
+R,bio13 (p = 0.022),modelo nulo 1000: todas las presencias bio13,TRUE
+R,bio4 (p = 0.006),modelo nulo 1000: todas las presencias bio4,TRUE
+R,bio14 sin T. bicolor (p = 0.937),modelo nulo 1000: sin la presencia sobre T. bicolor bio14,TRUE
+R,bio2 sin T. bicolor (p = 0.026),modelo nulo 1000: sin la presencia sobre T. bicolor bio2,TRUE
+R,bio3 sin T. bicolor (p = 0.002),modelo nulo 1000: sin la presencia sobre T. bicolor bio3,TRUE
+R,bio13 sin T. bicolor (p = 0.018),modelo nulo 1000: sin la presencia sobre T. bicolor bio13,TRUE
+R,bio4 sin T. bicolor (p = 0.010),modelo nulo 1000: sin la presencia sobre T. bicolor bio4,TRUE
 R,| Presente | 5.72 (36.1 %) | 2.28 (14.4 %) | 7.85 (49.5 %) | — | — |,riesgo Neotrópico presente,TRUE
 R,| Presente | 61 (5.3 %) | 62 (5.3 %) | 1 038 (89.4 %) | — | — |,riesgo Colombia presente,TRUE
 R,| SSP2-4.5 2041-2060 | 5.26 (33.1 %) | 2.34 (14.8 %) | 7.47 (47.1 %) | 0.13 (0.8 %) | 0.66 (4.2 %) |,riesgo Neotrópico ssp245_2041-2060,TRUE
@@ -85,7 +101,10 @@ R,81.7 % del Neotrópico,continuo: Neotrópico < 0.5,TRUE
 R,0.3 %,continuo: Neotrópico >= 0.75,TRUE
 R,66.5 %,continuo: Colombia < 0.5,TRUE
 R,3.2 %,continuo: Colombia >= 0.75,TRUE
-R,−8.7 % a −6.8 %,sin extrapolación (>= 1 GCM): rango,FALSE
-R,−24.0 % a −2.3 %,sin extrapolación por GCM: rango,FALSE
-R,78 % de la pérdida,SSP5-8.5 2061-2080: pérdida en extrapolación,FALSE
-R,82 % del retroceso,SSP5-8.5 2061-2080: retroceso en extrapolación,FALSE
+R,−8.7 % a −6.8 %,sin extrapolación (>= 1 GCM): rango,TRUE
+R,−24.0 % a −2.3 %,sin extrapolación por GCM: rango,TRUE
+R,78 % de la pérdida,SSP5-8.5 2061-2080: pérdida en extrapolación,TRUE
+R,82 % del retroceso,SSP5-8.5 2061-2080: retroceso en extrapolación,TRUE
+R,son solo el 40 % del área,SSP5-8.5 2061-2080: celdas sin extrapolación,TRUE
+R,se queda en −8.6 %,SSP5-8.5 2061-2080: cambio sin extrapolación,TRUE
+R,+3.2 % a +5.8 %,sesgo sin extrapolación: rango,TRUE
