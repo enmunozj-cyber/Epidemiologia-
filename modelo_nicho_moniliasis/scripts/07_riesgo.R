@@ -84,8 +84,24 @@ df <- bind_rows(lapply(names(mapas), function(n) {
          escenario = factor(escenario, levels = names(mapas),
                             labels = c("Presente", "SSP2-4.5 2041-2060", "SSP5-8.5 2041-2060",
                                        "SSP2-4.5 2061-2080", "SSP5-8.5 2061-2080")[seq_along(mapas)]))
+# Extrapolación estricta (MOP) en los futuros (revisión del autor, 2026-12-07): celda en extrapolación si lo
+# está el modelo de M. roreri (M1) o el de T. cacao (Mtc) en >= 1 de los 3 GCM. Puntos grises en una malla de
+# 0.5° (agregación x 12; punto si >= 50 % de las celdas de tierra están en extrapolación).
+extr1 <- function(d, ssp, per) max(rast(lapply(GCM, function(g) {
+  m <- rast(file.path(d, sprintf("mop_%s_%s_%s.tif", g, ssp, per)))[["extrapolacion_estricta"]]
+  ifel(is.na(m), 0, ifel(m > 0, 1, 0))
+})))
+px <- bind_rows(lapply(seq_len(nrow(ESC)), function(i) {
+  s <- ESC$ssp[i]; p <- ESC$periodo[i]
+  x <- mask(max(extr1(D_MR, s, p), extr1(D_TC, s, p)), mapas$presente)
+  d <- as.data.frame(aggregate(x, fact = 12, fun = "mean", na.rm = TRUE), xy = TRUE, na.rm = TRUE)
+  d <- d[d[[3]] >= 0.5, c("x", "y")]
+  mutate(d, escenario = factor(sprintf("%s_%s", s, p), levels = names(mapas),
+                               labels = levels(df$escenario)))
+}))
 g <- ggplot(df) +
   geom_raster(aes(x, y, fill = categoria)) +
+  geom_point(data = px, aes(x, y), colour = "grey35", size = 0.12, shape = 16) +
   geom_sf(data = sf::st_as_sf(paises), fill = NA, colour = "grey30", linewidth = 0.15) +
   scale_fill_manual(values = setNames(c("grey88", "#8ecae6", "#d62828", "#f4a261", "#7b2cbf"), ley),
                     name = NULL, drop = FALSE) +
@@ -94,15 +110,16 @@ g <- ggplot(df) +
   facet_wrap(~ escenario, ncol = 2) +
   labs(title = "Riesgo de moniliasis del cacao en el Neotrópico", x = NULL, y = NULL,
        caption = paste0("Suma de mapas binarios de T. cacao y M. roreri (umbral de 5 % de omisión; ",
-                        sprintf("M. roreri %.3f, T. cacao %.3f", u_mr, u_tc), "). Futuros: mediana de 3 GCM ",
-                        "(IPSL-CM6A-LR, MIROC6, MPI-ESM1-2-HR).\nHospedero: T. cacao apto en cada escenario. ",
+                        sprintf("M. roreri %.3f, T. cacao %.3f", u_mr, u_tc), "). Futuros: mapa de consenso = mediana celda a celda\n",
+                        "de la idoneidad de 3 GCM (IPSL-CM6A-LR, MIROC6, MPI-ESM1-2-HR). Hospedero: T. cacao apto en cada escenario.\n",
                         "Futuro: persistente = M. roreri apto hoy y en el futuro; nuevo = apto solo en el futuro; ",
-                        "en retroceso = apto hoy pero no en el futuro.\nAdaptado de Ramírez-Gil et al. (2021), Fig. 4 ",
+                        "en retroceso = apto hoy pero no en el futuro.\nPuntos grises: extrapolación estricta (MOP) del modelo de ",
+                        "M. roreri o del de T. cacao en al menos 1 de los 3 GCM.\nAdaptado de Ramírez-Gil et al. (2021), Fig. 4 ",
                         "(criterio propio, decisión del autor 2026-12-06).")) +
   theme_bw(base_size = 9) +
   theme(plot.title = element_text(face = "bold"), plot.caption = element_text(hjust = 0, size = 7),
         legend.position = "bottom", axis.text = element_text(size = 6))
-ggsave("outputs/figs/riesgo.png", g, width = 9, height = 10, dpi = 300)
+ggsave("outputs/figs/riesgo.png", g, width = 9, height = 10.4, dpi = 300)
 file.copy("outputs/figs/riesgo.png", "outputs/figs/finales/fig9_riesgo.png", overwrite = TRUE)
 
 options(width = 200)

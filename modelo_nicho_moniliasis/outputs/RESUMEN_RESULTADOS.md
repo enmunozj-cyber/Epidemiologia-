@@ -21,7 +21,8 @@ Metodología de referencia: Ramírez-Gil, Morales-Osorio & Peterson 2021 (*Phyto
 - Adelgazamiento con spThin a 5 km: **31 presencias** (principal); 10 km: 28 y 20 km: 27 (sensibilidad; Pearson et al. 2007; Lamboley & Fourcade 2024). La distancia de 5 km es decisión del director.
 - Una presencia es sobre *T. bicolor* (Loreto, Perú); se conserva y se evalúa su efecto en la Fase 6. El tercer modelo (patógeno sobre otros hospederos) se excluye: solo hay 1 localidad a 5 km.
 - Evaluación independiente: 3 registros de Brasil (2021-2023), no usados para calibrar.
-- *T. cacao*: GBIF (DOI 10.15468/dl.skvdtj; 10 048 registros) → 6 032 limpios → **2 416** (1 por celda de 2.5′; criterio propio, porque spThin no cabe en memoria).
+- *T. cacao*: GBIF (DOI 10.15468/dl.skvdtj; 10 048 registros) → 6 032 limpios → **2 416** (1 por celda de 2.5′; criterio propio, porque spThin no cabe en memoria). De ellos, 2 412 tienen valores climáticos (4 caen en celdas sin datos de WorldClim); ese es el n de la Fase 6.
+- Hay 11 registros de cacao en islas oceánicas: 10 en Galápagos (Santa Cruz y San Cristóbal) y 1 en la Isla del Coco. Se conservan y quedan dentro de la M del cacao, que por eso incluye unos 24 000 km² de Galápagos. **Pendiente de decisión del autor.**
 - Figura: `figs/finales/fig1_presencias.png`. Tablas: `tables/bitacora_limpieza.csv`, `bitacora_limpieza_tcacao.csv`.
 
 ## Fase 2 — Variables
@@ -90,7 +91,7 @@ Las dos cifras no coinciden porque la mediana de los mapas no es el mapa de la m
   - **Background con sesgo + clamping**: el área también aumenta en los 12 escenarios (por GCM, +0.8 % a +5.7 %; consenso +3.3 % a +5.4 %). El clamping modera un poco el aumento, pero no cambia la dirección.
   - **Conclusión**: la reducción con M1 es robusta al clamping y a la extrapolación (aunque menor sin extrapolación), pero **no al background**. La dirección del cambio depende de qué variables entran al modelo (bio14 y bio3 cuadráticas frente a temperatura lineal), y las dos opciones de contraste son defendibles.
 - Colinealidad futura (Feng et al. 2019): estable (set2 |r| ≤ 0.80; set3 ≤ 0.71).
-- Figuras: `figs/finales/fig4_idoneidad_mroreri.png`, `fig5_idoneidad_tcacao.png`. Tablas: `tables/proyecciones_*.csv`, `colinealidad_futuro_*.csv`.
+- Figuras: `figs/finales/fig4_idoneidad_mroreri.png`, `fig5_idoneidad_tcacao.png` (futuros = mapa de consenso; puntos grises = extrapolación estricta en ≥ 1 GCM) y `figS_cambio_area_background.png`. Tablas: `tables/proyecciones_*.csv`, `colinealidad_futuro_*.csv`.
 
 ## Fase 6 — Espacio ambiental (dualidad de Hutchinson)
 - Una PCA estandarizada sobre el fondo común (background de M1 + background de Mtc) con la **unión** de los sets seleccionados (bio12, bio14, bio6, bio2, bio3, bio13, bio17, bio4). Solo bio6 y bio2 eran comunes. Usar la unión es criterio propio, pendiente de revisión del autor. PC1-3 explican 85.5 % de la varianza.
@@ -108,6 +109,12 @@ Las dos cifras no coinciden porque la mediana de los mapas no es el mapa de la m
   - bio13, menos lluvia en el mes más húmedo: bio13 (p = 0.022); bio13 sin T. bicolor (p = 0.018).
 
   No difiere en bio14: bio14 (p = 0.725); bio14 sin T. bicolor (p = 0.937). Tampoco difiere en bio17, bio12 ni bio6. Las cuatro diferencias se mantienen sin *T. bicolor*. Solo bio3 y bio4 tienen p ≤ 0.01; bio2 y bio13 quedan alrededor de 0.02.
+
+  **Desviaciones estándar** (Fig. 8): en las 8 variables, la DE de *M. roreri* es menor que la media de las DE nulas, es decir, ocupa un rango más estrecho que una muestra al azar del cacao. La diferencia solo es significativa en:
+  - bio13: 77 frente a 113 mm; p = 0.038 (sin *T. bicolor*, p = 0.018);
+  - bio3, en el límite: 7.2 frente a 9.1; p = 0.050 (sin *T. bicolor*, p = 0.080).
+
+  En las demás, p = 0.09-0.54. La DE menor en todas las variables es coherente con un nicho más estrecho (elipsoide de ~38 % del volumen), pero individualmente casi nunca es significativa con 31 presencias.
 - **Corrección (auditoría, 2026-12-06)**: con 100 réplicas y el cálculo anterior (sin + 1), el p de bio2 sin *T. bicolor* salió 0.06 y se concluyó que "bio2 deja de ser significativa". Con 1000 réplicas es 0.026: aquella conclusión era ruido de Monte Carlo. Además, "0 de 100 réplicas" no permitía afirmar p ≤ 0.01 en una prueba bilateral (el mínimo con 100 réplicas es 2/101 ≈ 0.02).
 - Lectura conjunta con la prueba de bio14: el patógeno ocupa un subconjunto no aleatorio del nicho del hospedero. bio14 no lo distingue del hospedero.
 - Figuras: `figs/finales/fig7_elipsoides_3d.png`, `fig8_modelo_nulo.png`. Tablas: `tables/elipsoides_jaccard.csv`, `modelo_nulo_1000.csv` (reemplaza a `modelo_nulo.csv`, de 100 réplicas), `pca_cargas_fase6.csv`.

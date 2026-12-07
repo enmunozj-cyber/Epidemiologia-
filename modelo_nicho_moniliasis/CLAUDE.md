@@ -97,6 +97,15 @@ Resumen corto por tarea terminada: qué se hizo, resultados clave y qué sigue. 
   - Se agregan al RESUMEN la sección "Decisiones tomadas después de ver resultados" y la limitación del umbral optimista.
   - La corrida con sesgo + clamping se cortó una vez por falta de memoria y se relanzó a pedido del autor.
   - **Sigue**: revisión del autor.
+- **2026-12-07 — Revisión de figuras pedida por el autor.**
+  - fig4, fig5 y fig9: puntos grises = extrapolación estricta (MOP) en ≥ 1 GCM; en fig9, del modelo de *M. roreri* o del del cacao. El pie dice que los futuros son el mapa de consenso.
+  - fig2: M2 como contorno y pie en 3 líneas.
+  - fig7: leyenda debajo del gráfico y pie simplificado. `06_espacio_ambiental.R` con `FIG_ONLY=1` rehace solo la figura; las tablas no cambian.
+  - figS_omision_AICc: rehecha desde las tablas de calibración, con los modelos de AICc no válido marcados con x.
+  - Nueva `figS_cambio_area_background.png`.
+  - T. cacao: 2 416 registros, 2 412 con clima (el número de la fig7 es correcto).
+  - **11 registros de cacao en islas oceánicas** (10 Galápagos, 1 Isla del Coco), todos dentro de Mtc. No se borraron: pendiente de decisión del autor.
+  - RESUMEN: resultado de las DE del modelo nulo (menores en las 8 variables; significativa solo bio13, p = 0.038, y bio3 en el límite, p = 0.050).
 
 ## Entorno
 - R 4.5.3 (Windows, ucrt): `"C:\Program Files\R\R-4.5.3\bin\Rscript.exe"`. Los scripts se ejecutan **desde `modelo_nicho_moniliasis/`** (raíz del proyecto, dentro del repositorio `Epidemiologia-`; antes se llamaba `proyecto_moniliasis/`, nombre unificado el 2026-12-05 en scripts y en este archivo).
