@@ -78,7 +78,7 @@ Borrador generado el 2026-12-06 a partir de `CLAUDE.md` y de los resultados (`ou
 | Elemento | Contenido |
 |---|---|
 | Métricas | pROC (AUC ratio, p), omisión al 5 % y al 10 %, AICc, AUC de calibración y de evaluación, AUCdiff, Boyce continuo, TSS; matriz de confusión con el umbral de 5 %: VP, FN, FP y VN sobre el background, sensibilidad, especificidad y F1 |
-| Resultados (*M. roreri* M1) | pROC ratio 1.15; omisión 5 % = 0; AUC eval 0.53-0.57; Boyce 0.55-0.56; TSS 0.09; sensibilidad 1.00; especificidad (bg) 0.09 |
+| Resultados (*M. roreri* M1) | pROC ratio 1.15; omisión 5 % = 0; AUC eval 0.53-0.56; Boyce 0.55-0.56; TSS 0.09; sensibilidad 1.00; especificidad (bg) 0.09 |
 | Resultados (*T. cacao*) | pROC ratio 1.07; omisión 5 % = 0.081; AUC eval 0.59; Boyce 0.97; TSS 0.05; sensibilidad 0.93; especificidad (bg) 0.12 |
 | Evaluación independiente | Los 3 puntos de Brasil se predicen presentes con todos los seleccionados (evidencia débil por la baja especificidad) |
 | Plausibilidad | Curvas de respuesta (bio14 negativa, bio3 positiva); sensibilidad al background con sesgo (bio14 no es robusta, bio3 sí); modelo nulo frente al cacao |

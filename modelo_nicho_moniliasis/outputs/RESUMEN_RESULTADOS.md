@@ -5,7 +5,7 @@ Borrador generado el 2026-12-06 a partir de `CLAUDE.md` (bitácora de decisiones
 Metodología de referencia: Ramírez-Gil, Morales-Osorio & Peterson 2021 (*Phytopathol. Mediterr.* 60(3):521-534) y Ramírez-Gil & Peterson 2019 (*J. Plant Prot. Res.* 59(2):214-228). Las referencias completas están en `outputs/referencias.md`.
 
 ## Mensajes principales
-1. *M. roreri* tiene un nicho climático **amplio y poco discriminante** (AUC de evaluación 0.53-0.57, TSS ~0.09, especificidad sobre el background ~0.09). Se describe mejor como un patógeno que ocupa casi todo el clima donde hay cacao que como uno con un nicho estrecho propio.
+1. *M. roreri* tiene un nicho climático **amplio y poco discriminante** (AUC de evaluación 0.53-0.56, TSS ~0.09, especificidad sobre el background ~0.09). Se describe mejor como un patógeno que ocupa casi todo el clima donde hay cacao que como uno con un nicho estrecho propio.
 2. Aun así, ocupa una **parte no aleatoria del nicho del cacao**: la más isotermal (bio3), menos estacional (bio4) y sin los meses extremadamente lluviosos (bio13). Esto lo indican tanto el modelo nulo (Fase 6) como la prueba con background con sesgo (Fase 4). La respuesta a la precipitación del mes más seco (bio14) **no es robusta**.
 3. El nicho del patógeno queda **casi dentro del nicho del hospedero**: 89 % de su elipsoide y todas sus presencias. Su volumen es ~38 % del del cacao (Jaccard 0.33).
 4. **Futuro**: con la M principal (M1), el área climáticamente idónea para *M. roreri* **se reduce** en los 12 escenarios (mediana de los GCM −6.5 % a −21.5 %), mientras la del cacao aumenta un poco (+5.2 % a +9.7 %). La dirección del cambio depende de M: con M2 el patógeno **aumenta** (+7.7 % a +15.9 %). Pero el MOP muestra que ese aumento se debe sobre todo a extrapolación (hasta 8.9 de 10.65 millones de km² idóneos de M2 están fuera del rango de calibración), por lo que **M1 es la estimación más confiable**.
@@ -43,7 +43,7 @@ Metodología de referencia: Ramírez-Gil, Morales-Osorio & Peterson 2021 (*Phyto
 
 | Especie / M | Pasan pROC | Pasan omisión | Seleccionados | Modelo(s) | AUC eval | TSS | Especif. (bg) |
 |---|---|---|---|---|---|---|---|
-| *M. roreri* M1 | 109/126 | 34 | 2 | set2 q rm 3 y 4 (2-3 parám.) | 0.53-0.57 | 0.09 | 0.09 |
+| *M. roreri* M1 | 109/126 | 34 | 2 | set2 q rm 3 y 4 (2-3 parám.) | 0.53-0.56 | 0.09 | 0.09 |
 | *M. roreri* M2 | 104/126 | 18 | 5 | set1/set2, l/lq/q, rm 2-4 | 0.50-0.52 | 0.10-0.11 | 0.16-0.17 |
 | *T. cacao* Mtc | 126/126 | 28 (tolerancia ≤ 0.081) | 1 | set3 lp rm 0.1 (15 parám.) | 0.59 | 0.05 | 0.12 |
 
@@ -128,7 +128,7 @@ Cambio = mediana de los 3 GCM. Por GCM: IPSL es el más extremo (M1: hasta −37
 9. Las decisiones marcadas como "pendiente de revisión del autor" (bootstrap, área de proyección, unión de variables en la Fase 6 y mapa continuo de idoneidad conjunta) esperan su revisión. Las categorías del riesgo futuro las definió el autor el 2026-12-06.
 
 ## Para discutir
-- **Hallazgo central**: con el cambio climático, la idoneidad para *M. roreri* disminuye (M1: −6.5 % a −21.5 % del área idónea, mediana de los 3 GCM) mientras la del cacao aumenta levemente (+5.2 % a +9.7 %). Esto sugiere que el clima futuro podría ser algo menos favorable para el patógeno que para su hospedero. Se interpreta con cautela por la baja discriminación de los dos modelos (AUC 0.53-0.57 el patógeno; 0.59 el cacao). En el mapa de riesgo se traduce en más riesgo en retroceso que riesgo nuevo.
+- **Hallazgo central**: con el cambio climático, la idoneidad para *M. roreri* disminuye (M1: −6.5 % a −21.5 % del área idónea, mediana de los 3 GCM) mientras la del cacao aumenta levemente (+5.2 % a +9.7 %). Esto sugiere que el clima futuro podría ser algo menos favorable para el patógeno que para su hospedero. Se interpreta con cautela por la baja discriminación de los dos modelos (AUC 0.53-0.56 el patógeno; 0.59 el cacao). En el mapa de riesgo se traduce en más riesgo en retroceso que riesgo nuevo.
 - La dirección del cambio depende de M, pero el MOP muestra que el aumento con M2 (+7.7 % a +15.9 %) se debe sobre todo a extrapolación (hasta 8.9 de 10.65 millones de km² idóneos fuera del rango de calibración). Por eso M1 es la estimación más confiable.
 - A diferencia de *P. cinnamomi* en Ramírez-Gil et al. 2021, que se distribuye al azar dentro del nicho del aguacate, *M. roreri* ocupa un **subconjunto no aleatorio** del nicho del cacao: más isotermal, menos estacional y sin meses extremadamente lluviosos. Además, su nicho es más estrecho que el del hospedero y está contenido en él (89 % del elipsoide; volumen ~38 %).
 - El riesgo actual (89 % de Colombia) refleja idoneidad climática conjunta inflada por la baja especificidad; se muestra con el mapa continuo para distinguir zonas de idoneidad alta de las intermedias.

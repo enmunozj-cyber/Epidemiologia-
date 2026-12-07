@@ -1,0 +1,91 @@
+doc,texto,fuente,ok
+R,148 registros,bitacora_limpieza: descarga GBIF,TRUE
+R,49 registros limpios,bitacora_limpieza: limpios,TRUE
+R,31 presencias,bitacora_limpieza: 5 km,TRUE
+R,10 km: 28,bitacora_limpieza: 10 km,TRUE
+R,20 km: 27,bitacora_limpieza: 20 km,TRUE
+R,2 416,bitacora_limpieza_tcacao: registros finales,TRUE
+R,4.97,M1_grinnell.gpkg: área (millones de km²),TRUE
+R,14.34,Mtc: área (millones de km²),TRUE
+R,| 109/126 | ,M1 pasan pROC,TRUE
+R, | 34 | ,M1 pasan omisión,TRUE
+R,| 104/126 | ,M2 pasan pROC,TRUE
+R, | 18 | ,M2 pasan omisión,TRUE
+R,| 126/126 | ,Mtc pasan pROC,TRUE
+R, | 28 (tolerancia,Mtc pasan omisión,TRUE
+R, | 2 | ,M1 seleccionados,TRUE
+R,0.53-0.56,M1 AUC eval,TRUE
+R, | 5 | ,M2 seleccionados,TRUE
+R,0.50-0.52,M2 AUC eval,TRUE
+R,0.09,M1 TSS,TRUE
+R,0.10-0.11,M2 TSS,TRUE
+R,0.09,M1 especificidad,TRUE
+O,pROC ratio 1.15; omisión 5 % = 0; AUC eval 0.53-0.56; Boyce 0.55-0.56; TSS 0.09; sensibilidad 1.00; especificidad (bg) 0.09,ODMAP: métricas M1,TRUE
+O,pROC ratio 1.07; omisión 5 % = 0.081; AUC eval 0.59; Boyce 0.97; TSS 0.05; sensibilidad 0.93; especificidad (bg) 0.12,ODMAP: métricas cacao,TRUE
+R,15 parámetros,cacao n parámetros,TRUE
+O,15 parámetros,cacao n parámetros,TRUE
+R,0.59,cacao AUC eval,TRUE
+R,0.05,cacao TSS,TRUE
+R,≤ 0.081,cacao tolerancia,TRUE
+R,| 0.335 | 11.70 |,M1 umbral y área presente,TRUE
+O,11.70,M1 área presente,TRUE
+R,| −6.5 % | −7.9 % | −13.2 % | −21.5 % |,M1 cambio por escenario (mediana de GCM),TRUE
+R,−6.5 % a −21.5 %,M1 rango del cambio,TRUE
+O,−6.5 % a −21.5 %,M1 rango del cambio,TRUE
+R,1.3 millones de km² en el presente,M1 MOP presente,TRUE
+R,2.1 a 9.0,M1 MOP futuro,TRUE
+R,0.3-3.2 en M1,M1 idóneo en extrapolación,TRUE
+R,hasta −37 %,M1 GCM más extremo,TRUE
+R,| 0.506 | 9.19 |,M2 umbral y área presente,TRUE
+O,9.19,M2 área presente,TRUE
+R,| +7.7 % | +9.7 % | +8.9 % | +15.9 % |,M2 cambio por escenario (mediana de GCM),TRUE
+R,+7.7 % a +15.9 %,M2 rango del cambio,TRUE
+O,+7.7 % a +15.9 %,M2 rango del cambio,TRUE
+R,0.9-8.9 millones de km²,M2 idóneo en extrapolación,TRUE
+R,8.9 de 10.65,M2 máximo (idóneo en extrap. de idóneo),TRUE
+R,| 0.287 | 10.13 |,Mtc umbral y área presente,TRUE
+O,10.13,Mtc área presente,TRUE
+R,| +5.2 % | +8.1 % | +6.7 % | +9.7 % |,Mtc cambio por escenario (mediana de GCM),TRUE
+R,+5.2 % a +9.7 %,Mtc rango del cambio,TRUE
+O,+5.2 % a +9.7 %,Mtc rango del cambio,TRUE
+R,0.06 a 5.0,cacao idóneo en extrapolación,TRUE
+R,set2 |r| ≤ 0.80,colinealidad futura M1,TRUE
+R,set3 ≤ 0.71,colinealidad futura cacao,TRUE
+R, | 0.38 | 0.33 | 89 % | 100 % |,elipsoides fila 1,TRUE
+R, | 0.40 | 0.34 | 88 % | 100 % |,elipsoides fila 2,TRUE
+R,bio14 (p = 0.725),modelo nulo 1000: todas las presencias bio14,FALSE
+R,bio2 (p = 0.016),modelo nulo 1000: todas las presencias bio2,FALSE
+R,bio3 (p = 0.002),modelo nulo 1000: todas las presencias bio3,FALSE
+R,bio13 (p = 0.022),modelo nulo 1000: todas las presencias bio13,FALSE
+R,bio4 (p = 0.006),modelo nulo 1000: todas las presencias bio4,FALSE
+R,bio14 sin T. bicolor (p = 0.937),modelo nulo 1000: sin la presencia sobre T. bicolor bio14,FALSE
+R,bio2 sin T. bicolor (p = 0.026),modelo nulo 1000: sin la presencia sobre T. bicolor bio2,FALSE
+R,bio3 sin T. bicolor (p = 0.002),modelo nulo 1000: sin la presencia sobre T. bicolor bio3,FALSE
+R,bio13 sin T. bicolor (p = 0.018),modelo nulo 1000: sin la presencia sobre T. bicolor bio13,FALSE
+R,bio4 sin T. bicolor (p = 0.010),modelo nulo 1000: sin la presencia sobre T. bicolor bio4,FALSE
+R,| Presente | 5.72 (36.1 %) | 2.28 (14.4 %) | 7.85 (49.5 %) | — | — |,riesgo Neotrópico presente,TRUE
+R,| Presente | 61 (5.3 %) | 62 (5.3 %) | 1 038 (89.4 %) | — | — |,riesgo Colombia presente,TRUE
+R,| SSP2-4.5 2041-2060 | 5.26 (33.1 %) | 2.34 (14.8 %) | 7.47 (47.1 %) | 0.13 (0.8 %) | 0.66 (4.2 %) |,riesgo Neotrópico ssp245_2041-2060,TRUE
+R,| SSP2-4.5 2041-2060 | 69 (6.0 %) | 53 (4.6 %) | 964 (83.0 %) | 5 (0.4 %) | 70 (6.0 %) |,riesgo Colombia ssp245_2041-2060,TRUE
+R,| SSP5-8.5 2041-2060 | 5.07 (32.0 %) | 2.42 (15.3 %) | 6.97 (44.0 %) | 0.16 (1.0 %) | 1.23 (7.8 %) |,riesgo Neotrópico ssp585_2041-2060,TRUE
+R,| SSP5-8.5 2041-2060 | 82 (7.0 %) | 44 (3.8 %) | 926 (79.8 %) | 14 (1.2 %) | 96 (8.2 %) |,riesgo Colombia ssp585_2041-2060,TRUE
+R,| SSP2-4.5 2061-2080 | 4.96 (31.3 %) | 2.45 (15.5 %) | 7.49 (47.2 %) | 0.13 (0.8 %) | 0.83 (5.2 %) |,riesgo Neotrópico ssp245_2061-2080,TRUE
+R,| SSP2-4.5 2061-2080 | 69 (6.0 %) | 52 (4.5 %) | 961 (82.7 %) | 6 (0.5 %) | 74 (6.3 %) |,riesgo Colombia ssp245_2061-2080,TRUE
+R,| SSP5-8.5 2061-2080 | 4.61 (29.1 %) | 2.51 (15.9 %) | 6.20 (39.1 %) | 0.21 (1.3 %) | 2.33 (14.7 %) |,riesgo Neotrópico ssp585_2061-2080,TRUE
+R,| SSP5-8.5 2061-2080 | 86 (7.4 %) | 36 (3.1 %) | 817 (70.4 %) | 21 (1.8 %) | 202 (17.4 %) |,riesgo Colombia ssp585_2061-2080,TRUE
+R,4.2-14.7 %,retroceso Neotrópico (rango),TRUE
+O,4.2-14.7 %,retroceso Neotrópico (rango),TRUE
+R,6.0-17.4 %,retroceso Colombia (rango),TRUE
+O,6.0-17.4 %,retroceso Colombia (rango),TRUE
+R,0.8-1.3 %,riesgo nuevo Neotrópico (rango),TRUE
+O,0.8-1.3 %,riesgo nuevo Neotrópico (rango),TRUE
+R,0.4-1.8 %,riesgo nuevo Colombia (rango),TRUE
+O,0.4-1.8 %,riesgo nuevo Colombia (rango),TRUE
+R,81.7 % del Neotrópico,continuo: Neotrópico < 0.5,TRUE
+R,0.3 %,continuo: Neotrópico >= 0.75,TRUE
+R,66.5 %,continuo: Colombia < 0.5,TRUE
+R,3.2 %,continuo: Colombia >= 0.75,TRUE
+R,−8.7 % a −6.8 %,sin extrapolación (>= 1 GCM): rango,FALSE
+R,−24.0 % a −2.3 %,sin extrapolación por GCM: rango,FALSE
+R,78 % de la pérdida,SSP5-8.5 2061-2080: pérdida en extrapolación,FALSE
+R,82 % del retroceso,SSP5-8.5 2061-2080: retroceso en extrapolación,FALSE
