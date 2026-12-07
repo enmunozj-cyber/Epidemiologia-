@@ -8,8 +8,8 @@ Metodología de referencia: Ramírez-Gil, Morales-Osorio & Peterson 2021 (*Phyto
 1. *M. roreri* tiene un nicho climático **amplio y poco discriminante** (AUC de evaluación 0.53-0.57, TSS ~0.09, especificidad sobre el background ~0.09). Se describe mejor como un patógeno que ocupa casi todo el clima donde hay cacao que como uno con un nicho estrecho propio.
 2. Aun así, ocupa una **parte no aleatoria del nicho del cacao**: la más isotermal (bio3), menos estacional (bio4) y sin los meses extremadamente lluviosos (bio13). Esto lo indican tanto el modelo nulo (Fase 6) como la prueba con background con sesgo (Fase 4). La respuesta a la precipitación del mes más seco (bio14) **no es robusta**.
 3. El nicho del patógeno queda **casi dentro del nicho del hospedero**: 89 % de su elipsoide y todas sus presencias. Su volumen es ~38 % del del cacao (Jaccard 0.33).
-4. **Futuro**: con la M principal (M1), el área climáticamente idónea para *M. roreri* **se reduce** en los 12 escenarios (mediana de los GCM −6.5 % a −21.5 %). Con M2 **aumenta** (+7.7 % a +15.9 %). **La dirección del cambio depende del área de calibración**, así que no es un resultado robusto. El cacao aumenta un poco (+5 % a +10 %).
-5. **Riesgo**: hoy ~50 % del Neotrópico y ~89 % de Colombia tienen hospedero y clima aptos a la vez. Las zonas nuevas de riesgo en el futuro son pocas (0.8-1.3 %; en Colombia hasta 1.8 %).
+4. **Futuro**: con la M principal (M1), el área climáticamente idónea para *M. roreri* **se reduce** en los 12 escenarios (mediana de los GCM −6.5 % a −21.5 %), mientras la del cacao aumenta un poco (+5.2 % a +9.7 %). La dirección del cambio depende de M: con M2 el patógeno **aumenta** (+7.7 % a +15.9 %). Pero el MOP muestra que ese aumento se debe sobre todo a extrapolación (hasta 8.9 de 10.65 millones de km² idóneos de M2 están fuera del rango de calibración), por lo que **M1 es la estimación más confiable**.
+5. **Riesgo**: hoy ~50 % del Neotrópico y ~89 % de Colombia tienen hospedero y clima aptos a la vez (idoneidad climática conjunta, inflada por la baja especificidad). En el futuro, el riesgo en retroceso (patógeno apto hoy pero no en el futuro) supera al riesgo nuevo: 4.2-14.7 % frente a 0.8-1.3 % del Neotrópico; en Colombia, 6.0-17.4 % frente a 0.4-1.8 %.
 
 ## Fase 1 — Presencias
 - GBIF (DOI 10.15468/dl.syjh86; 148 registros) + literatura (Cárdenas Pardo et al. 2017). **Criterio de presencia**: solo registros asociados a *Theobroma* o *Herrania*. Se excluye el ADN ambiental (3 registros de metagenomas).
@@ -84,30 +84,35 @@ Cambio = mediana de los 3 GCM. Por GCM: IPSL es el más extremo (M1: hasta −37
   - bio13: menos lluvia en el mes más húmedo;
   - bio3: más isotermal;
   - bio2: mayor rango diurno;
-  - bio4: menos estacional (todas p < 0.01).
+  - bio4: menos estacional.
 
-  No difiere en bio14, bio17, bio12 ni bio6. Sin *T. bicolor* las conclusiones son las mismas.
+  En las cuatro, 0 de 100 réplicas nulas fueron tan extremas como la media observada (p ≤ 0.01). No difiere en bio14 (p = 0.76), bio17, bio12 ni bio6. Sin *T. bicolor* se mantienen bio13 y bio3 (0 de 100 réplicas, p ≤ 0.01) y bio4 (p = 0.02), pero **bio2 deja de ser significativa** (p = 0.06). La diferencia en bio2 depende de esa presencia.
 - Lectura conjunta con la prueba de bio14: el patógeno ocupa un subconjunto no aleatorio del nicho del hospedero. bio14 no lo distingue del hospedero.
 - Figuras: `figs/finales/fig7_elipsoides_3d.png`, `fig8_modelo_nulo.png`. Tablas: `tables/elipsoides_jaccard.csv`, `modelo_nulo.csv`, `pca_cargas_fase6.csv`.
 
 ## Fase 7 — Mapa de riesgo
-- Suma de binarios (umbral 5 %), adaptada de Ramírez-Gil et al. 2021 (Fig. 4). Categorías:
-  - 0 = sin hospedero;
-  - 1 = riesgo bajo (cacao apto, patógeno no);
-  - 2 = riesgo actual (ambos aptos con el clima actual);
-  - 3 = riesgo potencial (patógeno apto solo en el futuro).
-- Futuros: mediana de los 3 GCM binarizada con el umbral del presente. La definición de los códigos en el futuro es criterio propio, pendiente de revisión del autor.
+- Suma de binarios (umbral 5 %), adaptada de Ramírez-Gil et al. 2021 (Fig. 4); criterio propio, decisión del autor (2026-12-06). El hospedero es siempre el del escenario. Futuros: mediana de los 3 GCM, binarizada con el umbral del presente.
+  - Presente: 0 = sin hospedero; 1 = riesgo bajo (cacao apto, patógeno no); 2 = riesgo actual (ambos aptos).
+  - Futuro: 0 = sin hospedero; 1 = riesgo bajo (patógeno no apto ni hoy ni en el futuro); 2 = **riesgo persistente** (patógeno apto hoy y en el futuro); 3 = **riesgo nuevo** (apto solo en el futuro); 4 = **riesgo en retroceso** (apto hoy, no en el futuro).
 
-| Escenario | Riesgo actual | Riesgo potencial | Colombia: riesgo actual | Colombia: potencial |
-|---|---|---|---|---|
-| Presente | 7.85 millones de km² (49.5 %) | — | 1.04 millones de km² (89.4 %) | — |
-| SSP2-4.5 2041-2060 | 8.13 (51.3 %) | 0.13 (0.8 %) | 89.0 % | 0.4 % |
-| SSP5-8.5 2041-2060 | 8.21 (51.8 %) | 0.16 (1.0 %) | 88.0 % | 1.2 % |
-| SSP2-4.5 2061-2080 | 8.32 (52.4 %) | 0.13 (0.8 %) | 89.1 % | 0.5 % |
-| SSP5-8.5 2061-2080 | 8.53 (53.8 %) | 0.21 (1.3 %) | 87.7 % | 1.8 % |
+Área por categoría: millones de km² y % del Neotrópico; en Colombia, miles de km² y % del país.
 
-- El riesgo potencial se concentra en Centroamérica y Yucatán, el piedemonte andino y el oriente de Brasil.
-- En el futuro, el código 2 se asigna con *M. roreri* del **presente**, de modo que conserva celdas donde el patógeno deja de ser apto. Son el 8-27 % del riesgo actual futuro en el Neotrópico y el 7-20 % en Colombia (el máximo con SSP5-8.5 2061-2080). Por eso el riesgo actual "crece" con el cacao aunque la idoneidad del patógeno baje.
+| Escenario | Sin hospedero | Riesgo bajo | Actual / persistente | Nuevo | En retroceso |
+|---|---|---|---|---|---|
+| Presente | 5.72 (36.1 %) | 2.28 (14.4 %) | 7.85 (49.5 %) | — | — |
+| SSP2-4.5 2041-2060 | 5.26 (33.1 %) | 2.34 (14.8 %) | 7.47 (47.1 %) | 0.13 (0.8 %) | 0.66 (4.2 %) |
+| SSP5-8.5 2041-2060 | 5.07 (32.0 %) | 2.42 (15.3 %) | 6.97 (44.0 %) | 0.16 (1.0 %) | 1.23 (7.8 %) |
+| SSP2-4.5 2061-2080 | 4.96 (31.3 %) | 2.45 (15.5 %) | 7.49 (47.2 %) | 0.13 (0.8 %) | 0.83 (5.2 %) |
+| SSP5-8.5 2061-2080 | 4.61 (29.1 %) | 2.51 (15.9 %) | 6.20 (39.1 %) | 0.21 (1.3 %) | 2.33 (14.7 %) |
+| **Colombia** | | | | | |
+| Presente | 61 (5.3 %) | 62 (5.3 %) | 1 038 (89.4 %) | — | — |
+| SSP2-4.5 2041-2060 | 69 (6.0 %) | 53 (4.6 %) | 964 (83.0 %) | 5 (0.4 %) | 70 (6.0 %) |
+| SSP5-8.5 2041-2060 | 82 (7.0 %) | 44 (3.8 %) | 926 (79.8 %) | 14 (1.2 %) | 96 (8.2 %) |
+| SSP2-4.5 2061-2080 | 69 (6.0 %) | 52 (4.5 %) | 961 (82.7 %) | 6 (0.5 %) | 74 (6.3 %) |
+| SSP5-8.5 2061-2080 | 86 (7.4 %) | 36 (3.1 %) | 817 (70.4 %) | 21 (1.8 %) | 202 (17.4 %) |
+
+- El riesgo nuevo es pequeño y se concentra en Centroamérica y Yucatán, el piedemonte andino y el oriente de Brasil. El riesgo en retroceso es mayor y crece con el forzamiento: en la Amazonía central y el sur de la Amazonía (Bolivia, Mato Grosso), con manchas en el oriente de Colombia. En el escenario más extremo (SSP5-8.5 2061-2080) es 11 veces el riesgo nuevo en el Neotrópico y 10 veces en Colombia.
+- El riesgo persistente baja respecto al actual (Colombia: de 89.4 % a 70.4-83.0 %), coherente con la reducción del área idónea del patógeno con M1.
 - **Mapa continuo de idoneidad conjunta** (presente; criterio propio, pendiente de revisión del autor): el mínimo de las idoneidades cloglog de *M. roreri* (M1) y *T. cacao* (principal) y su producto (alternativa). Con el mínimo, el 81.7 % del Neotrópico queda por debajo de 0.5 y solo el 0.3 % llega a ≥ 0.75. En Colombia, el 66.5 % queda por debajo de 0.5 y el 3.2 % llega a ≥ 0.75. Según la figura, las zonas de mayor idoneidad conjunta son los Andes colombianos (vertientes, valles interandinos y piedemontes), Panamá y Costa Rica, y el sur de Venezuela y el norte de la Amazonía. La costa pacífica de Colombia tiene idoneidad conjunta baja.
 - Figuras: `figs/finales/fig9_riesgo.png` (categórico) y `fig10_riesgo_continuo.png` (continuo). Tablas: `tables/riesgo_areas.csv`, `riesgo_continuo_areas.csv`.
 
@@ -118,12 +123,14 @@ Cambio = mediana de los 3 GCM. Por GCM: IPSL es el más extremo (M1: hasta −37
 4. La M1 depende del kernel elegido (5.0 a 13.1 millones de km²). La dispersión humana no sigue un kernel de difusión.
 5. Desfase temporal: clima 1970-2000 frente a registros de 2008-2023. WorldClim no tiene humedad relativa. CHELSA podría representar mejor la precipitación en los Andes (Karger et al. 2017).
 6. Background con sesgo: cambia los sets seleccionados (sensibilidad del modelo al contraste elegido).
-7. **El riesgo actual (89 % de Colombia) está inflado** por la baja especificidad del modelo de *M. roreri* (~0.09 sobre el background): casi todo el clima apto para el cacao resulta apto también para el patógeno. Por eso el mapa se presenta como **idoneidad climática conjunta, no como presencia de la enfermedad**, y siempre junto al mapa continuo (`fig10_riesgo_continuo.png`), que muestra que la mayor parte de esa área tiene idoneidad conjunta intermedia (Colombia: 66.5 % < 0.5). Además, en el futuro el código 2 incluye zonas donde el patógeno deja de ser apto (hasta 27 %; ver Fase 7). No incluye otros hospederos (1 sola localidad) ni factores de manejo.
-8. Las decisiones marcadas como "pendiente de revisión del autor" (bootstrap, área de proyección, unión de variables en la Fase 6 y códigos del riesgo futuro) esperan su revisión.
+7. **El riesgo actual (89 % de Colombia) está inflado** por la baja especificidad del modelo de *M. roreri* (~0.09 sobre el background): casi todo el clima apto para el cacao resulta apto también para el patógeno. Por eso el mapa se presenta como **idoneidad climática conjunta, no como presencia de la enfermedad**, y siempre junto al mapa continuo (`fig10_riesgo_continuo.png`), que muestra que la mayor parte de esa área tiene idoneidad conjunta intermedia (Colombia: 66.5 % < 0.5). No incluye otros hospederos (1 sola localidad) ni factores de manejo.
+8. **El modelo del cacao es débil**: se seleccionó con tolerancia de omisión (≤ 0.081, porque ninguno cumplía el 5 %), es complejo (set3 lp rm 0.1, 15 parámetros) y discrimina poco (AUC de evaluación 0.59, TSS 0.05). Esto afecta al componente del hospedero en el mapa de riesgo y a la comparación de cambios futuros entre las dos especies.
+9. Las decisiones marcadas como "pendiente de revisión del autor" (bootstrap, área de proyección, unión de variables en la Fase 6 y mapa continuo de idoneidad conjunta) esperan su revisión. Las categorías del riesgo futuro las definió el autor el 2026-12-06.
 
 ## Para discutir
-- **Hallazgo central**: con el cambio climático, la idoneidad para *M. roreri* disminuye (M1: −6.5 % a −21.5 % del área idónea, mediana de los 3 GCM) mientras la del cacao aumenta levemente (+5.2 % a +9.7 %). Esto sugiere que el clima futuro podría ser algo menos favorable para el patógeno que para su hospedero. Se interpreta con cautela por la baja discriminación del modelo del patógeno (AUC 0.53-0.57).
-- El aumento con M2 (+7.7 % a +15.9 %) cae casi todo en extrapolación (MOP: hasta 8.9 de 10.65 millones de km²). Es un artefacto de proyectar fuera del rango de calibración, no una señal climática, y justifica M1 como principal.
+- **Hallazgo central**: con el cambio climático, la idoneidad para *M. roreri* disminuye (M1: −6.5 % a −21.5 % del área idónea, mediana de los 3 GCM) mientras la del cacao aumenta levemente (+5.2 % a +9.7 %). Esto sugiere que el clima futuro podría ser algo menos favorable para el patógeno que para su hospedero. Se interpreta con cautela por la baja discriminación de los dos modelos (AUC 0.53-0.57 el patógeno; 0.59 el cacao). En el mapa de riesgo se traduce en más riesgo en retroceso que riesgo nuevo.
+- La dirección del cambio depende de M, pero el MOP muestra que el aumento con M2 (+7.7 % a +15.9 %) se debe sobre todo a extrapolación (hasta 8.9 de 10.65 millones de km² idóneos fuera del rango de calibración). Por eso M1 es la estimación más confiable.
+- A diferencia de *P. cinnamomi* en Ramírez-Gil et al. 2021, que se distribuye al azar dentro del nicho del aguacate, *M. roreri* ocupa un **subconjunto no aleatorio** del nicho del cacao: más isotermal, menos estacional y sin meses extremadamente lluviosos. Además, su nicho es más estrecho que el del hospedero y está contenido en él (89 % del elipsoide; volumen ~38 %).
 - El riesgo actual (89 % de Colombia) refleja idoneidad climática conjunta inflada por la baja especificidad; se muestra con el mapa continuo para distinguir zonas de idoneidad alta de las intermedias.
 - Ruido eltoniano (Peterson et al. 2011): con un hospedero obligado, el componente biótico sí importa a escala geográfica.
 - Comparación con Másmela-Mendoza 2019 (*Agron. Mesoam.*) y Plasencia-Vázquez et al. 2022 (*Terra Latinoam.*).

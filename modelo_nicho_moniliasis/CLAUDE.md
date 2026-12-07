@@ -86,6 +86,7 @@ Resumen corto por tarea terminada: qué se hizo, resultados clave y qué sigue. 
 - **2026-12-06 — MOP del cacao (opcional) completo.** La falta de memoria cortó la corrida en el paso final, con los 13 MOP ya escritos; las tablas se rehicieron en 0.9 min. Extrapolación en el presente 0.40 millones de km²; en el futuro el área idónea en extrapolación va de 0.06 a 5.0 millones de km² (el máximo con IPSL SSP5-8.5 2061-2080). **Todas las tareas del plan están terminadas, salvo el push** (pendiente: credencial de GitHub).
 - **2026-12-06 — Push hecho por el autor** desde PowerShell (fedfafd..1a86123). En adelante, solo commits locales (ver Entorno).
 - **2026-12-06 — Revisión del autor: referencias, resumen y mapa continuo.** `referencias.md`: el autor verificó Ortega Andrade 2017 (queda [VERIFICAR] el dato de bio13), Jiménez 2022 ([VERIFICAR] revista, volumen y páginas) y Núñez-Rodríguez 2020 (la de 2020, no la de 2023). Cuervo 2020 queda [VERIFICAR, consultar al profesor], y se agrega Hutchinson (1978) como cita principal de la clasificación de variables. `RESUMEN_RESULTADOS.md`: limitaciones y puntos de discusión (riesgo inflado, hallazgo central, M2 en extrapolación). Nuevo `scripts/07b_riesgo_continuo.R` → `fig10_riesgo_continuo.png` (criterio propio). Se cuantificó que el código 2 futuro incluye 8-27 % de celdas donde el patógeno deja de ser apto (ver Fase 7). **Sigue**: revisión del autor.
+- **2026-12-06 — Categorías de riesgo futuro redefinidas por el autor.** `07_riesgo.R`: el futuro tiene 5 códigos (0 sin hospedero, 1 bajo, 2 persistente, 3 nuevo, 4 en retroceso); el presente sigue con 0-2. Se rehicieron `fig9_riesgo.png` y `riesgo_areas.csv`. El riesgo en retroceso (4.2-14.7 %; Colombia 6.0-17.4 %) supera al nuevo (0.8-1.3 %; Colombia 0.4-1.8 %). `RESUMEN_RESULTADOS.md`: el mensaje 4 queda unificado con la discusión (M1 es la estimación más confiable); los p del modelo nulo se reportan como "0 de 100 réplicas (p ≤ 0.01)"; se agrega a la discusión la comparación con *P. cinnamomi* y a las limitaciones el modelo débil del cacao. Al revisar el modelo nulo se corrigió un error: sin *T. bicolor*, bio2 deja de ser significativa (p = 0.06); antes decía "mismas conclusiones". ODMAP actualizado. **Sigue**: revisión del autor.
 
 ## Entorno
 - R 4.5.3 (Windows, ucrt): `"C:\Program Files\R\R-4.5.3\bin\Rscript.exe"`. Los scripts se ejecutan **desde `modelo_nicho_moniliasis/`** (raíz del proyecto, dentro del repositorio `Epidemiologia-`; antes se llamaba `proyecto_moniliasis/`, nombre unificado el 2026-12-05 en scripts y en este archivo).
@@ -464,8 +465,8 @@ Seleccionados (umbral de 5 %; matriz de confusión en la franja de evaluación, 
 | Todas (31) | 68.2 | 180.9 | 0.38 | **0.33** | 0.89 | 100 % |
 | Sin *T. bicolor* (30) | 70.2 | 175.1 | 0.40 | 0.34 | 0.88 | 100 % |
 
-- **Modelo nulo** (100 muestras de 31 presencias de *T. cacao*; p bilateral; `outputs/tables/modelo_nulo.csv`). La media de *M. roreri* difiere de la del cacao en **bio13** (285 frente a 334 mm; p < 0.01; menos lluvia en el mes más húmedo), **bio3** (82.7 frente a 76.2 %; p < 0.01; más isotermal), **bio2** (10.2 frente a 9.5 °C; p < 0.01) y **bio4** (66 frente a 94; p < 0.01; menos estacional). **No difiere en bio14** (p = 0.76), bio17, bio12 ni bio6. La DE solo es menor en bio13 (p = 0.02). Sin la presencia sobre *T. bicolor*, mismas conclusiones (bio2 p = 0.06; bio4 p = 0.02).
-- **Lectura conjunta con la prueba de bio14 de la Fase 4** (como pidió el autor): ambos análisis coinciden. *M. roreri* ocupa un **subconjunto no aleatorio** del nicho del cacao: el más isotermal, menos estacional y sin los meses extremadamente lluviosos (bio13). **bio14 no distingue** al patógeno del hospedero, en línea con que su respuesta en el modelo con background uniforme reflejaba el contraste con la Amazonía y no al patógeno. El nicho de *M. roreri* queda casi completamente dentro del del cacao (89 %; todas sus presencias dentro), con un volumen de ~38 %. Es coherente con un parásito obligado restringido por el hospedero, con una restricción climática adicional. La sensibilidad sin *T. bicolor* no cambia nada.
+- **Modelo nulo** (100 muestras de 31 presencias de *T. cacao*; p bilateral; `outputs/tables/modelo_nulo.csv`). La media de *M. roreri* difiere de la del cacao en **bio13** (285 frente a 334 mm; menos lluvia en el mes más húmedo), **bio3** (82.7 frente a 76.2 %; más isotermal), **bio2** (10.2 frente a 9.5 °C) y **bio4** (66 frente a 94; menos estacional); en las cuatro, 0 de 100 réplicas (p ≤ 0.01; forma de reporte pedida por el autor, 2026-12-06). **No difiere en bio14** (p = 0.76), bio17, bio12 ni bio6. La DE solo es menor en bio13 (p = 0.02). Sin la presencia sobre *T. bicolor* se mantienen bio13 y bio3 (0 de 100 réplicas) y bio4 (p = 0.02), pero **bio2 deja de ser significativa (p = 0.06)**; corregido el 2026-12-06 (antes decía "mismas conclusiones").
+- **Lectura conjunta con la prueba de bio14 de la Fase 4** (como pidió el autor): ambos análisis coinciden. *M. roreri* ocupa un **subconjunto no aleatorio** del nicho del cacao: el más isotermal, menos estacional y sin los meses extremadamente lluviosos (bio13). **bio14 no distingue** al patógeno del hospedero, en línea con que su respuesta en el modelo con background uniforme reflejaba el contraste con la Amazonía y no al patógeno. El nicho de *M. roreri* queda casi completamente dentro del del cacao (89 %; todas sus presencias dentro), con un volumen de ~38 %. Es coherente con un parásito obligado restringido por el hospedero, con una restricción climática adicional. La sensibilidad sin *T. bicolor* no cambia esta lectura (bio13, bio3 y bio4 se mantienen); solo bio2 pierde significancia.
 - Figuras: `outputs/figs/elipsoides_3d.png`, `outputs/figs/modelo_nulo.png`. Tablas: `elipsoides_jaccard.csv`, `modelo_nulo.csv`, `pca_cargas_fase6.csv`.
 
 ### Plan original
@@ -519,24 +520,27 @@ Seleccionados (umbral de 5 %; matriz de confusión en la franja de evaluación, 
 |---|---|---|
 | 0 | sin hospedero | *T. cacao* no apto |
 | 1 | riesgo bajo | *T. cacao* apto, *M. roreri* no apto |
-| 2 | riesgo actual | ambos aptos con el clima actual |
-| 3 | riesgo potencial | *T. cacao* apto y *M. roreri* apto solo con clima futuro |
+| 2 | riesgo actual (presente) / riesgo persistente (futuro) | cacao apto; *M. roreri* apto en el presente (y, en el futuro, también en el escenario) |
+| 3 | riesgo nuevo (solo futuro) | cacao apto; *M. roreri* apto solo en el futuro |
+| 4 | riesgo en retroceso (solo futuro) | cacao apto; *M. roreri* apto en el presente pero no en el futuro |
+
+Categorías redefinidas por el autor el 2026-12-06 (criterio propio, adaptado de Ramírez-Gil et al. 2021, Fig. 4): antes el código 2 futuro usaba solo *M. roreri* del presente y no existía el 4. El presente conserva los códigos 0-2. En el futuro, 1 = *M. roreri* no apto ni en el presente ni en el futuro.
 
 ### Mapa de riesgo (`scripts/07_riesgo.R`, 2026-12-06)
-- Binarios con el umbral de 5 % de cada especie (*M. roreri* M1: 0.335; *T. cacao*: 0.287). Futuros: mediana de la idoneidad de los 3 GCM, binarizada con el umbral del presente. **Criterio propio, pendiente de revisión del autor**: en cada escenario futuro el hospedero es el del escenario; el código 2 usa *M. roreri* del presente; el código 3 = *M. roreri* apto solo en el futuro; en el presente no existe el código 3.
-- Áreas (millones de km²; % del total; en Colombia, miles de km² y %; `outputs/tables/riesgo_areas.csv`):
+- Binarios con el umbral de 5 % de cada especie (*M. roreri* M1: 0.335; *T. cacao*: 0.287). Futuros: mediana de la idoneidad de los 3 GCM, binarizada con el umbral del presente. En cada escenario futuro el hospedero es el del escenario.
+- Áreas con las categorías del 2026-12-06 (millones de km² y % del Neotrópico; Colombia en miles de km² y %; `outputs/tables/riesgo_areas.csv`):
 
-| Escenario | Sin hospedero | Riesgo bajo | Riesgo actual | Riesgo potencial | Colombia: riesgo actual | Colombia: potencial |
-|---|---|---|---|---|---|---|
-| Presente | 5.72 (36.1 %) | 2.28 (14.4 %) | **7.85 (49.5 %)** | — | 1 038 (89.4 %) | — |
-| SSP2-4.5 2041-2060 | 5.26 | 2.34 | 8.13 (51.3 %) | 0.13 (0.8 %) | 1 034 (89.0 %) | 5.0 (0.4 %) |
-| SSP5-8.5 2041-2060 | 5.07 | 2.42 | 8.21 (51.8 %) | 0.16 (1.0 %) | 1 022 (88.0 %) | 13.8 (1.2 %) |
-| SSP2-4.5 2061-2080 | 4.96 | 2.45 | 8.32 (52.4 %) | 0.13 (0.8 %) | 1 034 (89.1 %) | 5.5 (0.5 %) |
-| SSP5-8.5 2061-2080 | 4.61 | 2.51 | 8.53 (53.8 %) | 0.21 (1.3 %) | 1 019 (87.7 %) | 20.6 (1.8 %) |
+| Escenario | Sin hospedero | Riesgo bajo | Actual / persistente | Nuevo | En retroceso | Colombia: actual / persistente | Colombia: nuevo | Colombia: en retroceso |
+|---|---|---|---|---|---|---|---|---|
+| Presente | 5.72 (36.1 %) | 2.28 (14.4 %) | 7.85 (49.5 %) | — | — | 1 038 (89.4 %) | — | — |
+| SSP2-4.5 2041-2060 | 5.26 (33.1 %) | 2.34 (14.8 %) | 7.47 (47.1 %) | 0.13 (0.8 %) | 0.66 (4.2 %) | 964 (83.0 %) | 5 (0.4 %) | 70 (6.0 %) |
+| SSP5-8.5 2041-2060 | 5.07 (32.0 %) | 2.42 (15.3 %) | 6.97 (44.0 %) | 0.16 (1.0 %) | 1.23 (7.8 %) | 926 (79.8 %) | 14 (1.2 %) | 96 (8.2 %) |
+| SSP2-4.5 2061-2080 | 4.96 (31.3 %) | 2.45 (15.5 %) | 7.49 (47.2 %) | 0.13 (0.8 %) | 0.83 (5.2 %) | 961 (82.7 %) | 6 (0.5 %) | 74 (6.3 %) |
+| SSP5-8.5 2061-2080 | 4.61 (29.1 %) | 2.51 (15.9 %) | 6.20 (39.1 %) | 0.21 (1.3 %) | 2.33 (14.7 %) | 817 (70.4 %) | 21 (1.8 %) | 202 (17.4 %) |
 
-- Lectura: con el clima actual, casi la mitad del Neotrópico (y ~89 % de Colombia) tiene hospedero apto y clima apto para el patógeno. El riesgo actual crece un poco en el futuro, porque crece el área del cacao. El riesgo potencial (nuevas zonas aptas para el patógeno) es pequeño (0.8-1.3 %) y se concentra en Centroamérica y Yucatán, el oriente de Brasil y el piedemonte andino. En Colombia llega a 1.8 % con SSP5-8.5 2061-2080. La baja especificidad del modelo de *M. roreri* (Fase 4) infla el riesgo actual; el mapa indica idoneidad climática conjunta, no presencia de la enfermedad.
+- Lectura: con el clima actual, casi la mitad del Neotrópico (y ~89 % de Colombia) tiene hospedero apto y clima apto para el patógeno. En el futuro el riesgo persistente baja (Colombia: 70-83 %) y el riesgo en retroceso (4-15 %; Colombia 6-17 %) supera al nuevo (0.8-1.3 %; Colombia 0.4-1.8 %). El retroceso se concentra en la Amazonía central y el sur de la Amazonía, con manchas en el oriente de Colombia; el riesgo nuevo, en Centroamérica y Yucatán, el piedemonte andino y el oriente de Brasil. La baja especificidad del modelo de *M. roreri* (Fase 4) infla el riesgo actual; el mapa indica idoneidad climática conjunta, no presencia de la enfermedad.
 - Figura: `outputs/figs/riesgo.png`; rásters en `outputs/rasters/riesgo/`.
-- Observación (2026-12-06): como el código 2 futuro usa *M. roreri* del presente, incluye celdas donde el patógeno deja de ser apto en el escenario: 0.66-2.33 millones de km² (8-27 % del código 2; Colombia 70-202 mil km², 7-20 %; el máximo con SSP5-8.5 2061-2080). Queda para la revisión del autor si esas celdas deben ir en una categoría aparte (p. ej. "riesgo en retroceso").
+- Observación (2026-12-06): como el código 2 futuro usa *M. roreri* del presente, incluye celdas donde el patógeno deja de ser apto en el escenario: 0.66-2.33 millones de km² (8-27 % del código 2; Colombia 70-202 mil km², 7-20 %; el máximo con SSP5-8.5 2061-2080). El autor decidió separarlas como código 4, "riesgo en retroceso" (ver la tabla de categorías).
 
 ### Mapa continuo de idoneidad conjunta (`scripts/07b_riesgo_continuo.R`, 2026-12-06)
 - **Criterio propio, pendiente de revisión del autor.** Presente: mínimo de las idoneidades cloglog de *M. roreri* (M1) y *T. cacao* (Mtc) como principal (la especie menos idónea limita el riesgo; misma escala 0-1), y su producto como alternativa (idoneidad conjunta si son independientes). Clases de la tabla: 0-0.25, 0.25-0.5, 0.5-0.75, 0.75-1.
